@@ -10,8 +10,6 @@ const YAZI = {
   tr: {
     kapat: 'Kapat',
     menu: 'Menü',
-    acikTema: 'Açık temaya geç',
-    koyuTema: 'Koyu temaya geç',
     kopyalandi: (e) => `Kopyalandı: ${e}`,
     kopyalanamadi: 'Kopyalanamadı. Adresi seçip elle kopyalayabilirsin.',
     epostaKopyalandi: (e) => `E-posta adresim kopyalandı: ${e}`,
@@ -31,8 +29,6 @@ const YAZI = {
   en: {
     kapat: 'Close',
     menu: 'Menu',
-    acikTema: 'Switch to light theme',
-    koyuTema: 'Switch to dark theme',
     kopyalandi: (e) => `Copied: ${e}`,
     kopyalanamadi: "Couldn't copy. You can select the address and copy it manually.",
     epostaKopyalandi: (e) => `My email address was copied: ${e}`,
@@ -53,7 +49,6 @@ const YAZI = {
 
 document.addEventListener('DOMContentLoaded', () => {
   setupMenu();
-  setupTheme();
   setupCopyEmail();
   setupContactForm();
   setupIntro();
@@ -73,55 +68,24 @@ document.addEventListener('DOMContentLoaded', () => {
   if (year) year.textContent = new Date().getFullYear();
 });
 
-// ---------- Mobil menü ----------
+// ---------- Telefonda açılan menü ----------
+// ☰ düğmesi bağlantı panelini açar/kapatır; bağlantıya basınca, Esc'ye basınca
+// ya da menü dışına dokununca kapanır.
 function setupMenu() {
-  const toggle = document.querySelector('.nav__toggle');
-  const menu = document.getElementById('nav-menu');
-  if (!toggle || !menu) return;
-
-  const setOpen = (open) => {
-    menu.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? YAZI.kapat : YAZI.menu;
+  const header = document.querySelector('[data-menu]');
+  const btn = document.querySelector('[data-menu-btn]');
+  if (!header || !btn) return;
+  const set = (open) => {
+    header.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
   };
-
-  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
-
-  // Bir linke tıklayınca menüyü kapat
-  menu.addEventListener('click', (e) => {
-    if (e.target.closest('a')) setOpen(false);
-  });
-
-  // Esc ile kapat
+  btn.addEventListener('click', () => set(!header.classList.contains('is-open')));
+  header.querySelectorAll('.mnav__link').forEach((a) => a.addEventListener('click', () => set(false)));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
-      setOpen(false);
-      toggle.focus();
-    }
+    if (e.key === 'Escape' && header.classList.contains('is-open')) { set(false); btn.focus(); }
   });
-}
-
-// ---------- Açık / koyu tema ----------
-function setupTheme() {
-  const btn = document.querySelector('[data-theme-toggle]');
-  if (!btn) return;
-  const root = document.documentElement;
-
-  // Site varsayılan olarak koyu; açık tema sadece düğmeyle seçilir
-  const isDark = () => root.dataset.theme !== 'light';
-
-  const updateLabel = () => {
-    btn.setAttribute('aria-label', isDark() ? YAZI.acikTema : YAZI.koyuTema);
-  };
-
-  btn.addEventListener('click', () => {
-    const next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('tema', next === 'dark' ? 'koyu' : 'acik'); } catch (e) {}
-    updateLabel();
-  });
-
-  updateLabel();
+  document.addEventListener('click', (e) => { if (!header.contains(e.target)) set(false); });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', () => set(false));
 }
 
 // ---------- E-postayı kopyala ----------
@@ -367,121 +331,41 @@ function setupReveal() {
   items.forEach((el) => observer.observe(el));
 }
 
-// ---------- Menü ----------
-// Aktif bağlantının arkasındaki dolgu, tıklayınca ya da
-// sayfa kaydırılınca yay hareketiyle (sertlik 300, sönüm 30) yeni bağlantıya kayar.
+// ---------- Menü: açık bölüm ----------
+// Sayfa kaydırıldıkça ekranın üstten %40'ını geçen son bölümün bağlantısı vurgulanır.
 function setupScrollSpy() {
-  const bar = document.querySelector('.tube__bar');
-  if (!bar) return;
-  const lamp = bar.querySelector('.tube__lamp');
-  const links = [...bar.querySelectorAll('.tube__link')];
-  const targets = links.map((a) => {
-    const id = a.getAttribute('href').slice(1);
-    return id ? document.getElementById(id) : null;
-  });
-  const reduce = prefersReducedMotion();
+  const links = [...document.querySelectorAll('.mnav__link')];
+  if (!links.length) return;
+  const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+  const ctas = document.querySelectorAll('.topbar__cta');
+  let active = -2;
 
-  // Lamba yalnızca transform ile hareket eder (genişlik scaleX ile): her karede sayfa
-  // yeniden yerleşmez, iş ekran kartında (GPU) biter. Ölçüler önbellekte tutulur.
-  const BASE = 100;
-  let boxes = [];
-  const measure = () => {
-    boxes = links.map((a) => ({ x: a.offsetLeft, w: a.offsetWidth, y: a.offsetTop, h: a.offsetHeight }));
-  };
-
-  const STIFFNESS = 320;
-  const DAMPING = 32;
-  const s = { x: 0, w: BASE, vx: 0, vw: 0, tx: 0, tw: BASE };
-  let frame = 0;
-  let last = 0;
-  let active = -1;
-  let placed = false;
-
-  const draw = () => {
-    const k = s.w / BASE;
-    lamp.style.transform = `translate3d(${s.x}px,0,0) scaleX(${k})`;
-  };
-
-  const tick = (now) => {
-    const dt = Math.min(0.032, (now - last) / 1000 || 0.016);
-    last = now;
-    // yarım adımlarla hesapla: düşük kare hızında bile yay sarsılmaz
-    for (let n = 0; n < 2; n++) {
-      const h = dt / 2;
-      s.vx += (-STIFFNESS * (s.x - s.tx) - DAMPING * s.vx) * h;
-      s.x += s.vx * h;
-      s.vw += (-STIFFNESS * (s.w - s.tw) - DAMPING * s.vw) * h;
-      s.w += s.vw * h;
-    }
-    const settled = Math.abs(s.x - s.tx) < 0.25 && Math.abs(s.w - s.tw) < 0.25
-      && Math.abs(s.vx) < 1.5 && Math.abs(s.vw) < 1.5;
-    if (settled) {
-      s.x = s.tx; s.w = s.tw; s.vx = 0; s.vw = 0;
-      draw();
-      frame = 0;
-      return;
-    }
-    draw();
-    frame = requestAnimationFrame(tick);
-  };
-
-  const place = (i, instant) => {
-    const b = boxes[i];
-    if (!b) return;
-    s.tx = b.x;
-    s.tw = b.w;
-    lamp.style.top = `${b.y}px`;
-    lamp.style.height = `${b.h}px`;
-    if (instant || reduce || !placed) {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      s.x = s.tx; s.w = s.tw; s.vx = 0; s.vw = 0;
-      draw();
-      placed = true;
-      lamp.classList.add('is-on');
-      return;
-    }
-    if (!frame) {
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    }
-  };
-
-  const setActive = (i, instant = false) => {
-    if (i < 0) return;
-    if (i === active) {
-      if (instant) place(i, true);
-      return;
-    }
-    const prev = links[active];
+  const setActive = (i) => {
+    if (i === active) return;
     active = i;
-    if (prev) {
-      prev.classList.remove('is-active');
-      prev.removeAttribute('aria-current');
-    }
-    links[i].classList.add('is-active');
-    links[i].setAttribute('aria-current', 'true');
-    place(i, instant);
+    links.forEach((a, k) => {
+      a.classList.toggle('is-active', k === i);
+      if (k === i) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    const last = i === links.length - 1;
+    ctas.forEach((c) => c.classList.toggle('is-active', last));
   };
 
-  // Kaydırınca: ekranın üstten %40'ındaki çizgiyi geçen son bölüm aktif olur.
-  // Konumları kaydırma sırasında ölçmek yerine IntersectionObserver kullanılır.
   const above = new Set();
   let locked = false;
   let unlockTimer = 0;
-  let docH = document.documentElement.scrollHeight;
 
   const pick = () => {
     if (locked) return;
-    let index = 0;
+    let index = -1;
     targets.forEach((el, i) => { if (el && above.has(el)) index = i; });
-    if (window.innerHeight + window.scrollY >= docH - 2) index = targets.length - 1;
+    const docH = document.documentElement.scrollHeight;
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= docH - 2) index = targets.length - 1;
     setActive(index);
   };
 
   const io = new IntersectionObserver((entries) => {
-    // gözlem alanı sayfanın çok yukarısından %40 çizgisine kadar uzanır:
-    // bölüm bu alana değiyorsa üst kenarı çizgiyi geçmiş demektir (hızlı atlamalarda da doğru kalır)
     entries.forEach((e) => {
       if (e.isIntersecting) above.add(e.target);
       else above.delete(e.target);
@@ -490,7 +374,6 @@ function setupScrollSpy() {
   }, { rootMargin: '100000px 0px -60% 0px' });
   targets.forEach((el) => el && io.observe(el));
 
-  // sayfanın en altı: son bağlantı (bölümü kısa olsa bile) yansın
   let pending = false;
   window.addEventListener('scroll', () => {
     if (pending) return;
@@ -498,31 +381,19 @@ function setupScrollSpy() {
     requestAnimationFrame(() => { pending = false; pick(); });
   }, { passive: true });
 
-  // Tıklayınca: lamba hemen o bağlantıya geçer; kaydırma bitene kadar arada kalan bölümler onu çekmez
-  const unlock = () => {
-    clearTimeout(unlockTimer);
-    locked = false;
-    pick();
-  };
-  links.forEach((a, i) => a.addEventListener('click', () => {
+  // Tıklayınca hemen o bağlantı yanar; kaydırma bitene kadar aradaki bölümler onu çekmez
+  const unlock = () => { clearTimeout(unlockTimer); locked = false; pick(); };
+  const onClick = (i) => () => {
     setActive(i);
     locked = true;
     clearTimeout(unlockTimer);
     unlockTimer = setTimeout(unlock, 1600);
-  }));
+  };
+  links.forEach((a, i) => a.addEventListener('click', onClick(i)));
+  ctas.forEach((c) => c.addEventListener('click', onClick(links.length - 1)));
   window.addEventListener('scrollend', () => { if (locked) unlock(); });
 
-  const refresh = () => {
-    measure();
-    docH = document.documentElement.scrollHeight;
-    if (active >= 0) place(active, true);
-  };
-  window.addEventListener('resize', refresh);
-  if ('ResizeObserver' in window) new ResizeObserver(() => { docH = document.documentElement.scrollHeight; }).observe(document.body);
-  if (document.fonts) document.fonts.ready.then(refresh);
-
-  measure();
-  setActive(0, true);
+  pick();
 }
 
 // ---------- Kaydırınca üst menüye gölge ----------
@@ -830,7 +701,7 @@ function setupLangSwitch() {
     const hedefDil = (link.getAttribute('hreflang') || link.lang || '').slice(0, 2) === 'en' ? 'en' : 'tr';
     let url = link.href.split('#')[0];
     // ana sayfadaysak açık olan bölümü öteki dilde de aç
-    const aktif = document.querySelector('.tube__link.is-active');
+    const aktif = document.querySelector('.mnav__link.is-active');
     if (aktif) {
       const k = BOLUMLER[DIL].indexOf(aktif.getAttribute('href').slice(1));
       if (k >= 0) url += `#${BOLUMLER[hedefDil][k]}`;
