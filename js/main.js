@@ -14,6 +14,8 @@ const YAZI = {
     kopyalanamadi: 'Kopyalanamadı. Adresi seçip elle kopyalayabilirsin.',
     epostaKopyalandi: (e) => `E-posta adresim kopyalandı: ${e}`,
     epostaKopyalanamadi: (e) => `Kopyalanamadı. Adresim: ${e}`,
+    telKopyalandi: (n) => `Telefon numaram kopyalandı: ${n}`,
+    telKopyalanamadi: (n) => `Kopyalanamadı. Numaram: ${n}`,
     adHata: 'Adını yaz, sana nasıl hitap edeceğimi bileyim.',
     epostaBos: 'E-posta adresini yaz, sana dönebileyim.',
     epostaHatali: 'E-posta adresini kontrol et: ornek@alanadi.com gibi olmalı.',
@@ -33,6 +35,8 @@ const YAZI = {
     kopyalanamadi: "Couldn't copy. You can select the address and copy it manually.",
     epostaKopyalandi: (e) => `My email address was copied: ${e}`,
     epostaKopyalanamadi: (e) => `Couldn't copy. My address: ${e}`,
+    telKopyalandi: (n) => `My phone number was copied: ${n}`,
+    telKopyalanamadi: (n) => `Couldn't copy. My number: ${n}`,
     adHata: 'Please write your name so I know how to address you.',
     epostaBos: 'Please write your email address so I can get back to you.',
     epostaHatali: 'Please check your email address: it should look like name@example.com.',
@@ -145,6 +149,17 @@ function setupCopyEmail() {
       e.preventDefault();
       const ok = await copy(email);
       showToast(ok ? YAZI.epostaKopyalandi(email) : YAZI.epostaKopyalanamadi(email), ok);
+    });
+  });
+
+  // Telefon numarası (alt bilgi): aramak yerine numarayı kopyalar
+  document.querySelectorAll('[data-copy-tel]').forEach((a) => {
+    const tel = a.dataset.copyTel;
+    a.addEventListener('click', async (e) => {
+      if (!plainClick(e)) return;
+      e.preventDefault();
+      const ok = await copy(tel);
+      showToast(ok ? YAZI.telKopyalandi(tel) : YAZI.telKopyalanamadi(tel), ok);
     });
   });
 }
