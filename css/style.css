@@ -2337,3 +2337,120 @@ body::before {
 @media (max-width: 767px) {
   :root { --header-h: 70px; }
 }
+
+/* =========================================================
+   Apple tarzı sade görünüm
+   Beyaz zemin, #F5F5F7 kartlar, büyük başlıklar, bol boşluk,
+   çok hafif gölgeler, ince kenarlar ve sakin animasyonlar.
+   (Yalnızca görünüm; işlevler yukarıdaki kurallarda.)
+   ========================================================= */
+:root {
+  --surface: #f5f5f7;
+  --shot-bg: #ffffff;
+  --line: rgba(0, 0, 0, .08);
+  --radius: 20px;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Figtree", "Segoe UI", system-ui, sans-serif;
+  --card-glow: rgba(0, 0, 0, .02);
+  --card-ring: rgba(0, 0, 0, .14);
+  --glass-ink: #0071e3;
+  --btn-line: rgba(0, 113, 227, .55);
+  --btn-hover: rgba(0, 113, 227, .06);
+  --ease-apple: cubic-bezier(.25, .1, .25, 1);
+}
+body { font-size: 1.0625rem; letter-spacing: -0.01em; }
+
+/* Bölümler: bol boşluk, ortalanmış büyük başlıklar */
+.section { padding-block: clamp(96px, 13vw, 168px) 0; }
+.section__head { margin-bottom: clamp(40px, 6vw, 72px); text-align: center; }
+.section__sub { margin-inline: auto; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.5; }
+.section h2 {
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.anchor {
+  margin-bottom: 12px;
+  font: 600 .9375rem var(--font-body);
+  font-variation-settings: normal;
+  letter-spacing: 0;
+}
+.facts dt, .tags li, .legal__eyebrow {
+  font-family: var(--font-body);
+  font-variation-settings: normal;
+  letter-spacing: .02em;
+}
+
+/* Giriş: düz mavi vurgu, sade başlık */
+.spot__title--cumle { font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
+.spot__title--cumle .spot__line--serif {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #0071e3;
+}
+
+/* Kartlar: açık gri yüzey, yumuşak köşe, ince kenar, çok hafif gölge */
+.project { --card-r: 28px; }
+.service, .plan, .faq { border-radius: 28px; }
+.form, .plans__note { border-radius: 24px; }
+.project, .service, .plan, .plans__note, .faq, .form {
+  border-color: var(--line);
+  --lift-shadow: 0 18px 40px -22px rgba(0, 0, 0, .14);
+  transition: transform .5s var(--ease-apple), box-shadow .5s var(--ease-apple), border-color .3s ease;
+}
+.project:hover, .service:hover, .plan:hover {
+  transform: translateY(-4px);
+  border-color: var(--line);
+}
+.plans__note:hover, .faq:hover, .form:hover, .form:focus-within {
+  transform: none;
+  border-color: var(--line);
+}
+.service__icon {
+  border-radius: 14px;
+  background: rgba(0, 113, 227, .08);
+  box-shadow: none;
+}
+.plan--featured {
+  background: var(--surface);
+  border: 1.5px solid #0071e3;
+  box-shadow: 0 18px 40px -26px rgba(0, 113, 227, .35);
+}
+.plan--featured:hover { box-shadow: 0 22px 44px -24px rgba(0, 113, 227, .4); }
+.whatsapp-btn { box-shadow: none; }
+.whatsapp-btn:hover { transform: none; filter: brightness(.96); }
+
+/* Düz renk vurgular (renk geçişi yok) */
+.mnav__link::after, .footer__nav a::after { background: #0071e3; }
+.faq__item[open] .faq__icon,
+.dd__opt[aria-selected="true"] .dd__icon,
+.lang__opt.is-current,
+.legal__tabs a[aria-current="page"] { background: #0071e3; }
+
+/* Düğmeler: hap biçimi, sakin geçiş */
+.lg-btn { transition: background-color .25s var(--ease-apple), color .25s var(--ease-apple), border-color .25s var(--ease-apple); }
+
+/* Onay kutusu: kıvılcım, halka ve parçacık efektleri yok; yalnızca tik çizilir */
+.neon-checkbox__glow,
+.neon-checkbox__borders,
+.neon-checkbox__sparks,
+.neon-checkbox__rings,
+.neon-checkbox__particles,
+.neon-checkbox__effects { display: none; }
+.neon-checkbox__box { border-color: #c7c7cc; border-radius: 6px; }
+
+/* Belirme animasyonları: kısa mesafe, yumuşak */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on [data-reveal].is-visible { animation-duration: .8s; animation-timing-function: var(--ease-apple); }
+  .reveal-on [data-reveal-project].is-visible .project__media {
+    animation: rise .8s var(--ease-apple) calc(var(--i, 0) * 80ms) both;
+  }
+  .reveal-on [data-reveal-project].is-visible .project__body {
+    animation: rise .8s var(--ease-apple) calc(var(--i, 0) * 80ms + .12s) both;
+  }
+}
