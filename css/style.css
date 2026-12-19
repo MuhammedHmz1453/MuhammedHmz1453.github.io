@@ -349,70 +349,56 @@ body::before {
   body { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 }
 
-/* ---------- Sıvı cam düğmeler (liquid glass) ----------
-   Sitedeki bütün düğmeler. Şeffaf zemin, kenarlarda cam parlaması (iç gölgeler),
-   arkasında hafif yarı saydam zemin, üzerine gelince büyüme.
-   Koyu zeminde açık, açık zeminde koyu parlama kullanılır. */
+/* ---------- Düğmeler ----------
+   Düz, sade düğmeler: varsayılanı ince çerçeveli (ikincil), önemli olanlar
+   (.lg-btn--primary) dolu mor. Koyu zeminde açık, açık zeminde koyu yazı. */
 :root {
-  --glass-shadow-dark: 0 0 8px rgba(0, 0, 0, .03), 0 2px 6px rgba(0, 0, 0, .08), inset 3px 3px .5px -3.5px rgba(255, 255, 255, .09), inset -3px -3px .5px -3.5px rgba(255, 255, 255, .85), inset 1px 1px 1px -.5px rgba(255, 255, 255, .6), inset -1px -1px 1px -.5px rgba(255, 255, 255, .6), inset 0 0 6px 6px rgba(255, 255, 255, .12), inset 0 0 2px 2px rgba(255, 255, 255, .06), 0 0 12px rgba(0, 0, 0, .15);
-  --glass-shadow-light: 0 0 6px rgba(0, 0, 0, .03), 0 2px 6px rgba(0, 0, 0, .08), inset 3px 3px .5px -3px rgba(0, 0, 0, .9), inset -3px -3px .5px -3px rgba(0, 0, 0, .85), inset 1px 1px 1px -.5px rgba(0, 0, 0, .6), inset -1px -1px 1px -.5px rgba(0, 0, 0, .6), inset 0 0 6px 6px rgba(0, 0, 0, .12), inset 0 0 2px 2px rgba(0, 0, 0, .06), 0 0 12px rgba(255, 255, 255, .15);
   --glass-ink: #fafafa;
-  --glass-shadow: var(--glass-shadow-dark);
+  --btn-line: rgba(255, 255, 255, .22);
+  --btn-hover: rgba(255, 255, 255, .08);
+  --btn-primary: #6d4dff;
+  --btn-primary-hover: #5c3cf0;
 }
 :root[data-theme="light"] {
   --glass-ink: #18181b;
-  --glass-shadow: var(--glass-shadow-light);
+  --btn-line: rgba(9, 9, 11, .22);
+  --btn-hover: rgba(9, 9, 11, .06);
 }
 /* 404 penceresi ve başa dön düğmesi her temada koyu */
 .hero__window, .to-top {
   --glass-ink: #fafafa;
-  --glass-shadow: var(--glass-shadow-dark);
+  --btn-line: rgba(255, 255, 255, .22);
+  --btn-hover: rgba(255, 255, 255, .08);
 }
 
 .lg-btn {
   position: relative;
-  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   gap: 8px;
   white-space: nowrap;
-  border: 0;
+  border: 1px solid var(--btn-line);
   border-radius: 999px;
   background: transparent;
   color: var(--glass-ink);
-  font: 500 .875rem/1.25rem var(--font-body);
+  font: 600 .875rem/1.25rem var(--font-body);
   text-decoration: none;
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
-  transition: transform .3s, color .3s, box-shadow .3s;
+  transition: background-color .2s, border-color .2s, color .2s, transform .2s;
 }
-/* Cam kenarı: parlama ve derinlik */
-.lg-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  box-shadow: var(--glass-shadow);
-  pointer-events: none;
-  transition: box-shadow .3s;
+.lg-btn:hover { background: var(--btn-hover); border-color: color-mix(in srgb, var(--glass-ink) 45%, transparent); }
+.lg-btn:active { transform: translateY(1px); }
+.lg-btn--primary {
+  border-color: transparent;
+  background: var(--btn-primary);
+  color: #fff;
 }
-/* Camın zemini: hafif yarı saydam katman. (Eskiden arkadaki içeriği SVG filtresiyle
-   büküyordu; her karede yeniden hesaplandığı için bilgisayarı yoruyordu.) */
-.lg-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  border-radius: inherit;
-  background: color-mix(in srgb, var(--glass-ink) 6%, transparent);
-  pointer-events: none;
-}
-.lg-btn:hover { transform: scale(1.05); }
-.lg-btn:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--glass-ink) 50%, transparent); }
+.lg-btn--primary:hover { background: var(--btn-primary-hover); border-color: transparent; }
+.lg-btn:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-primary) 55%, transparent); }
 .lg-btn:disabled { pointer-events: none; opacity: .5; }
 .lg-btn > * { pointer-events: none; }
 .lg-btn svg {
@@ -438,9 +424,6 @@ body::before {
 
 .glass-filter { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-@media (prefers-reduced-motion: reduce) {
-  .lg-btn:hover { transform: none; }
-}
 
 /* ---------- Giriş: gece serası ---------- */
 .hero { padding-top: 16px; }
@@ -1492,7 +1475,7 @@ body::before {
   height: 48px;
   transition: opacity .35s ease, transform .35s cubic-bezier(.2, .7, .2, 1), visibility 0s;
 }
-.to-top::after { background: rgba(16, 13, 36, .66); }
+.to-top { background: rgba(16, 13, 36, .92); }
 .to-top svg { width: 20px; height: 20px; stroke-width: 2; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
 .to-top:hover svg { transform: translateY(-2px); }
 .js .to-top:not(.is-visible) {

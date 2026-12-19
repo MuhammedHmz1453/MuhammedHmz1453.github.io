@@ -188,7 +188,7 @@
           {%- endif %}
 
           <div class="spot__cta">
-            <a class="lg-btn lg-btn--xxl" href="#{{ t.id.iletisim }}">
+            <a class="lg-btn lg-btn--xxl lg-btn--primary" href="#{{ t.id.iletisim }}">
               <span>{{ t.ucretsiz_teklif_al }}</span>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
             </a>
@@ -435,9 +435,9 @@
           {%- endif %}
           {%- if wa != "" -%}
           {%- if lang == "en" -%}{%- capture wa_metin %}Hi, I'd like a quote for the "{{ pk.ad }}" package.{% endcapture %}{%- else -%}{%- capture wa_metin %}Merhaba, "{{ pk.ad }}"{% unless pk.ad contains "paket" %} paketi{% endunless %} hakkında teklif almak istiyorum.{% endcapture %}{%- endif %}
-          <a class="lg-btn lg-btn--xl plan__cta" href="https://wa.me/{{ wa }}?text={{ wa_metin | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener" aria-label="{{ pk.ad | escape }} · {{ t.teklif_al }} (WhatsApp)">
+          <a class="lg-btn lg-btn--xl plan__cta{% if pk_one %} lg-btn--primary{% endif %}" href="https://wa.me/{{ wa }}?text={{ wa_metin | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener" aria-label="{{ pk.ad | escape }} · {{ t.teklif_al }} (WhatsApp)">
           {%- else %}
-          <a class="lg-btn lg-btn--xl plan__cta" href="#{{ t.id.iletisim }}" data-paket="{{ pk.ad | escape }}">
+          <a class="lg-btn lg-btn--xl plan__cta{% if pk_one %} lg-btn--primary{% endif %}" href="#{{ t.id.iletisim }}" data-paket="{{ pk.ad | escape }}">
           {%- endif %}
             <span>{{ t.teklif_al }}</span>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
@@ -593,7 +593,7 @@
             </div>
             <p class="field__error" id="f-onay-hata"></p>
           </div>
-          <button class="lg-btn lg-btn--xl" type="submit" data-submit>{{ t.gonder }}</button>
+          <button class="lg-btn lg-btn--xl lg-btn--primary" type="submit" data-submit>{{ t.gonder }}</button>
           <p class="form__status" role="status" aria-live="polite"></p>
           <p class="form__note">{{ t.form_not }}</p>
         </form>
