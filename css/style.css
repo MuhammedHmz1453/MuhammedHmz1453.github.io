@@ -1354,8 +1354,21 @@ body::before {
   font-weight: 700;
   transition: color .2s, border-color .2s, background-color .2s;
 }
-.social svg { width: 18px; height: 18px; max-width: none; fill: currentColor; }
-.social:hover { color: var(--ft-ink); border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .05); }
+.social svg { width: 20px; height: 20px; max-width: none; fill: currentColor; }
+.social:hover {
+  color: var(--brand-ink, var(--ft-ink));
+  border-color: color-mix(in srgb, var(--brand, #fafafa) 50%, transparent);
+  background: color-mix(in srgb, var(--brand, #fafafa) 10%, transparent);
+}
+/* Logolar kendi renklerinde */
+.social--instagram { --brand: #d6249f; }
+.social--instagram svg { fill: url(#ig-renk); }
+.social--whatsapp { --brand: #25d366; color: #25d366; --brand-ink: #25d366; }
+.social--facebook { --brand: #1877f2; color: #1877f2; --brand-ink: #1877f2; }
+.social--linkedin { --brand: #0a66c2; color: #0a66c2; --brand-ink: #0a66c2; }
+.social--youtube { --brand: #ff0000; color: #ff0000; --brand-ink: #ff0000; }
+.social--telegram { --brand: #26a5e4; color: #26a5e4; --brand-ink: #26a5e4; }
+.social--x, .social--twitter, .social--github, .social--tiktok { color: #fafafa; }
 
 .footer__contact { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 24px; }
 .footer__contact a {

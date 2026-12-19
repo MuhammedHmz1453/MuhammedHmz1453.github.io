@@ -583,7 +583,9 @@
           <a href="#{{ t.id.sss }}">{{ t.menu.sss }}</a>
           <a href="#{{ t.id.iletisim }}">{{ t.menu.iletisim }}</a>
         </nav>
-        {%- if i0.linkler.size > 0 %}
+        {%- assign wa_listede = false -%}
+        {%- for l in i0.linkler %}{% assign a_ = l.ad | downcase | strip %}{% if a_ == "whatsapp" %}{% assign wa_listede = true %}{% endif %}{% endfor -%}
+        {%- if i0.linkler.size > 0 or wa != "" %}
         <ul class="footer__social" aria-label="{{ t.sosyal }}">
           {%- for l in i0.linkler %}
           {%- assign anahtar = l.ad | downcase | strip -%}
@@ -598,8 +600,27 @@
             </a>
           </li>
           {%- endfor %}
+          {%- if wa != "" and wa_listede == false %}
+          <li>
+            <a class="social social--whatsapp" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ site.data.sosyal_ikonlar.whatsapp }}"/></svg>
+            </a>
+          </li>
+          {%- endif %}
         </ul>
         {%- endif %}
+        <!-- Instagram logosunun kendi renk geçişi -->
+        <svg class="glass-filter" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="ig-renk" cx="30%" cy="107%" r="150%">
+              <stop offset="0" stop-color="#fdf497"/>
+              <stop offset=".05" stop-color="#fdf497"/>
+              <stop offset=".45" stop-color="#fd5949"/>
+              <stop offset=".6" stop-color="#d6249f"/>
+              <stop offset=".9" stop-color="#285aeb"/>
+            </radialGradient>
+          </defs>
+        </svg>
       </div>
 
       {%- if i0.eposta or wa != "" %}
