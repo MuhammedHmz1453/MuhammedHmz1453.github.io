@@ -18,6 +18,7 @@
 {%- assign hz = D.hizmetler -%}
 {%- assign fy = D.fiyatlar -%}
 {%- assign sss = D.sss -%}
+{%- assign nd = D.neden -%}
 {%- comment %} WhatsApp numarası: boşluk, tire, parantez ve + atılır; 0 ile başlıyorsa 9, 5 ile başlıyorsa 90 eklenir {% endcomment -%}
 {%- assign wa = i0.whatsapp | default: "" | remove: " " | remove: "-" | remove: "(" | remove: ")" | remove: "+" -%}
 {%- assign wa_ilk = wa | slice: 0 -%}
@@ -154,6 +155,12 @@
               <span>{{ t.ucretsiz_teklif_al }}</span>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
             </a>
+            {%- if pr.liste.size > 0 %}
+            <a class="lg-btn lg-btn--xxl spot__ikinci" href="#{{ t.id.projeler }}">
+              <span>{{ t.projeleri_gor }}</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+            </a>
+            {%- endif %}
 
             {%- if g.durum_goster and g.durum != "" %}
             <div class="trust">
@@ -356,6 +363,43 @@
         {%- endfor %}
       </div>
     </section>
+
+    <!-- ============ NEDEN BEN ============
+         Yazılar panelden (Neden ben?) gelir. -->
+    {%- if nd.liste.size > 0 %}
+    <section class="section container" id="{{ t.id.neden }}" aria-labelledby="neden-baslik">
+      <header class="section__head" data-reveal>
+        <a class="anchor" href="#{{ t.id.neden }}">#{{ t.id.neden }}</a>
+        <h2 id="neden-baslik">{{ nd.baslik | escape }}</h2>
+        {%- if nd.aciklama and nd.aciklama != "" %}
+        <p class="section__sub">{{ nd.aciklama | escape }}</p>
+        {%- endif %}
+      </header>
+
+      <div class="why">
+        {%- for n in nd.liste %}
+        {%- assign n_ikon = n.ikon | default: TR.neden.liste[forloop.index0].ikon %}
+        <article class="why__item" data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}">
+          <span class="why__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+            {%- case n_ikon -%}
+            {%- when "mobil" -%}<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>
+            {%- when "hiz" -%}<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+            {%- when "iletisim" -%}<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+            {%- when "guven" -%}<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>
+            {%- when "fiyat" -%}<path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/>
+            {%- when "destek" -%}<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            {%- else -%}<path d="M12 20h9"/><path d="M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.86z"/>
+            {%- endcase -%}
+            </svg>
+          </span>
+          <h3>{{ n.baslik | escape }}</h3>
+          <p>{{ n.aciklama | escape }}</p>
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endif %}
 
     <!-- ============ FİYATLANDIRMA ============
          Paketler panelden (Fiyatlandırma) gelir. Fiyat boşsa "Teklif al" yazar.

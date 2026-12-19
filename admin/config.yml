@@ -186,6 +186,37 @@ collections:
             summary: "{{ad}}"
             fields: *yetenek
 
+      # ---------- Neden ben? ----------
+      - name: neden
+        icon: verified
+        description: "Projelerin altındaki “Neden Karaca Design?” bölümü: müşterinin seni neden seçmesi gerektiği."
+        label: Neden ben?
+        file: _data/neden.yml
+        fields:
+          - { name: baslik, label: Bölüm başlığı, widget: string }
+          - { name: aciklama, label: Bölüm açıklaması, widget: text, required: false }
+          - name: liste
+            label: Nedenler
+            label_singular: Neden
+            widget: list
+            collapsed: true
+            summary: "{{baslik}}"
+            fields:
+              - name: ikon
+                label: Simge
+                widget: select
+                default: tasarim
+                options:
+                  - { label: "Kalem (tasarım)", value: tasarim }
+                  - { label: "Telefon (her ekranda)", value: mobil }
+                  - { label: "Şimşek (hız)", value: hiz }
+                  - { label: "Konuşma balonu (iletişim)", value: iletisim }
+                  - { label: "Kalkan (güven)", value: guven }
+                  - { label: "Etiket (fiyat)", value: fiyat }
+                  - { label: "İngiliz anahtarı (destek)", value: destek }
+              - { name: baslik, label: Başlık, widget: string, hint: "Kısa olsun. Örnek: Sana özel tasarım" }
+              - { name: aciklama, label: Açıklama, widget: text, hint: "1–2 cümle." }
+
       # ---------- Fiyatlandırma ----------
       - name: fiyatlar
         icon: sell
@@ -414,6 +445,32 @@ collections:
           widget: list
           required: false
           hint: 'Kartta tik işaretiyle görünür. Örnek: Google ile giriş ve puan sistemi'
+    - name: neden_en
+      icon: verified
+      label: Neden ben? (English)
+      description: İngilizce sürüm (/en/). “Why Karaca Design?” bölümü. Simgeler Türkçe sürümden gelir.
+      file: _data/en/neden.yml
+      fields:
+      - name: baslik
+        label: Bölüm başlığı
+        widget: string
+      - name: aciklama
+        label: Bölüm açıklaması
+        widget: text
+        required: false
+      - name: liste
+        label: Nedenler
+        label_singular: Neden
+        widget: list
+        collapsed: true
+        summary: '{{baslik}}'
+        fields:
+        - name: baslik
+          label: Başlık
+          widget: string
+        - name: aciklama
+          label: Açıklama
+          widget: text
     - name: fiyatlar_en
       icon: sell
       label: Paketlerim (English)

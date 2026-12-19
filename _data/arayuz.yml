@@ -18,6 +18,7 @@ tr:
     hakkimda: hakkimda
     hizmetler: hizmetler
     projeler: projeler
+    neden: neden-ben
     fiyatlar: fiyatlar
     sss: sss
     iletisim: iletisim
@@ -31,6 +32,7 @@ tr:
     iletisim: Teklif al
   one_cikan_hizmetler: Öne çıkan hizmetler
   ucretsiz_teklif_al: Ücretsiz teklif al
+  projeleri_gor: Projelerimi gör
   teknolojiler: Kullandığım teknolojiler
   hakkimda_baslik: Hakkımda
   portresi: portresi
@@ -97,6 +99,7 @@ en:
     hakkimda: about
     hizmetler: services
     projeler: projects
+    neden: why-me
     fiyatlar: packages
     sss: faq
     iletisim: contact
@@ -110,6 +113,7 @@ en:
     iletisim: Get a quote
   one_cikan_hizmetler: Featured services
   ucretsiz_teklif_al: Get a free quote
+  projeleri_gor: See my work
   teknolojiler: Technologies I use
   hakkimda_baslik: About
   portresi: portrait

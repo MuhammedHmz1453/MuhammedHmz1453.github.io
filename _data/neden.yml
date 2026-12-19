@@ -1,0 +1,16 @@
+# Bu dosya yönetim panelinden (/admin) düzenlenir. "Neden ben?" bölümü.
+baslik: Neden Karaca Design?
+aciklama: Siten için doğru kişiyle çalıştığından emin olman için birkaç neden.
+liste:
+  - ikon: tasarim
+    baslik: Sana özel tasarım
+    aciklama: Her işletmeye aynı şablonu değil; işine ve müşterilerine uygun, sana özel bir tasarım hazırlıyorum.
+  - ikon: mobil
+    baslik: Her ekranda sorunsuz
+    aciklama: Siteni telefonda, tablette ve bilgisayarda tek tek deneyip öyle teslim ediyorum.
+  - ikon: hiz
+    baslik: Hızlı açılan sayfalar
+    aciklama: Sade ve hafif bir yapıyla sayfalar hızlı açılır; ziyaretçin beklemeden aradığını bulur.
+  - ikon: iletisim
+    baslik: Doğrudan iletişim
+    aciklama: Arada aracı yok; WhatsApp ya da e-postayla doğrudan benimle konuşursun. Teklif ücretsiz.
