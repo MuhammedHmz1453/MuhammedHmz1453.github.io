@@ -5,12 +5,9 @@
    ========================================================= */
 
 :root {
-  /* Sayfa: koyu lacivert-mor zemin; sol üstte mor, sağ altta mavi ışık */
+  /* Sayfa: düz koyu lacivert zemin (ışık lekeleri yok, sade) */
   --paper: #0c0a1a;
-  --glow-indigo:
-    radial-gradient(40% 55% at 21% 19%, #291f58, transparent),
-    radial-gradient(40% 55% at 80% 70%, #1a295e, transparent);
-  --site-glow: var(--glow-indigo);
+  --site-glow: none;
   --chrome-bg: transparent;           /* üst şerit ve giriş bölümü: zemin görünsün */
   --footer-bg: rgba(6, 5, 14, .45);
   --surface: rgba(22, 19, 46, .55);
@@ -74,10 +71,8 @@
   --error: #c62828;
   --success: #15803d;
   --shot-bg: #eeedf8;
-  --site-glow:
-    radial-gradient(40% 55% at 21% 19%, #d9cefd, transparent),
-    radial-gradient(40% 55% at 80% 70%, #c9d9fd, transparent);
-  --chrome-bg: transparent;           /* üst şerit ve giriş açık; arkadaki renkli zemin görünür */
+  --site-glow: none;
+  --chrome-bg: transparent;           /* üst şerit ve giriş açık */
   --spot-bg: #eeedf8;
   --spot-ink: #09090b;
   --spot-muted: rgba(9, 9, 11, .62);
@@ -969,10 +964,7 @@ body::before {
   margin: 8px 8px 0;
   overflow: hidden;
   border-radius: calc(var(--card-r) - 8px);
-  background:
-    radial-gradient(70% 90% at 0% 0%, rgba(66, 46, 150, .32), transparent 70%),
-    radial-gradient(70% 90% at 100% 100%, rgba(34, 62, 160, .32), transparent 70%),
-    var(--shot-bg);
+  background: var(--shot-bg);
 }
 .project__media::before {
   content: "";
