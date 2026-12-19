@@ -602,6 +602,17 @@
         {%- endif %}
       </div>
 
+      {%- if i0.eposta or wa != "" %}
+      <ul class="footer__contact">
+        {%- if i0.eposta %}
+        <li><a href="mailto:{{ i0.eposta | escape }}" data-copy-email title="{{ t.kopyalamak_icin }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.99 5.73a2 2 0 0 1-2.02 0L2 7"/></svg>{{ i0.eposta | escape }}</a></li>
+        {%- endif %}
+        {%- if wa != "" %}
+        <li><a href="tel:+{{ wa }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>{{ i0.whatsapp | escape }}</a></li>
+        {%- endif %}
+      </ul>
+      {%- endif %}
+
       <div class="footer__bottom">
         <p>© <span data-year>{{ site.time | date: "%Y" }}</span> {{ g0.site_adi | default: tam_ad | escape }}. {{ t.haklar }}</p>
         <nav class="footer__legal" aria-label="{{ t.yasal }}">
