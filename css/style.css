@@ -6,6 +6,9 @@
 
 :root {
   /* Sayfa: düz koyu lacivert zemin (ışık lekeleri yok, sade) */
+  /* Özel renk: altın / kehribar. Küçük dokunuşlarda (rozet, ✓, fiyat, bölüm etiketi) */
+  --ozel: #f5b84a;
+  --ozel-koyu: #1a1206;  /* altın zemin üstündeki yazı ve işaretler */
   --paper: #0c0a1a;
   --site-glow: none;
   --chrome-bg: transparent;           /* üst şerit ve giriş bölümü: zemin görünsün */
@@ -749,7 +752,7 @@ body::before {
   margin-bottom: 14px;
   font: 500 0.75rem var(--font-mono);
   font-variation-settings: "wdth" 87.5;
-  color: var(--muted);
+  color: var(--ozel);
   text-decoration: none;
 }
 .anchor:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -1925,8 +1928,8 @@ body::before {
   height: 18px;
   border-radius: 50%;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat,
-    linear-gradient(135deg, #7c5cff, #4f63e8);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1206' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat,
+    var(--ozel);
 }
 
 /* Ortak kart görünümü (proje kartlarıyla aynı aile) */
@@ -1996,7 +1999,7 @@ body::before {
   font-size: clamp(1.75rem, 3vw, 2.125rem);
   font-weight: 750;
   letter-spacing: -0.03em;
-  color: var(--strong);
+  color: var(--ozel);
 }
 .plan__price small { color: var(--muted); font-size: .875rem; }
 /* Paketlerin altındaki açıklama: ödeme ve bakım bilgisi */
@@ -2040,8 +2043,8 @@ body::before {
   right: 18px;
   padding: 5px 11px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #7c5cff, #4f63e8);
-  color: #fff;
+  background: var(--ozel);
+  color: var(--ozel-koyu);
   font-size: .75rem;
   font-weight: 700;
   letter-spacing: .02em;
