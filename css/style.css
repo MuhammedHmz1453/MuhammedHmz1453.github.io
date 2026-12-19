@@ -858,11 +858,10 @@ body::before {
   transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .25s;
 }
 
-/* İmleci izleyen ışık: yüzeyde hafif parıltı, kenarda parlak bir çizgi */
+/* İmleci izleyen ışık (proje ve paket kartları): yüzeyde hafif parıltı, kenarda parlak bir çizgi.
+   Hizmet kartlarında yok. */
 .project::before,
 .project::after,
-.service::before,
-.service::after,
 .plan::before,
 .plan::after {
   content: "";
@@ -873,14 +872,12 @@ body::before {
   transition: opacity .35s;
 }
 .project::before,
-.service::before,
 .plan::before {
   inset: 0;
   z-index: 1;
   background: radial-gradient(480px circle at var(--x, 50%) var(--y, 0%), var(--card-glow), transparent 45%);
 }
 .project::after,
-.service::after,
 .plan::after {
   inset: -1px;
   z-index: 2;
@@ -893,8 +890,6 @@ body::before {
 }
 .project:hover::before,
 .project:hover::after,
-.service:hover::before,
-.service:hover::after,
 .plan:hover::before,
 .plan:hover::after { opacity: 1; }
 

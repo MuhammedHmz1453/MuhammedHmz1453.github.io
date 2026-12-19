@@ -448,7 +448,7 @@ function setupHeroGlow() {
 // ---------- Proje kartlarında imleci izleyen ışık ----------
 function setupCardSpotlight() {
   if (!window.matchMedia('(any-hover: hover)').matches) return;
-  document.querySelectorAll('.project, .service, .plan').forEach((card) => {
+  document.querySelectorAll('.project, .plan').forEach((card) => {
     // konum kart üzerine gelince bir kez ölçülür; güncelleme karede en çok bir kez yapılır
     let rect = null;
     let frame = 0;
