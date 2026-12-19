@@ -2549,3 +2549,124 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .why__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .why__item h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--strong); }
 .why__item p { margin-top: 8px; color: var(--muted); line-height: 1.55; }
+
+/* ---------- Okunabilirlik: küçük gri yazılar ----------
+   #86868B küçük yazıda yeterli kontrast vermiyor (3.6:1); Apple'ın kendi sitesinde
+   küçük açıklamalar için kullandığı #6E6E73 (5:1) ile değiştirildi. */
+:root { --muted: #6e6e73; --spot-muted: #6e6e73; }
+.site-footer { --ft-muted: #6e6e73; }
+
+/* ---------- Vitrin: girişin altında büyük proje görselleri ---------- */
+.showcase { margin-top: clamp(8px, 2vw, 24px); }
+.showcase__stage {
+  position: relative;
+  aspect-ratio: 16 / 7.4;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.showcase__item {
+  position: absolute;
+  top: 0;
+  display: block;
+  width: 64%;
+  border-radius: clamp(10px, 1.6vw, 20px);
+  overflow: hidden;
+  background: #f5f5f7;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 30px 60px -30px rgba(0, 0, 0, .35);
+  transition: transform .6s var(--ease-apple), box-shadow .6s var(--ease-apple);
+}
+.showcase__item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.showcase__item--1 { left: 18%; z-index: 3; }
+.showcase__item--2 { left: 0; top: 9%; z-index: 2; transform: scale(.82); transform-origin: left center; }
+.showcase__item--3 { right: 0; top: 9%; z-index: 1; transform: scale(.82); transform-origin: right center; }
+.showcase__item--2, .showcase__item--3 { box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .3); }
+@media (hover: hover) {
+  .showcase__item--1:hover { transform: translateY(-6px); }
+  .showcase__item--2:hover { transform: scale(.82) translateY(-6px); }
+  .showcase__item--3:hover { transform: scale(.82) translateY(-6px); }
+}
+.showcase__item:focus-visible { outline: 3px solid #0071e3; outline-offset: 4px; }
+@media (max-width: 639px) {
+  .showcase__stage { aspect-ratio: 16 / 8.8; }
+  .showcase__item { width: 78%; }
+  .showcase__item--1 { left: 11%; }
+  .showcase__item--2, .showcase__item--3 { top: 14%; transform: scale(.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase__item { transition: none; }
+}
+
+/* ---------- Projeler: görsel daha büyük ---------- */
+@media (min-width: 860px) {
+  .projects > .project:nth-child(n) { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+}
+.projects > .project .project__shot { max-width: 92%; max-height: 90%; }
+
+/* ---------- Paketler: kapsam daha net ---------- */
+.plan__label {
+  margin: 22px 0 12px;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+.plan__inherit {
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: rgba(0, 113, 227, .07);
+  color: var(--strong);
+}
+.plan__inherit summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: .9375rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 14px;
+}
+.plan__inherit summary::-webkit-details-marker { display: none; }
+.plan__inherit summary:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
+.plan__inherit svg { flex: none; width: 16px; height: 16px; fill: none; stroke: #0071e3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.plan__inherit summary span { flex: 1; }
+.plan__inherit-chev { transition: transform .3s var(--ease-apple); }
+.plan__inherit[open] .plan__inherit-chev { transform: rotate(180deg); }
+.plan__inherit ul { display: grid; gap: 6px; padding: 0 14px 12px 40px; color: var(--muted); font-size: .9375rem; }
+.plan__inherit li { list-style: disc; }
+.plan--featured .plan__inherit { background: rgba(0, 113, 227, .09); }
+
+/* ---------- Müşteri yorumları ---------- */
+.reviews { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.review {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding: clamp(24px, 2.6vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+}
+.review blockquote { margin: 0; }
+.review blockquote p { font-size: 1.0625rem; line-height: 1.55; color: var(--strong); }
+.review figcaption { display: flex; align-items: center; gap: 12px; }
+.review figcaption b { display: block; color: var(--strong); font-size: .9375rem; }
+.review figcaption small { display: block; color: var(--muted); font-size: .875rem; }
+.review figcaption a { color: inherit; }
+.review__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 113, 227, .1);
+  color: #0071e3;
+  font-weight: 700;
+}
+.plan__label + .checklist, .plan__inherit + .checklist { margin-top: 0; }

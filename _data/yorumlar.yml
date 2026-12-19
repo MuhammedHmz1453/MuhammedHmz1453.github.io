@@ -1,0 +1,5 @@
+# Bu dosya yönetim panelinden (/admin) düzenlenir. "Müşteri yorumları" bölümü.
+# Liste boşsa bölüm sitede görünmez. Yalnızca gerçek müşterilerin, izin alarak paylaştığın yorumlarını ekle.
+baslik: Müşterilerim ne diyor?
+baslik_en: What clients say
+liste: []

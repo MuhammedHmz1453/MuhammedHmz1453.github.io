@@ -43,8 +43,8 @@
   <a class="skip-link" href="#icerik">{{ t.icerige_atla }}</a>
   <header class="site-header">
     <div class="topbar container">
-      <a class="nav__brand" href="{{ t.ana_url | relative_url }}" aria-label="{{ t.ana_sayfaya_don }}">
-        <img class="nav__mark" src="{{ '/assets/logo.png' | relative_url }}?v=6" alt="" width="44" height="44">
+      <a class="nav__brand" href="{{ t.ana_url | relative_url }}" aria-label="{{ g.logo_yazi | default: site_adi | escape }} · {{ t.ana_sayfaya_don }}">
+        <img class="nav__mark" src="{{ '/assets/logo-96.png' | relative_url }}" alt="" width="44" height="44" fetchpriority="high">
         <span>{% if g.logo_yazi and g.logo_yazi != "" %}{{ g.logo_yazi | escape }}{% else %}{{ site_adi | downcase | replace: " ", "" | escape }}{% endif %}</span>
       </a>
       {%- include dil-secici.html t=t diger=page.ceviri %}

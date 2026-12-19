@@ -217,6 +217,29 @@ collections:
               - { name: baslik, label: Başlık, widget: string, hint: "Kısa olsun. Örnek: Sana özel tasarım" }
               - { name: aciklama, label: Açıklama, widget: text, hint: "1–2 cümle." }
 
+      # ---------- Müşteri yorumları ----------
+      - name: yorumlar
+        icon: reviews
+        description: "Müşteri yorumları. Liste boşsa bölüm sitede görünmez. Yalnızca gerçek müşterilerin, izin alarak paylaştığın yorumlarını ekle."
+        label: Müşteri yorumları
+        file: _data/yorumlar.yml
+        fields:
+          - { name: baslik, label: Bölüm başlığı, widget: string }
+          - { name: baslik_en, label: Bölüm başlığı (İngilizce), widget: string, required: false }
+          - name: liste
+            label: Yorumlar
+            label_singular: Yorum
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{ad}} · {{isletme}}"
+            fields:
+              - { name: ad, label: Müşterinin adı, widget: string, hint: "Örnek: Ayşe Y." }
+              - { name: isletme, label: İşletmesi, widget: string, required: false, hint: "Örnek: Ayşe'nin Pastanesi" }
+              - { name: link, label: İşletmenin sitesi, widget: string, required: false, hint: "İsteğe bağlı. https:// ile başlasın." }
+              - { name: yorum, label: Yorum, widget: text, hint: "Müşterinin kendi sözleri. 1–3 cümle." }
+              - { name: yorum_en, label: Yorum (İngilizce), widget: text, required: false, hint: "Boş bırakırsan İngilizce sayfada Türkçesi görünür." }
+
       # ---------- Fiyatlandırma ----------
       - name: fiyatlar
         icon: sell

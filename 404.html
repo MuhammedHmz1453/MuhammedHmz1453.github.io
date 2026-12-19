@@ -37,8 +37,8 @@ permalink: /404.html
 <body>
   <header class="site-header">
     <div class="topbar container">
-      <a class="nav__brand" href="{{ '/' | relative_url }}" aria-label="Ana sayfaya dön" data-en-label="Back to home" data-en-href="{{ '/en/' | relative_url }}">
-        <img class="nav__mark" src="{{ '/assets/logo.png' | relative_url }}?v=6" alt="" width="44" height="44">
+      <a class="nav__brand" href="{{ '/' | relative_url }}" aria-label="{{ g.logo_yazi | default: g.site_adi | escape }} · Ana sayfaya dön" data-en-label="{{ g.logo_yazi | default: g.site_adi | escape }} · Back to home" data-en-href="{{ '/en/' | relative_url }}">
+        <img class="nav__mark" src="{{ '/assets/logo-96.png' | relative_url }}" alt="" width="44" height="44" fetchpriority="high">
         <span>{% if g.logo_yazi and g.logo_yazi != "" %}{{ g.logo_yazi | escape }}{% else %}{{ g.site_adi | default: tam_ad | downcase | replace: " ", "" | escape }}{% endif %}</span>
       </a>
     </div>

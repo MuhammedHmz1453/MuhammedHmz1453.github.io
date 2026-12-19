@@ -19,6 +19,7 @@ tr:
     hizmetler: hizmetler
     projeler: projeler
     neden: neden-ben
+    yorumlar: yorumlar
     fiyatlar: fiyatlar
     sss: sss
     iletisim: iletisim
@@ -33,6 +34,8 @@ tr:
   one_cikan_hizmetler: Öne çıkan hizmetler
   ucretsiz_teklif_al: Ücretsiz teklif al
   projeleri_gor: Projelerimi gör
+  neler_dahil: Neler dahil
+  vitrin: Yaptığım sitelerden örnekler
   teknolojiler: Kullandığım teknolojiler
   hakkimda_baslik: Hakkımda
   portresi: portresi
@@ -100,6 +103,7 @@ en:
     hizmetler: services
     projeler: projects
     neden: why-me
+    yorumlar: reviews
     fiyatlar: packages
     sss: faq
     iletisim: contact
@@ -114,6 +118,8 @@ en:
   one_cikan_hizmetler: Featured services
   ucretsiz_teklif_al: Get a free quote
   projeleri_gor: See my work
+  neler_dahil: What's included
+  vitrin: Examples of sites I've built
   teknolojiler: Technologies I use
   hakkimda_baslik: About
   portresi: portrait
