@@ -2711,3 +2711,16 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
     animation: rise .42s var(--ease-apple) calc(var(--i, 0) * 45ms + .06s) both;
   }
 }
+
+/* Kartlar: üzerine gelince hızlı ve akıcı kalkar.
+   İmleci izleyen ışık her harekette yeniden çizim yapıp kasıyordu; kapalı. */
+.project::before, .project::after, .plan::before, .plan::after { display: none; }
+.project, .service, .plan, .why__item, .plans__note, .faq, .form {
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s ease-out, border-color .2s ease;
+}
+@media (hover: hover) {
+  .project, .service, .plan, .why__item { will-change: transform; }
+}
+.project__shot, .project__preview { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.service__icon, .why__icon { transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+.showcase__item { transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease-out; }

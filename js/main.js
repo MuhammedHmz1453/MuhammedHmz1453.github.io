@@ -60,7 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setupScrollSpy();
   setupHeaderShadow();
   setupHeroGlow();
-  setupCardSpotlight();
   setupToTop();
   setupReload();
   setupAutoUpdate();
@@ -443,32 +442,6 @@ function setupHeroGlow() {
   });
   box.addEventListener('pointerenter', () => box.classList.add('is-pointer'));
   box.addEventListener('pointerleave', () => box.classList.remove('is-pointer'));
-}
-
-// ---------- Proje kartlarında imleci izleyen ışık ----------
-function setupCardSpotlight() {
-  if (!window.matchMedia('(any-hover: hover)').matches) return;
-  document.querySelectorAll('.project, .plan').forEach((card) => {
-    // konum kart üzerine gelince bir kez ölçülür; güncelleme karede en çok bir kez yapılır
-    let rect = null;
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-    card.addEventListener('pointerenter', () => { rect = card.getBoundingClientRect(); });
-    card.addEventListener('pointermove', (e) => {
-      if (!rect) rect = card.getBoundingClientRect();
-      x = e.clientX - rect.left;
-      y = e.clientY - rect.top;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        card.style.setProperty('--x', `${x}px`);
-        card.style.setProperty('--y', `${y}px`);
-      });
-    }, { passive: true });
-    card.addEventListener('pointerleave', () => { rect = null; });
-    window.addEventListener('scroll', () => { rect = null; }, { passive: true });
-  });
 }
 
 // ---------- Başa dön düğmesi ----------
