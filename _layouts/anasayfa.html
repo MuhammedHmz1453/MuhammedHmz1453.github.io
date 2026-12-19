@@ -569,67 +569,37 @@
        profil linkleri "İletişim"de; projeler "Projeler"den. -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <a class="footer__logo" href="#" aria-label="{{ t.sayfa_basina }}">
-            <img src="{{ '/assets/logo.png' | relative_url }}?v=6" alt="" width="52" height="52" loading="lazy">
-            <span>{{ g0.site_adi | default: tam_ad | escape }}</span>
-          </a>
-          {%- if g.alt_yazi and g.alt_yazi != "" %}
-          <p class="footer__about">{{ g.alt_yazi | escape }}</p>
-          {%- endif %}
-          {%- if i0.linkler.size > 0 %}
-          <ul class="footer__social" aria-label="{{ t.sosyal }}">
-            {%- for l in i0.linkler %}
-            {%- assign anahtar = l.ad | downcase | strip -%}
-            {%- assign logo = site.data.sosyal_ikonlar[anahtar] %}
-            <li>
-              <a class="social social--{{ anahtar | replace: ' ', '-' }}" href="{{ l.adres | escape }}" target="_blank" rel="noopener" aria-label="{{ l.ad | escape }}">
-                {%- if logo %}
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ logo }}"/></svg>
-                {%- else %}
-                <span>{{ l.ad | slice: 0 | upcase }}</span>
-                {%- endif %}
-              </a>
-            </li>
-            {%- endfor %}
-          </ul>
-          {%- endif %}
-        </div>
-
-        <nav class="footer__cols" aria-label="{{ t.alt_bilgi }}">
-          <div class="footer__col">
-            <h2>{{ t.bolumler }}</h2>
-            <ul>
-              <li><a href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a></li>
-              <li><a href="#{{ t.id.hizmetler }}">{{ t.menu.hizmetler }}</a></li>
-              <li><a href="#{{ t.id.projeler }}">{{ t.menu.projeler }}</a></li>
-              <li><a href="#{{ t.id.fiyatlar }}">{{ t.fiyatlar_baslik }}</a></li>
-              <li><a href="#{{ t.id.sss }}">{{ t.menu.sss }}</a></li>
-            </ul>
-          </div>
-          {%- if pr.liste.size > 0 %}
-          <div class="footer__col">
-            <h2>{{ t.menu.projeler }}</h2>
-            <ul>
-              {%- for p in pr.liste %}
-              {%- assign p_demo = p.demo | default: TR.projeler.liste[forloop.index0].demo %}
-              <li>{% if p_demo and p_demo != "" %}<a href="{{ p_demo | escape }}" target="_blank" rel="noopener">{{ p.ad | escape }}</a>{% else %}<a href="#{{ t.id.projeler }}">{{ p.ad | escape }}</a>{% endif %}</li>
-              {%- endfor %}
-            </ul>
-          </div>
-          {%- endif %}
-          <div class="footer__col">
-            <h2>{{ t.iletisim_baslik }}</h2>
-            <ul>
-              <li><a href="mailto:{{ i0.eposta | escape }}" data-copy-email title="{{ t.kopyalamak_icin }}">{{ t.eposta_kopyala }}</a></li>
-              <li><a href="#{{ t.id.iletisim }}">{{ t.ucretsiz_teklif_al }}</a></li>
-              {%- if wa != "" %}
-              <li><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">WhatsApp</a></li>
-              {%- endif %}
-            </ul>
-          </div>
+      <!-- Üst menüyle aynı düzen: solda logo, ortada bölümler, sağda sosyal medya -->
+      <div class="footer__row">
+        <a class="nav__brand footer__brand" href="#" aria-label="{{ t.sayfa_basina }}">
+          <img class="nav__mark" src="{{ '/assets/logo.png' | relative_url }}?v=6" alt="" width="44" height="44" loading="lazy">
+          <span>{{ g0.site_adi | default: tam_ad | escape }}</span>
+        </a>
+        <nav class="footer__nav" aria-label="{{ t.alt_bilgi }}">
+          <a href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a>
+          <a href="#{{ t.id.hizmetler }}">{{ t.menu.hizmetler }}</a>
+          <a href="#{{ t.id.projeler }}">{{ t.menu.projeler }}</a>
+          <a href="#{{ t.id.fiyatlar }}">{{ t.menu.fiyatlar }}</a>
+          <a href="#{{ t.id.sss }}">{{ t.menu.sss }}</a>
+          <a href="#{{ t.id.iletisim }}">{{ t.menu.iletisim }}</a>
         </nav>
+        {%- if i0.linkler.size > 0 %}
+        <ul class="footer__social" aria-label="{{ t.sosyal }}">
+          {%- for l in i0.linkler %}
+          {%- assign anahtar = l.ad | downcase | strip -%}
+          {%- assign logo = site.data.sosyal_ikonlar[anahtar] %}
+          <li>
+            <a class="social social--{{ anahtar | replace: ' ', '-' }}" href="{{ l.adres | escape }}" target="_blank" rel="noopener" aria-label="{{ l.ad | escape }}">
+              {%- if logo %}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ logo }}"/></svg>
+              {%- else %}
+              <span>{{ l.ad | slice: 0 | upcase }}</span>
+              {%- endif %}
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
       </div>
 
       <div class="footer__bottom">
@@ -642,18 +612,6 @@
       </div>
     </div>
 
-    <!-- Instagram logosunun kendi renk geçişi -->
-    <svg class="glass-filter" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="ig-renk" cx="30%" cy="107%" r="150%">
-          <stop offset="0" stop-color="#fdf497"/>
-          <stop offset=".05" stop-color="#fdf497"/>
-          <stop offset=".45" stop-color="#fd5949"/>
-          <stop offset=".6" stop-color="#d6249f"/>
-          <stop offset=".9" stop-color="#285aeb"/>
-        </radialGradient>
-      </defs>
-    </svg>
   </footer>
 
   <!-- Başa dön: giriş bölümü ekrandan çıkınca sağ alt köşede belirir -->

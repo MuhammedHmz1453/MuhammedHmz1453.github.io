@@ -1295,133 +1295,97 @@ body::before {
 .form__honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 /* ---------- Alt bilgi ----------
-   Her temada koyu (menü ve giriş bölümüyle aynı). Sosyal medya logoları kendi renklerinde. */
+   Üst menüyle aynı dil: düz koyu zemin, ince çizgi, aynı logo ve bağlantı stili. */
 .site-footer {
   --ft-ink: #fafafa;
   --ft-muted: #a1a1aa;
   --ft-line: rgba(255, 255, 255, .08);
-  --glass-ink: #fafafa;
   margin-top: clamp(80px, 11vw, 140px);
-  padding-block: clamp(56px, 7vw, 88px) 40px;
-  background: var(--footer-bg);
+  padding-block: 40px 32px;
+  background: #0f0c20;
   border-top: 1px solid var(--ft-line);
   color: var(--ft-muted);
 }
 .site-footer :focus-visible { outline-color: #fafafa; }
 
-.footer__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 48px;
-}
-@media (min-width: 900px) {
-  .footer__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 64px; }
-}
-
-.footer__logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--ft-ink);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-}
-.footer__logo img { width: 52px; height: 52px; border-radius: 50%; }
-.footer__about {
-  max-width: 34ch;
-  margin-top: 16px;
-  font-size: .9375rem;
-  line-height: 1.55;
-}
-
-.footer__social {
+.footer__row {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
 }
+.footer__brand { color: var(--ft-ink); }
+.footer__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; }
+.footer__nav a {
+  position: relative;
+  padding: 8px 10px;
+  color: var(--ft-muted);
+  font: 600 .9375rem/1.25rem var(--font-body);
+  text-decoration: none;
+  transition: color .2s;
+}
+.footer__nav a::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7c5cff, #4f63e8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+}
+.footer__nav a:hover { color: var(--ft-ink); }
+.footer__nav a:hover::after { transform: scaleX(1); }
+
+.footer__social { display: flex; flex-wrap: wrap; gap: 10px; }
 .social {
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .04);
   border: 1px solid var(--ft-line);
-  color: var(--ft-ink);
-  text-decoration: none;
-  font-weight: 700;
-  transition: transform .25s cubic-bezier(.2, .7, .2, 1), border-color .25s, background-color .25s;
-}
-.social svg { width: 20px; height: 20px; max-width: none; fill: currentColor; }
-.social:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand, #fafafa) 55%, transparent); background: color-mix(in srgb, var(--brand, #fafafa) 10%, transparent); }
-
-/* Platformların kendi renkleri */
-.social--instagram { --brand: #d6249f; }
-.social--instagram svg { fill: url(#ig-renk); }
-.social--facebook { --brand: #1877f2; color: #1877f2; }
-.social--x, .social--twitter { --brand: #ffffff; color: #ffffff; }
-.social--linkedin { --brand: #0a66c2; color: #0a66c2; }
-.social--github { --brand: #ffffff; color: #ffffff; }
-.social--youtube { --brand: #ff0000; color: #ff0000; }
-.social--tiktok { --brand: #fe2c55; color: #ffffff; }
-.social--tiktok svg { filter: drop-shadow(-1.2px -1px 0 #25f4ee) drop-shadow(1.2px 1px 0 #fe2c55); }
-.social--whatsapp { --brand: #25d366; color: #25d366; }
-.social--telegram { --brand: #26a5e4; color: #26a5e4; }
-.social--discord { --brand: #5865f2; color: #5865f2; }
-.social--behance { --brand: #1769ff; color: #1769ff; }
-.social--dribbble { --brand: #ea4c89; color: #ea4c89; }
-
-/* Açık temada alt bilgi açık renk (zemin görünür): yazılar koyu, beyaz logolar siyah olur */
-:root[data-theme="light"] .site-footer {
-  --ft-ink: #09090b;
-  --ft-muted: #52525b;
-  --ft-line: rgba(30, 27, 75, .1);
-}
-:root[data-theme="light"] .site-footer :focus-visible { outline-color: #09090b; }
-:root[data-theme="light"] .social { background: rgba(9, 9, 11, .03); }
-:root[data-theme="light"] .social--github,
-:root[data-theme="light"] .social--x,
-:root[data-theme="light"] .social--twitter { --brand: #09090b; color: #09090b; }
-:root[data-theme="light"] .social--tiktok { color: #09090b; }
-
-.footer__cols {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 32px 24px;
-}
-.footer__col h2 {
-  margin: 0 0 18px;
-  color: var(--ft-ink);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-.footer__col ul { display: grid; gap: 12px; }
-/* Üzerine gelince alttan soldan sağa uzayan çizgi */
-.footer__col a {
-  display: inline-block;
-  padding-bottom: 3px;
+  border-radius: 12px;
   color: var(--ft-muted);
-  font-size: .9375rem;
-  font-weight: 600;
   text-decoration: none;
-  background: linear-gradient(90deg, #8b7bff, #5b74ff) left bottom / 0 2px no-repeat;
-  transition: color .2s, background-size .4s cubic-bezier(.2, .8, .2, 1);
+  font-weight: 700;
+  transition: color .2s, border-color .2s, background-color .2s;
 }
-.footer__col a:hover,
-.footer__col a:focus-visible { color: var(--ft-ink); background-size: 100% 2px; }
-@media (prefers-reduced-motion: reduce) { .footer__col a { transition: color .2s; } }
+.social svg { width: 18px; height: 18px; max-width: none; fill: currentColor; }
+.social:hover { color: var(--ft-ink); border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .05); }
 
 .footer__bottom {
-  margin-top: clamp(40px, 6vw, 64px);
-  padding-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 28px;
+  margin-top: 28px;
+  padding-top: 24px;
   border-top: 1px solid var(--ft-line);
   font-size: .875rem;
-  font-weight: 600;
 }
+.footer__legal { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.footer__legal a { color: var(--ft-muted); text-decoration: none; transition: color .2s; }
+.footer__legal a:hover { color: var(--ft-ink); }
+
+@media (max-width: 899px) {
+  .footer__row { flex-direction: column; text-align: center; }
+  .footer__bottom { flex-direction: column; text-align: center; }
+  .footer__legal { justify-content: center; }
+}
+@media (min-width: 900px) {
+  /* sağ alttaki "başa dön" düğmesi yasal bağlantıların üstüne binmesin */
+  .footer__bottom { padding-right: 64px; }
+}
+@media (max-width: 767px) {
+  /* sağ alttaki "başa dön" düğmesi son satırın üstüne binmesin */
+  .site-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .footer__nav a::after { transition: none; } }
 
 /* Başa dön: sağ alt köşede sabit, yuvarlak cam düğme. Giriş bölümü ekrandan çıkınca
    (JS .is-visible ekler) yumuşakça belirir. Menü çubuğu gibi koyu camdır, her zeminde okunur. */
@@ -1449,11 +1413,6 @@ body::before {
   .js .to-top:not(.is-visible) { transform: none; }
 }
 
-@media (max-width: 767px) {
-  /* telefonda alttaki menü alt bilgiyi kapatmasın */
-  body { padding-bottom: 0; }
-  .site-footer { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
-}
 
 /* ---------- Animasyonlar ----------
    Sadece hareket azaltma ayarı kapalıysa çalışır. Sınıflar JS tarafından eklenir:
@@ -1597,27 +1556,6 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
-}
-
-/* ---------- Alt bilgideki yasal bağlantılar ---------- */
-.footer__bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 28px;
-}
-.footer__legal { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.footer__legal a {
-  color: var(--ft-muted);
-  font-size: .875rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color .2s;
-}
-.footer__legal a:hover { color: var(--ft-ink); }
-@media (max-width: 767px) {
-  .footer__bottom { flex-direction: column; align-items: flex-start; }
 }
 
 /* ---------- İletişim formundaki KVKK onay kutusu ---------- */
@@ -1930,7 +1868,7 @@ body::before {
   white-space: nowrap;
 }
 
-.legal-footer { border-top: 1px solid var(--line); }
+.legal-footer { border-top: 1px solid rgba(255, 255, 255, .08); background: #0f0c20; }
 .legal-footer__inner {
   display: flex;
   flex-wrap: wrap;
