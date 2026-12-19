@@ -528,11 +528,8 @@ body::before {
 
 /* Giriş bölümü ekranın iki kenarına kadar uzanır */
 .hero--full { padding-top: 0; }
-/* Telefonda alttaki menü, giriş bölümünün en altını örtmesin */
-@media (max-width: 767px) {
-  .hero--full .spot { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
-}
 .hero--full .spot {
+  padding-top: clamp(40px, 8vw, 96px); /* alttaki şeridin boşluğuyla aynı: içerik tam ortada kalır */
   border-radius: 0;
   min-height: min(calc(100vh - var(--header-h)), 980px);
   padding-inline: var(--gutter);
@@ -548,6 +545,8 @@ body::before {
   max-width: 1000px;
   margin-inline: auto;
 }
+/* Başlık, yazı ve düğme üstteki menü ile alttaki teknoloji şeridi arasında dikeyde ortada durur */
+.hero--full .spot__inner { flex: 1; justify-content: center; width: 100%; }
 
 /* Başlığın üstündeki kısa slogan: ziyaretçi ilk bakışta ne iş yaptığını görsün */
 .spot__kicker {
