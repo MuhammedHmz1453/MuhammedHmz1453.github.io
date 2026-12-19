@@ -367,14 +367,13 @@ function setupReveal() {
   items.forEach((el) => observer.observe(el));
 }
 
-// ---------- Menü: "tubelight" ----------
-// Aktif bağlantının arkasındaki ışık ve üstündeki floresan çubuk, tıklayınca ya da
+// ---------- Menü ----------
+// Aktif bağlantının arkasındaki dolgu, tıklayınca ya da
 // sayfa kaydırılınca yay hareketiyle (sertlik 300, sönüm 30) yeni bağlantıya kayar.
 function setupScrollSpy() {
   const bar = document.querySelector('.tube__bar');
   if (!bar) return;
   const lamp = bar.querySelector('.tube__lamp');
-  const light = lamp.querySelector('.tube__light');
   const links = [...bar.querySelectorAll('.tube__link')];
   const targets = links.map((a) => {
     const id = a.getAttribute('href').slice(1);
@@ -401,7 +400,6 @@ function setupScrollSpy() {
   const draw = () => {
     const k = s.w / BASE;
     lamp.style.transform = `translate3d(${s.x}px,0,0) scaleX(${k})`;
-    light.style.transform = `translateX(-50%) scaleX(${1 / k})`;
   };
 
   const tick = (now) => {
