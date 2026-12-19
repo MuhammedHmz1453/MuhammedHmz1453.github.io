@@ -670,7 +670,7 @@
       </div>
 
       <div class="footer__bottom">
-        <p>© <span data-year>{{ site.time | date: "%Y" }}</span> {{ tam_ad | escape }}. {{ t.haklar }}</p>
+        <p>© <span data-year>{{ site.time | date: "%Y" }}</span> {{ g0.site_adi | default: tam_ad | escape }}. {{ t.haklar }}</p>
         <nav class="footer__legal" aria-label="{{ t.yasal }}">
           <a href="{{ t.kvkk_url | relative_url }}">{{ t.kvkk }}</a>
           <a href="{{ t.cerez_url | relative_url }}">{{ t.cerez }}</a>
