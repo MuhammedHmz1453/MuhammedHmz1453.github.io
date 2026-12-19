@@ -2693,3 +2693,21 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .showcase__item { background: #eeeeeb; }
 /* Mat zeminde mavi yazı yeterince okunsun diye bir ton koyu mavi */
 .spot__ikinci, .spot__ikinci span { --glass-ink: #0066cc; color: #0066cc; }
+
+/* Kaydırınca beliren öğeler: daha hızlı (kısa süre, kısa bekleme) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on [data-reveal].is-visible {
+    animation-duration: .42s;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+  .reveal-on [data-reveal-project].is-visible .project__media {
+    animation: rise .42s var(--ease-apple) calc(var(--i, 0) * 45ms) both;
+  }
+  .reveal-on [data-reveal-project].is-visible .project__body {
+    animation: rise .42s var(--ease-apple) calc(var(--i, 0) * 45ms + .06s) both;
+  }
+}

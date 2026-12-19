@@ -341,7 +341,7 @@ function setupReveal() {
       entry.target.classList.add('is-visible');
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.05, rootMargin: '0px 0px -2% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px 6% 0px' });
 
   items.forEach((el) => observer.observe(el));
 }
