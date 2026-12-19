@@ -13,7 +13,7 @@ liste:
       - Canvas API
       - Animasyon
     demo: https://www.lazerbahcesi.com
-    gorsel: /assets/uploads/lazer-bahcesi.jpg
+    gorsel: /assets/uploads/lazer-bahcesi-2.jpg
     cizim: bahce
     kod: https://github.com/MuhammedHmz1453/lazer-bahcesi
   - ad: Oyunhane
@@ -30,7 +30,7 @@ liste:
       - Supabase
       - Web Audio
     demo: https://oyunhane.vercel.app
-    gorsel: /assets/uploads/oyunhane.jpg
+    gorsel: /assets/uploads/oyunhane-2.jpg
     cizim: duz
     kod: ''
   - ad: Karaca Design
@@ -39,7 +39,7 @@ liste:
       - Hizmetler, paketler ve ücretsiz teklif formu
       - Teklif talepleri doğrudan e-postama geliyor
       - Kod bilmeden içerik düzenleme paneli
-      - Koyu ve açık tema, telefona uyumlu tasarım
+      - Koyu, sade ve telefona uyumlu tasarım
       - KVKK, çerez ve gizlilik metinleri
     etiketler:
       - HTML
@@ -47,6 +47,6 @@ liste:
       - JavaScript
       - GitHub Pages
     demo: https://karacadesign.vercel.app/
-    gorsel: /assets/uploads/karaca-design-3.jpg
+    gorsel: /assets/uploads/karaca-design-4.jpg
     cizim: site
     kod: https://github.com/MuhammedHmz1453/MuhammedHmz1453.github.io
