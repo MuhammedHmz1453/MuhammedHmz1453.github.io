@@ -2670,3 +2670,26 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   font-weight: 700;
 }
 .plan__label + .checklist, .plan__inherit + .checklist { margin-top: 0; }
+
+/* ==========================================================
+   Mat zemin: saf beyaz yerine göz yormayan kırık beyaz.
+   Kartlar bir ton koyu, açıklama yazıları kontrast için biraz koyu.
+   ========================================================== */
+:root {
+  --paper: #f6f6f3;
+  --spot-bg: #f6f6f3;
+  --surface: #eeeeeb;
+  --shot-bg: #fcfcfb;
+  --muted: #68686d;
+  --spot-muted: #68686d;
+}
+.site-header.is-scrolled,
+.site-header.is-open { background: rgba(240, 240, 237, .92); }
+@media (max-width: 1023px) { .mnav { background: #f0f0ed; } }
+.site-footer { --ft-muted: #68686d; background: #eeeeeb; }
+.legal-footer { background: #eeeeeb; }
+.field input, .field textarea, .field select, .dd__btn { background: #fcfcfb; }
+.plan--featured, .why__item { background: #fcfcfb; }
+.showcase__item { background: #eeeeeb; }
+/* Mat zeminde mavi yazı yeterince okunsun diye bir ton koyu mavi */
+.spot__ikinci, .spot__ikinci span { --glass-ink: #0066cc; color: #0066cc; }
