@@ -4149,7 +4149,7 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .telefon {
   display: grid; gap: 28px; align-items: center;
   margin-top: clamp(28px, 4vw, 48px);
-  padding: clamp(22px, 3.4vw, 40px);
+  padding: clamp(18px, 2.6vw, 28px) clamp(22px, 3.4vw, 40px);
   border: 1px solid rgba(19, 19, 42, .08); border-radius: 32px;
   background: rgba(255, 255, 255, .78);
   -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
@@ -4177,15 +4177,15 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .telefon__cihaz { display: grid; place-items: center; }
 .telefon__cerceve {
   position: relative;
-  width: min(290px, 76vw); aspect-ratio: 9 / 19.2;
-  padding: 11px; border-radius: 48px;
+  width: min(236px, 66vw); aspect-ratio: 9 / 18.6;
+  padding: 9px; border-radius: 40px;
   background: linear-gradient(160deg, #2b2b55, #0d0d1f);
   box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .14), 0 0 0 1px rgba(19, 19, 42, .2), 0 40px 70px -30px rgba(19, 19, 42, .55), 0 12px 24px -12px rgba(19, 19, 42, .35);
 }
-.telefon__ada { position: absolute; z-index: 2; top: 21px; left: 50%; width: 86px; height: 24px; margin-left: -43px; border-radius: 999px; background: #05050c; pointer-events: none; }
+.telefon__ada { position: absolute; z-index: 2; top: 17px; left: 50%; width: 70px; height: 20px; margin-left: -35px; border-radius: 999px; background: #05050c; pointer-events: none; }
 .telefon__ekran {
   height: 100%; overflow-y: auto; overscroll-behavior: contain;
-  border-radius: 38px; background: #fff;
+  border-radius: 31px; background: #fff;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .telefon__ekran::-webkit-scrollbar { display: none; }
@@ -4193,7 +4193,7 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .telefon__ekran:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
 .telefon__ekran img { display: block; width: 100%; height: auto; }
 .telefon__ipucu {
-  position: absolute; z-index: 2; bottom: 26px; left: 50%;
+  position: absolute; z-index: 2; bottom: 20px; left: 50%;
   display: inline-flex; align-items: center; gap: 4px;
   padding: 7px 12px 7px 9px; border-radius: 999px;
   background: rgba(19, 19, 42, .78); color: #fff;
@@ -4304,8 +4304,8 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .kontrol__satir { min-width: 0; }
 .kontrol__satir input { width: 100%; }
 /* Telefon çerçevesi: üstte durum çubuğu; kamera adası içeriği kapatmasın */
-.telefon__cerceve::before { content: ""; position: absolute; z-index: 1; top: 11px; left: 11px; right: 11px; height: 40px; border-radius: 38px 38px 0 0; background: #0b0b16; pointer-events: none; }
-.telefon__ekran { padding-top: 40px; background: #0b0b16; }
+.telefon__cerceve::before { content: ""; position: absolute; z-index: 1; top: 9px; left: 9px; right: 9px; height: 33px; border-radius: 31px 31px 0 0; background: #0b0b16; pointer-events: none; }
+.telefon__ekran { padding-top: 33px; background: #0b0b16; }
 .telefon__ekran img { background: #fff; }
 
 /* ==========================================================
