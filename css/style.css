@@ -2983,3 +2983,20 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   .plans .plan--featured:hover::before { animation: none; }
 }
 @media (min-width: 900px) and (max-width: 1199px) { .plans .plan__desc { min-height: 4.8em; } }
+
+/* ==========================================================
+   Sayfa arka planı: üstten yayılan açık çivit (indigo) ışığı.
+   Sayfanın en üstünde bir ekran boyunca; aşağı doğru mat zemine karışır.
+   ========================================================== */
+body {
+  background:
+    radial-gradient(125% 125% at 50% -50%, #c7d2fe 40%, transparent 100%) 50% 0 / 100% 100vh no-repeat,
+    var(--paper);
+}
+@supports (height: 100svh) {
+  body {
+    background:
+      radial-gradient(125% 125% at 50% -50%, #c7d2fe 40%, transparent 100%) 50% 0 / 100% 100svh no-repeat,
+      var(--paper);
+  }
+}
