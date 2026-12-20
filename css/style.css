@@ -2833,7 +2833,7 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   overflow: hidden;
   padding: 27px;
   border: 0;
-  background: #bc1888;
+  background: var(--mor);
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .1), 0 8px 10px -6px rgba(0, 0, 0, .1);
   transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease-out;
 }
@@ -2857,7 +2857,7 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   aspect-ratio: 1;
   padding: 0;
   border-radius: 0;
-  background: conic-gradient(from 90deg at 50% 50%, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  background: conic-gradient(from 90deg at 50% 50%, #8b5cf6 0%, #6366f1 25%, #0071e3 50%, #6366f1 75%, #8b5cf6 100%);
   opacity: 0;
   transform: translate(-50%, -50%);
   transition: opacity .5s ease;
@@ -2873,7 +2873,7 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 }
 .plans .plan--featured:hover {
   transform: translateY(-8px);
-  box-shadow: 0 0 40px -10px rgba(204, 35, 102, .5);
+  box-shadow: 0 0 40px -10px rgba(139, 92, 246, .55);
 }
 .plans .plan--featured:hover::before {
   opacity: 1;
