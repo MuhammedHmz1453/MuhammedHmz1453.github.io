@@ -2742,3 +2742,9 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 }
 /* <picture> sarmalayıcısı yerleşimi değiştirmesin */
 .showcase__item picture, .project__media picture { display: contents; }
+
+/* Üst menüdeki "Karaca Design" yazısı biraz daha büyük */
+.site-header .nav__brand span { font-size: 1.0625rem; }
+@media (max-width: 1199px) { .site-header .nav__brand span { font-size: 1rem; } }
+@media (max-width: 380px) { .site-header .nav__brand span { font-size: .9375rem; } }
+@media (max-width: 340px) { .site-header .nav__brand span { font-size: .8125rem; } }
