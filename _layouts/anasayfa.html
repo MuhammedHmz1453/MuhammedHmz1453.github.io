@@ -210,7 +210,7 @@
       <div class="showcase__stage" data-reveal>
         {%- for p in pr.liste limit: 3 %}
         {%- assign p0 = TR.projeler.liste[forloop.index0] %}
-        <a class="showcase__item showcase__item--{{ forloop.index }}" href="#{{ t.id.projeler }}">
+        <a class="showcase__item showcase__item--{{ forloop.index }}" href="#{{ t.id.projeler }}" data-proje-git="{{ forloop.index0 }}">
           {%- assign r_alt = p.ad | append: " " | append: t.gorseli %}
           {% include resim.html src=p0.gorsel alt=r_alt sizes="(min-width: 860px) 720px, 64vw" %}
         </a>
@@ -275,13 +275,16 @@
         {%- endif %}
       </header>
 
+      <!-- Projeler kart destesi: öndeki kart birkaç saniyede bir dönerek arkaya geçer,
+           sıradaki öne gelir. JavaScript yoksa kartlar alt alta durur. -->
+      <div class="deste" data-deste data-reveal role="region" aria-roledescription="carousel" aria-label="{{ t.projeler_baslik | escape }}" data-durdur="{{ t.deste_durdur | escape }}" data-oynat="{{ t.deste_oynat | escape }}">
       <div class="projects">
         {%- for p in pr.liste %}
         {%- assign p0 = TR.projeler.liste[forloop.index0] -%}
         {%- assign p_gorsel = p.gorsel | default: p0.gorsel -%}
         {%- assign p_demo = p.demo | default: p0.demo -%}
         {%- assign p_cizim = p.cizim | default: p0.cizim %}
-        <article class="project" data-reveal-project style="--i: {{ forloop.index0 | modulo: 3 }}">
+        <article class="project" data-reveal-project style="--i: {{ forloop.index0 | modulo: 3 }}" role="group" aria-roledescription="slide" aria-label="{{ t.deste_kart }} {{ forloop.index }} / {{ forloop.length }}: {{ p.ad | escape }}">
           <div class="project__media">
           {%- if p_gorsel and p_gorsel != "" %}
           {%- assign r_alt = p.ad | append: " " | append: t.gorseli %}
@@ -351,6 +354,26 @@
           </div>
         </article>
         {%- endfor %}
+      </div>
+      {%- if pr.liste.size > 1 %}
+      <div class="deste__kontrol" hidden>
+        <button class="lg-btn lg-btn--icon deste__ok" type="button" data-deste-onceki aria-label="{{ t.deste_onceki }}">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
+        </button>
+        <div class="deste__noktalar">
+          {%- for p in pr.liste %}
+          <button class="deste__nokta" type="button" data-deste-nokta="{{ forloop.index0 }}" aria-label="{{ p.ad | escape }}"></button>
+          {%- endfor %}
+        </div>
+        <button class="lg-btn lg-btn--icon deste__ok" type="button" data-deste-sonraki aria-label="{{ t.deste_sonraki }}">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+        </button>
+        <button class="lg-btn lg-btn--icon deste__durdur" type="button" data-deste-durdur aria-label="{{ t.deste_durdur }}">
+          <svg class="deste__ikon-durdur" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4v8M10.5 4v8"/></svg>
+          <svg class="deste__ikon-oynat" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12 8z"/></svg>
+        </button>
+      </div>
+      {%- endif %}
       </div>
     </section>
 

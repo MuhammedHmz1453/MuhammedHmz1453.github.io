@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupMenu();
   setupCopyEmail();
   setupContactForm();
+  setupDeste();
   setupReveal();
   setupScrollSpy();
   setupHeaderShadow();
@@ -432,6 +433,171 @@ function setupHeroGlow() {
   });
   box.addEventListener('pointerenter', () => box.classList.add('is-pointer'));
   box.addEventListener('pointerleave', () => box.classList.remove('is-pointer'));
+}
+
+// ---------- Projeler: dönen kart destesi ----------
+// Kartlar üst üste durur; öndeki birkaç saniyede bir dönerek yana çıkar ve destenin
+// arkasına geçer, sıradaki öne gelir. Oklar, noktalar, durdur düğmesi, klavye ok tuşları
+// ve telefonda kaydırma ile de geçilir. Üzerine gelince, odaklanınca, ekrandan çıkınca
+// ve sekme gizlenince durur. "Hareketi azalt" açıksa kendiliğinden dönmez.
+function setupDeste() {
+  const kutu = document.querySelector('[data-deste]');
+  if (!kutu) return;
+  const liste = kutu.querySelector('.projects');
+  const kartlar = [...liste.children].filter((el) => el.classList.contains('project'));
+  const n = kartlar.length;
+  const kontrol = kutu.querySelector('.deste__kontrol');
+  if (n < 2 || !kontrol) return;
+  const noktalar = [...kutu.querySelectorAll('[data-deste-nokta]')];
+  const durdurBtn = kutu.querySelector('[data-deste-durdur]');
+  const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const SURE = 6000; // her kart ekranda kaç milisaniye kalır
+  let aktif = 0;
+  let gecen = 0;
+  let son = 0;
+  let raf = 0;
+  let cikisZaman = 0;
+  let kullaniciDurdurdu = azHareket.matches;
+  let uzerinde = false;
+  let odakta = false;
+  let gorunur = false;
+
+  liste.classList.add('is-deste');
+  kontrol.hidden = false;
+
+  const ciz = () => {
+    kartlar.forEach((k, i) => {
+      const sira = (i - aktif + n) % n;
+      k.dataset.sira = sira > 2 ? 'gizli' : String(sira);
+      const onde = sira === 0;
+      k.inert = !onde;
+      if (onde) k.removeAttribute('aria-hidden');
+      else k.setAttribute('aria-hidden', 'true');
+    });
+    noktalar.forEach((d, i) => {
+      d.setAttribute('aria-current', i === aktif ? 'true' : 'false');
+      d.style.setProperty('--ilerleme', '0');
+    });
+  };
+
+  const git = (hedef, yon) => {
+    const yeni = (hedef + n) % n;
+    if (yeni === aktif) return;
+    const eski = kartlar[aktif];
+    const gelen = kartlar[yeni];
+    if (!azHareket.matches) {
+      if (yon > 0) {
+        // öndeki kart dönerek sola çıkar, sonra destenin arkasına süzülür
+        kartlar.forEach((k) => k.classList.remove('is-cikis'));
+        eski.classList.add('is-cikis');
+        clearTimeout(cikisZaman);
+        cikisZaman = setTimeout(() => eski.classList.remove('is-cikis'), 380);
+      } else {
+        // geri giderken gelen kart soldan dönerek öne girer
+        gelen.classList.add('is-giris');
+        void gelen.offsetWidth;
+        requestAnimationFrame(() => requestAnimationFrame(() => gelen.classList.remove('is-giris')));
+      }
+    }
+    aktif = yeni;
+    gecen = 0;
+    ciz();
+  };
+
+  const oynuyor = () => !kullaniciDurdurdu && !uzerinde && !odakta && gorunur && !document.hidden;
+  const dongu = (zaman) => {
+    raf = 0;
+    if (!oynuyor()) { son = 0; return; }
+    if (son) gecen += Math.min(100, zaman - son);
+    son = zaman;
+    if (gecen >= SURE) git(aktif + 1, 1);
+    noktalar[aktif]?.style.setProperty('--ilerleme', String(Math.min(1, gecen / SURE)));
+    raf = requestAnimationFrame(dongu);
+  };
+  const guncelle = () => {
+    const calisiyor = oynuyor();
+    kutu.classList.toggle('is-oynuyor', calisiyor);
+    liste.setAttribute('aria-live', calisiyor ? 'off' : 'polite');
+    if (durdurBtn) {
+      durdurBtn.classList.toggle('is-durdu', kullaniciDurdurdu);
+      durdurBtn.setAttribute('aria-label', kullaniciDurdurdu ? kutu.dataset.oynat : kutu.dataset.durdur);
+      durdurBtn.title = durdurBtn.getAttribute('aria-label');
+    }
+    if (calisiyor && !raf) { son = 0; raf = requestAnimationFrame(dongu); }
+  };
+
+  kutu.querySelector('[data-deste-onceki]')?.addEventListener('click', () => git(aktif - 1, -1));
+  kutu.querySelector('[data-deste-sonraki]')?.addEventListener('click', () => git(aktif + 1, 1));
+  noktalar.forEach((d, i) => d.addEventListener('click', () => git(i, i > aktif ? 1 : -1)));
+  durdurBtn?.addEventListener('click', () => { kullaniciDurdurdu = !kullaniciDurdurdu; gecen = 0; guncelle(); });
+
+  // Girişteki vitrin görsellerine basınca o proje öne gelir
+  document.querySelectorAll('[data-proje-git]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const i = Number(a.dataset.projeGit);
+      if (i >= 0 && i < n) git(i, i > aktif ? 1 : -1);
+    });
+  });
+
+  kutu.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, select')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); git(aktif + 1, 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); git(aktif - 1, -1); }
+  });
+
+  kutu.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { uzerinde = true; guncelle(); } });
+  kutu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { uzerinde = false; guncelle(); } });
+  kutu.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { odakta = true; guncelle(); } });
+  kutu.addEventListener('focusout', (e) => { if (!kutu.contains(e.relatedTarget)) { odakta = false; guncelle(); } });
+  document.addEventListener('visibilitychange', guncelle);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; guncelle(); }, { threshold: 0.35 }).observe(kutu);
+  } else {
+    gorunur = true;
+  }
+  azHareket.addEventListener?.('change', () => { if (azHareket.matches) { kullaniciDurdurdu = true; guncelle(); } });
+
+  // Telefonda parmakla sağa-sola kaydırma: kart parmağı izler, bırakınca geçer ya da yerine döner
+  let basX = 0;
+  let basY = 0;
+  let surukleniyor = false;
+  let izleniyor = false;
+  liste.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || !e.isPrimary) return;
+    basX = e.clientX; basY = e.clientY; izleniyor = true; surukleniyor = false;
+  });
+  liste.addEventListener('pointermove', (e) => {
+    if (!izleniyor) return;
+    const dx = e.clientX - basX;
+    const dy = e.clientY - basY;
+    if (!surukleniyor) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { izleniyor = false; return; }
+      if (Math.abs(dx) < 10) return;
+      surukleniyor = true;
+      uzerinde = true; guncelle();
+    }
+    const k = kartlar[aktif];
+    k.classList.add('is-surukle');
+    k.style.transform = `translateX(${dx}px) rotate(${dx * 0.03}deg)`;
+  });
+  const birak = (e) => {
+    if (!izleniyor) return;
+    izleniyor = false;
+    if (!surukleniyor) return;
+    const dx = e.clientX - basX;
+    const k = kartlar[aktif];
+    k.classList.remove('is-surukle');
+    k.style.transform = '';
+    uzerinde = false;
+    if (dx < -60) git(aktif + 1, 1);
+    else if (dx > 60) git(aktif - 1, -1);
+    guncelle();
+  };
+  liste.addEventListener('pointerup', birak);
+  liste.addEventListener('pointercancel', birak);
+
+  ciz();
+  guncelle();
 }
 
 // ---------- Başa dön düğmesi ----------

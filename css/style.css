@@ -3223,3 +3223,144 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   .lg-btn.to-top.is-firlat,
   .lg-btn.to-top.is-firlat svg { animation: none; }
 }
+
+/* ==========================================================
+   Projeler: dönen kart destesi
+   Kartlar üst üste: öndeki tam görünür, arkadakiler üstten hafif eğik ve küçük görünür.
+   Geçişte öndeki kart dönerek sola çıkar ve destenin arkasına süzülür.
+   (JavaScript kapalıysa .is-deste eklenmez, kartlar alt alta kalır.)
+   ========================================================== */
+.deste {
+  /* çıkan kartın yanlara taşması sayfayı kaydırmasın; gölgeler kesilmesin diye kenara kadar */
+  overflow-x: clip;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+}
+.projects.is-deste {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding-top: 48px;
+}
+.projects.is-deste > .project {
+  grid-area: 1 / 1;
+  transform-origin: 50% 0;
+  touch-action: pan-y;
+  box-shadow: 0 1px 2px rgba(19, 19, 42, .05), 0 24px 48px -28px rgba(19, 19, 42, .28);
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .45s ease, background-color .45s ease, box-shadow .45s ease;
+}
+/* öndeki kart */
+.projects.is-deste > .project[data-sira="0"] { z-index: 5; transform: none; opacity: 1; }
+/* arkadaki kartlar: üstten görünür, hafif eğik */
+.projects.is-deste > .project[data-sira="1"] {
+  z-index: 4;
+  transform: translateY(-22px) scale(.955) rotate(-1.4deg);
+  background-color: #ececf3;
+}
+.projects.is-deste > .project[data-sira="2"] {
+  z-index: 3;
+  transform: translateY(-42px) scale(.91) rotate(1.4deg);
+  background-color: #e6e6ef;
+}
+.projects.is-deste > .project[data-sira="gizli"] {
+  z-index: 2;
+  transform: translateY(-56px) scale(.87);
+  opacity: 0;
+}
+/* arkadaki kartların içi soluk; üzerine gelince parlamaz */
+.projects.is-deste > .project:not([data-sira="0"]) .project__media,
+.projects.is-deste > .project:not([data-sira="0"]) .project__body { opacity: 0; transition: opacity .2s ease; }
+.projects.is-deste > .project[data-sira="0"] .project__media,
+.projects.is-deste > .project[data-sira="0"] .project__body { transition: opacity .4s ease .18s; }
+.projects.is-deste > .project:not([data-sira="0"]) .project__shot,
+.projects.is-deste > .project:not([data-sira="0"]) .project__preview { transform: none; }
+
+/* çıkış: öndeki kart dönerek sola gider */
+.projects.is-deste > .project.is-cikis {
+  z-index: 6;
+  transform: translate(-62%, 36px) rotate(-12deg) scale(.9);
+  opacity: 0;
+  transition: transform .38s cubic-bezier(.5, 0, .75, .2), opacity .32s ease .04s;
+}
+/* geri gelirken: soldan dönerek girer (başlangıç konumu) */
+.projects.is-deste > .project.is-giris {
+  z-index: 6;
+  transform: translate(-62%, 36px) rotate(-12deg) scale(.9);
+  opacity: 0;
+  transition: none;
+}
+/* telefonda parmakla sürüklerken kart parmağı izler */
+.projects.is-deste > .project.is-surukle { transition: none; }
+
+/* destede bütün kartlar aynı yönde: görsel solda, yazı sağda */
+.projects.is-deste > .project:nth-child(even) .project__media { order: 0; }
+/* deste kendi animasyonuyla görünür; kartlara ayrıca belirme animasyonu uygulanmaz */
+.reveal-on .projects.is-deste [data-reveal-project] .project__media,
+.reveal-on .projects.is-deste [data-reveal-project] .project__body { animation: none; }
+.reveal-on .projects.is-deste > .project[data-sira="0"] .project__media,
+.reveal-on .projects.is-deste > .project[data-sira="0"] .project__body { opacity: 1; }
+.reveal-on .projects.is-deste > .project:not([data-sira="0"]) .project__media,
+.reveal-on .projects.is-deste > .project:not([data-sira="0"]) .project__body { opacity: 0; }
+/* çıkan kartın içi görünür kalır, kart bütün olarak döner */
+.projects.is-deste > .project.is-cikis .project__media,
+.projects.is-deste > .project.is-cikis .project__body { opacity: 1; transition: none; }
+/* telefonda kart uzun: eğim az olsun ki arka kartlar yanlardan taşmasın */
+@media (max-width: 859px) {
+  .projects.is-deste { padding-top: 40px; }
+  .projects.is-deste > .project[data-sira="1"] { transform: translateY(-18px) scale(.95) rotate(-.35deg); }
+  .projects.is-deste > .project[data-sira="2"] { transform: translateY(-34px) scale(.9) rotate(.35deg); }
+}
+
+/* Kontroller: önceki, noktalar, sonraki, durdur */
+.deste__kontrol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(20px, 3vw, 32px);
+}
+.deste__kontrol[hidden] { display: none; }
+.deste__kontrol .lg-btn--icon { width: 44px; height: 44px; }
+.deste__kontrol .lg-btn--icon svg { width: 18px; height: 18px; }
+.deste__ikon-oynat { fill: currentColor; stroke: none; }
+.deste__durdur .deste__ikon-oynat,
+.deste__durdur.is-durdu .deste__ikon-durdur { display: none; }
+.deste__durdur.is-durdu .deste__ikon-oynat { display: block; }
+.deste__noktalar { display: flex; align-items: center; gap: 8px; padding-inline: 4px; }
+.deste__nokta {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(19, 19, 42, .2);
+  cursor: pointer;
+  overflow: hidden;
+  transition: width .35s cubic-bezier(.2, .8, .2, 1), background-color .3s ease;
+}
+/* dokunma alanı büyük olsun */
+.deste__nokta::after { content: ""; position: absolute; inset: -12px -4px; }
+.deste__nokta:hover { background: rgba(19, 19, 42, .35); }
+.deste__nokta[aria-current="true"] { width: 36px; background: rgba(19, 19, 42, .16); }
+/* etkin noktada otomatik geçişin ilerleme çubuğu */
+.deste__nokta[aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--dugme-alt);
+  transform-origin: left center;
+  transform: scaleX(var(--ilerleme, 0));
+}
+.deste:not(.is-oynuyor) .deste__nokta[aria-current="true"]::before { transform: scaleX(1); }
+.deste__nokta:focus-visible { outline: 2px solid var(--dugme-odak); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .projects.is-deste > .project,
+  .projects.is-deste > .project.is-cikis { transition: opacity .2s ease; }
+  .projects.is-deste > .project[data-sira="1"] { transform: translateY(-22px) scale(.955); }
+  .projects.is-deste > .project[data-sira="2"] { transform: translateY(-42px) scale(.91); }
+  .projects.is-deste > .project.is-cikis,
+  .projects.is-deste > .project.is-giris { transform: none; }
+}
