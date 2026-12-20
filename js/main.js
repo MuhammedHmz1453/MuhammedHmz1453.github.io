@@ -451,72 +451,79 @@ function setupDeste() {
   const noktalar = [...kutu.querySelectorAll('[data-deste-nokta]')];
   const durdurBtn = kutu.querySelector('[data-deste-durdur]');
   const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const SURE = 6000; // her kart ekranda kaç milisaniye kalır
+  const SURE = 6000; // her proje ortada kaç milisaniye kalır
   let aktif = 0;
   let gecen = 0;
   let son = 0;
   let raf = 0;
-  let cikisZaman = 0;
   let kullaniciDurdurdu = azHareket.matches;
   let uzerinde = false;
   let odakta = false;
   let gorunur = false;
+  let surukleniyor = false;
+  const konumlar = new Array(n).fill(0);
 
   liste.classList.add('is-deste');
   kontrol.hidden = false;
 
-  const ciz = () => {
+  // Kartın ortaya göre yeri: 0 ortada, -1 solda, 1 sağda (dairesel)
+  const yerBul = (i) => {
+    let o = (i - aktif + n) % n;
+    if (o > (n - 1) / 2) o -= n;
+    return o;
+  };
+  const yerlestir = (k, konum) => {
+    const m = Math.min(Math.abs(konum), 2);
+    k.style.setProperty('--k', konum.toFixed(3));
+    k.style.setProperty('--m', m.toFixed(3));
+    k.style.zIndex = String(10 - Math.round(m * 3));
+  };
+
+  const ciz = (atla) => {
     kartlar.forEach((k, i) => {
-      const sira = (i - aktif + n) % n;
-      k.dataset.sira = sira > 2 ? 'gizli' : String(sira);
-      const onde = sira === 0;
+      const yer = yerBul(i);
+      const eski = konumlar[i];
+      konumlar[i] = yer;
+      // Bir uçtan öbür uca geçen kart ortadan geçmesin: görünmeden dış kenara alınır, oradan kayarak gelir
+      if (atla && Math.abs(yer - eski) > 1.5 && !azHareket.matches) {
+        k.classList.add('is-atla');
+        yerlestir(k, yer + Math.sign(yer || 1));
+        void k.offsetWidth;
+        k.classList.remove('is-atla');
+      }
+      yerlestir(k, yer);
+      const onde = yer === 0;
+      k.classList.toggle('is-onde', onde);
       k.inert = !onde;
       if (onde) k.removeAttribute('aria-hidden');
       else k.setAttribute('aria-hidden', 'true');
     });
-    noktalar.forEach((d, i) => {
-      d.setAttribute('aria-current', i === aktif ? 'true' : 'false');
-      d.style.setProperty('--ilerleme', '0');
-    });
+    noktalar.forEach((d, i) => d.setAttribute('aria-current', i === aktif ? 'true' : 'false'));
   };
 
-  const git = (hedef, yon) => {
-    const yeni = (hedef + n) % n;
-    if (yeni === aktif) return;
-    const eski = kartlar[aktif];
-    const gelen = kartlar[yeni];
-    if (!azHareket.matches) {
-      if (yon > 0) {
-        // öndeki kart dönerek sola çıkar, sonra destenin arkasına süzülür
-        kartlar.forEach((k) => k.classList.remove('is-cikis'));
-        eski.classList.add('is-cikis');
-        clearTimeout(cikisZaman);
-        cikisZaman = setTimeout(() => eski.classList.remove('is-cikis'), 380);
-      } else {
-        // geri giderken gelen kart soldan dönerek öne girer
-        gelen.classList.add('is-giris');
-        void gelen.offsetWidth;
-        requestAnimationFrame(() => requestAnimationFrame(() => gelen.classList.remove('is-giris')));
-      }
-    }
+  const git = (hedef) => {
+    const yeni = ((hedef % n) + n) % n;
+    if (yeni === aktif) { ciz(false); return; }
     aktif = yeni;
     gecen = 0;
-    ciz();
+    kutu.style.setProperty('--ilerleme', '0');
+    ciz(true);
   };
 
-  const oynuyor = () => !kullaniciDurdurdu && !uzerinde && !odakta && gorunur && !document.hidden;
+  const oynuyor = () => !kullaniciDurdurdu && !uzerinde && !odakta && !surukleniyor && gorunur && !document.hidden;
   const dongu = (zaman) => {
     raf = 0;
     if (!oynuyor()) { son = 0; return; }
     if (son) gecen += Math.min(100, zaman - son);
     son = zaman;
-    if (gecen >= SURE) git(aktif + 1, 1);
-    noktalar[aktif]?.style.setProperty('--ilerleme', String(Math.min(1, gecen / SURE)));
+    if (gecen >= SURE) git(aktif + 1);
+    kutu.style.setProperty('--ilerleme', String(Math.min(1, gecen / SURE)));
     raf = requestAnimationFrame(dongu);
   };
   const guncelle = () => {
     const calisiyor = oynuyor();
     kutu.classList.toggle('is-oynuyor', calisiyor);
+    kutu.classList.toggle('is-durdu', kullaniciDurdurdu);
     liste.setAttribute('aria-live', calisiyor ? 'off' : 'polite');
     if (durdurBtn) {
       durdurBtn.classList.toggle('is-durdu', kullaniciDurdurdu);
@@ -526,23 +533,23 @@ function setupDeste() {
     if (calisiyor && !raf) { son = 0; raf = requestAnimationFrame(dongu); }
   };
 
-  kutu.querySelector('[data-deste-onceki]')?.addEventListener('click', () => git(aktif - 1, -1));
-  kutu.querySelector('[data-deste-sonraki]')?.addEventListener('click', () => git(aktif + 1, 1));
-  noktalar.forEach((d, i) => d.addEventListener('click', () => git(i, i > aktif ? 1 : -1)));
-  durdurBtn?.addEventListener('click', () => { kullaniciDurdurdu = !kullaniciDurdurdu; gecen = 0; guncelle(); });
+  kutu.querySelector('[data-deste-onceki]')?.addEventListener('click', () => git(aktif - 1));
+  kutu.querySelector('[data-deste-sonraki]')?.addEventListener('click', () => git(aktif + 1));
+  noktalar.forEach((d, i) => d.addEventListener('click', () => git(i)));
+  durdurBtn?.addEventListener('click', () => { kullaniciDurdurdu = !kullaniciDurdurdu; guncelle(); });
 
-  // Girişteki vitrin görsellerine basınca o proje öne gelir
+  // Girişteki vitrin görsellerine basınca o proje ortaya gelir
   document.querySelectorAll('[data-proje-git]').forEach((a) => {
     a.addEventListener('click', () => {
       const i = Number(a.dataset.projeGit);
-      if (i >= 0 && i < n) git(i, i > aktif ? 1 : -1);
+      if (i >= 0 && i < n) git(i);
     });
   });
 
   kutu.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea, select')) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); git(aktif + 1, 1); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); git(aktif - 1, -1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); git(aktif + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); git(aktif - 1); }
   });
 
   kutu.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { uzerinde = true; guncelle(); } });
@@ -557,46 +564,66 @@ function setupDeste() {
   }
   azHareket.addEventListener?.('change', () => { if (azHareket.matches) { kullaniciDurdurdu = true; guncelle(); } });
 
-  // Telefonda parmakla sağa-sola kaydırma: kart parmağı izler, bırakınca geçer ya da yerine döner
+  // Sürükleme (fare, parmak, kalem): kartlar imleci izler; bırakınca en yakın projeye oturur.
+  // Sürüklemeden tıklanan yan karta basınca o proje ortaya gelir.
+  kutu.addEventListener('dragstart', (e) => e.preventDefault());
   let basX = 0;
   let basY = 0;
-  let surukleniyor = false;
+  let basZaman = 0;
   let izleniyor = false;
-  liste.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' || !e.isPrimary) return;
-    basX = e.clientX; basY = e.clientY; izleniyor = true; surukleniyor = false;
+  let tikEngelle = false;
+  const adim = () => (kartlar[aktif].offsetWidth || 1) * parseFloat(getComputedStyle(liste).getPropertyValue('--adim-oran') || '0.8');
+  kutu.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('.deste__kontrol')) return;
+    basX = e.clientX; basY = e.clientY; basZaman = performance.now();
+    izleniyor = true; surukleniyor = false; tikEngelle = false;
   });
-  liste.addEventListener('pointermove', (e) => {
+  kutu.addEventListener('pointermove', (e) => {
     if (!izleniyor) return;
     const dx = e.clientX - basX;
     const dy = e.clientY - basY;
     if (!surukleniyor) {
-      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { izleniyor = false; return; }
-      if (Math.abs(dx) < 10) return;
+      if (e.pointerType !== 'mouse' && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { izleniyor = false; return; }
+      if (Math.abs(dx) < 8) return;
       surukleniyor = true;
-      uzerinde = true; guncelle();
+      liste.classList.add('is-surukle');
+      try { kutu.setPointerCapture(e.pointerId); } catch (_) {}
+      guncelle();
     }
-    const k = kartlar[aktif];
-    k.classList.add('is-surukle');
-    k.style.transform = `translateX(${dx}px) rotate(${dx * 0.03}deg)`;
+    let f = dx / adim();
+    f = Math.max(-1.15, Math.min(1.15, f));
+    kartlar.forEach((k, i) => yerlestir(k, konumlar[i] + f));
   });
   const birak = (e) => {
     if (!izleniyor) return;
     izleniyor = false;
-    if (!surukleniyor) return;
+    if (!surukleniyor) {
+      // sürüklemeden tıklama: yandaki karta basıldıysa ona geç
+      if (e.type !== 'pointerup') return;
+      const r = kartlar[aktif].getBoundingClientRect();
+      if (e.clientX < r.left) git(aktif - 1);
+      else if (e.clientX > r.right) git(aktif + 1);
+      return;
+    }
+    surukleniyor = false;
+    tikEngelle = true;
+    liste.classList.remove('is-surukle');
     const dx = e.clientX - basX;
-    const k = kartlar[aktif];
-    k.classList.remove('is-surukle');
-    k.style.transform = '';
-    uzerinde = false;
-    if (dx < -60) git(aktif + 1, 1);
-    else if (dx > 60) git(aktif - 1, -1);
+    const hiz = dx / Math.max(1, performance.now() - basZaman); // px/ms
+    const esik = adim() * 0.18;
+    if (dx < -esik || hiz < -0.5) git(aktif + 1);
+    else if (dx > esik || hiz > 0.5) git(aktif - 1);
+    else ciz(false);
     guncelle();
   };
-  liste.addEventListener('pointerup', birak);
-  liste.addEventListener('pointercancel', birak);
+  kutu.addEventListener('pointerup', birak);
+  kutu.addEventListener('pointercancel', birak);
+  // sürükleyip bırakınca altta kalan bağlantı açılmasın
+  kutu.addEventListener('click', (e) => {
+    if (tikEngelle) { e.preventDefault(); e.stopPropagation(); tikEngelle = false; }
+  }, true);
 
-  ciz();
+  ciz(false);
   guncelle();
 }
 

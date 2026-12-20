@@ -275,8 +275,8 @@
         {%- endif %}
       </header>
 
-      <!-- Projeler kart destesi: öndeki kart birkaç saniyede bir dönerek arkaya geçer,
-           sıradaki öne gelir. JavaScript yoksa kartlar alt alta durur. -->
+      <!-- Projeler kaydırıcısı: ortadaki proje öne çıkar, yanlarda öncekiyle sonraki bulanık görünür.
+           Oklarla, noktalarla, sürükleyerek ya da kendiliğinden geçer. JavaScript yoksa kartlar alt alta durur. -->
       <div class="deste" data-deste data-reveal role="region" aria-roledescription="carousel" aria-label="{{ t.projeler_baslik | escape }}" data-durdur="{{ t.deste_durdur | escape }}" data-oynat="{{ t.deste_oynat | escape }}">
       <div class="projects">
         {%- for p in pr.liste %}
@@ -357,21 +357,24 @@
       </div>
       {%- if pr.liste.size > 1 %}
       <div class="deste__kontrol" hidden>
-        <button class="lg-btn lg-btn--icon deste__ok" type="button" data-deste-onceki aria-label="{{ t.deste_onceki }}">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
-        </button>
+        <div class="deste__ilerleme" aria-hidden="true"></div>
         <div class="deste__noktalar">
           {%- for p in pr.liste %}
           <button class="deste__nokta" type="button" data-deste-nokta="{{ forloop.index0 }}" aria-label="{{ p.ad | escape }}"></button>
           {%- endfor %}
         </div>
-        <button class="lg-btn lg-btn--icon deste__ok" type="button" data-deste-sonraki aria-label="{{ t.deste_sonraki }}">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
-        </button>
-        <button class="lg-btn lg-btn--icon deste__durdur" type="button" data-deste-durdur aria-label="{{ t.deste_durdur }}">
-          <svg class="deste__ikon-durdur" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4v8M10.5 4v8"/></svg>
-          <svg class="deste__ikon-oynat" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12 8z"/></svg>
-        </button>
+        <div class="deste__oklar">
+          <button class="lg-btn lg-btn--icon deste__durdur" type="button" data-deste-durdur aria-label="{{ t.deste_durdur }}">
+            <svg class="deste__ikon-durdur" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4v8M10.5 4v8"/></svg>
+            <svg class="deste__ikon-oynat" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12 8z"/></svg>
+          </button>
+          <button class="lg-btn lg-btn--icon deste__ok" type="button" data-deste-onceki aria-label="{{ t.deste_onceki }}">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
+          </button>
+          <button class="lg-btn lg-btn--icon deste__ok" type="button" data-deste-sonraki aria-label="{{ t.deste_sonraki }}">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+          </button>
+        </div>
       </div>
       {%- endif %}
       </div>
