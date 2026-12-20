@@ -1,0 +1,10 @@
+# "Bu site ne kadar hızlı?" kartı. Puanlar Google Lighthouse (telefon) ölçümüdür.
+# Yeniden ölçmek için: https://pagespeed.web.dev → site adresini yaz → "Mobil" sekmesindeki puanlar.
+# goster: false yaparsan kart sitede görünmez.
+goster: true
+tarih: 20 Aralık 2026
+tarih_en: 20 December 2026
+performans: 100
+erisilebilirlik: 100
+en_iyi_uygulamalar: 100
+seo: 100

@@ -30,3 +30,36 @@ paketler:
       - Product and category pages
       - Orders via WhatsApp or bank transfer (no online card payment)
       - Priority communication
+
+# Comparison table. Values are for Starter, Professional, Premium in order.
+# "yes" shows ✓, "no" shows –; any other text is shown as is.
+karsilastirma:
+  - ozellik: Number of pages
+    degerler: [One page, Multi-page, Multi-page]
+  - ozellik: Design
+    degerler: [Modern, Tailored to you, Tailored to you]
+  - ozellik: Mobile-friendly
+    degerler: ["yes", "yes", "yes"]
+  - ozellik: Contact form
+    degerler: ["yes", "yes", "yes"]
+  - ozellik: Fast-loading page
+    degerler: ["yes", "yes", "yes"]
+  - ozellik: Content editing panel
+    degerler: ["no", "yes", "yes"]
+  - ozellik: Basic search engine (SEO) setup
+    degerler: ["no", "yes", "yes"]
+  - ozellik: Product and category pages
+    degerler: ["no", "no", "yes"]
+  - ozellik: Orders via WhatsApp or bank transfer
+    degerler: ["no", "no", "yes"]
+  - ozellik: Priority communication
+    degerler: ["no", "no", "yes"]
+
+# Price calculator add-ons. If "fiyat" is empty, the price in the Turkish file (same order) is used.
+eklentiler:
+  - ad: Second language (English version)
+    aciklama: An English version of the site with a language switch.
+  - ad: Logo design
+    aciklama: A logo made for your business.
+  - ad: Monthly maintenance
+    aciklama: Content updates, bug fixes, speed and security checks.

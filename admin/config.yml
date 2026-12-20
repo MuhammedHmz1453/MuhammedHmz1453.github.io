@@ -232,7 +232,7 @@ collections:
             widget: list
             collapsed: true
             summary: "{{baslik}}"
-            hint: "Sırayla 01, 02, 03… diye numaralanır. Liste boşsa bölüm görünmez."
+            hint: "Sırayla 1, 2, 3… diye numaralanır. Liste boşsa bölüm görünmez."
             fields:
               - { name: baslik, label: Başlık, widget: string, hint: "Kısa olsun. Örnek: Tasarım" }
               - { name: aciklama, label: Açıklama, widget: text, hint: "1–2 cümle." }
@@ -283,6 +283,45 @@ collections:
               - { name: fiyat_notu, label: Fiyatın altındaki not, widget: string, required: false, hint: "Örnek: tek seferlik, aylık, KDV dahil" }
               - { name: one_cikan, label: Öne çıkar (“Önerilen” etiketi), widget: boolean, default: false, required: false }
               - { name: maddeler, label: Pakette neler var, label_singular: Madde, widget: list, required: false }
+          - name: karsilastirma
+            label: Karşılaştırma tablosu
+            label_singular: Satır
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{ozellik}}"
+            hint: "“Paketleri yan yana karşılaştır” tablosu. Her satırda sırayla 3 değer olur: Başlangıç, Profesyonel, Premium. “evet” yazarsan ✓, “hayır” yazarsan – görünür; başka yazı aynen görünür. Liste boşsa tablo görünmez."
+            fields:
+              - { name: ozellik, label: Özellik, widget: string, hint: "Örnek: İçerik düzenleme paneli" }
+              - { name: degerler, label: "Değerler (Başlangıç, Profesyonel, Premium)", label_singular: Değer, widget: list, field: { name: deger, label: Değer, widget: string } }
+          - name: eklentiler
+            label: Fiyat hesaplayıcı eklentileri
+            label_singular: Eklenti
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{ad}} · {{fiyat}} TL"
+            hint: "“Fiyatını hesapla” bölümündeki isteğe bağlı eklentiler. Paket fiyatları yukarıdaki paketlerden alınır."
+            fields:
+              - { name: ad, label: Eklenti adı, widget: string, hint: "Örnek: Logo tasarımı" }
+              - { name: aciklama, label: Kısa açıklama, widget: string, required: false }
+              - { name: fiyat, label: Fiyat (TL), widget: number, value_type: int, min: 0, hint: "Yalnızca sayı. Örnek: 750" }
+              - { name: aylik, label: Aylık ücret, widget: boolean, default: false, required: false, hint: "Açıksa tek seferlik toplama eklenmez, “/ ay” olarak ayrıca gösterilir." }
+
+      # ---------- Hız puanları ----------
+      - name: hiz
+        icon: speed
+        label: Hız puanları
+        description: "“Bu site ne kadar hızlı?” kartındaki Google Lighthouse puanları. Yeniden ölçmek için pagespeed.web.dev'e sitenin adresini yaz ve “Mobil” sekmesindeki puanları gir."
+        file: _data/hiz.yml
+        fields:
+          - { name: goster, label: Kartı göster, widget: boolean, default: true, required: false }
+          - { name: tarih, label: Ölçüm tarihi, widget: string, hint: "Örnek: 20 Aralık 2026" }
+          - { name: tarih_en, label: Ölçüm tarihi (İngilizce), widget: string, required: false, hint: "Örnek: 20 December 2026" }
+          - { name: performans, label: Performans, widget: number, value_type: int, min: 0, max: 100 }
+          - { name: erisilebilirlik, label: Erişilebilirlik, widget: number, value_type: int, min: 0, max: 100 }
+          - { name: en_iyi_uygulamalar, label: En iyi uygulamalar, widget: number, value_type: int, min: 0, max: 100 }
+          - { name: seo, label: SEO, widget: number, value_type: int, min: 0, max: 100 }
 
       # ---------- SSS ----------
       - name: sss
@@ -585,6 +624,44 @@ collections:
           label: Pakette neler var
           label_singular: Madde
           widget: list
+          required: false
+      - name: karsilastirma
+        label: Karşılaştırma tablosu
+        label_singular: Satır
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{ozellik}}'
+        hint: 'Her satırda sırayla 3 değer olur: Starter, Professional, Premium. “yes” yazarsan ✓, “no” yazarsan – görünür; başka yazı aynen görünür. Boşsa Türkçe tablo kullanılır.'
+        fields:
+        - name: ozellik
+          label: Özellik
+          widget: string
+        - name: degerler
+          label: Değerler (Starter, Professional, Premium)
+          label_singular: Değer
+          widget: list
+          field: { name: deger, label: Değer, widget: string }
+      - name: eklentiler
+        label: Fiyat hesaplayıcı eklentileri
+        label_singular: Eklenti
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{ad}}'
+        hint: 'Sıra Türkçe dosyayla aynı olmalı. Fiyatı boş bırakırsan Türkçedeki fiyat kullanılır.'
+        fields:
+        - name: ad
+          label: Eklenti adı
+          widget: string
+        - name: aciklama
+          label: Kısa açıklama
+          widget: string
+          required: false
+        - name: fiyat
+          label: Fiyat (TL)
+          widget: number
+          value_type: int
           required: false
     - name: sss_en
       icon: help

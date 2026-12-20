@@ -34,3 +34,43 @@ paketler:
       - Ürün ve kategori sayfaları
       - Siparişler WhatsApp ya da havale/EFT ile (kartla online ödeme yok)
       - Öncelikli iletişim
+
+# Paketleri karşılaştırma tablosu. Değerler sırayla Başlangıç, Profesyonel, Premium içindir.
+# "evet" yazarsan ✓, "hayır" yazarsan – görünür; başka bir yazı aynen görünür.
+karsilastirma:
+  - ozellik: Sayfa sayısı
+    degerler: [Tek sayfa, Çok sayfalı, Çok sayfalı]
+  - ozellik: Tasarım
+    degerler: [Modern, Sana özel, Sana özel]
+  - ozellik: Telefona uyumlu
+    degerler: [evet, evet, evet]
+  - ozellik: İletişim formu
+    degerler: [evet, evet, evet]
+  - ozellik: Hızlı açılan sayfa
+    degerler: [evet, evet, evet]
+  - ozellik: İçerik düzenleme paneli
+    degerler: [hayır, evet, evet]
+  - ozellik: Arama motorları için temel ayarlar
+    degerler: [hayır, evet, evet]
+  - ozellik: Ürün ve kategori sayfaları
+    degerler: [hayır, hayır, evet]
+  - ozellik: WhatsApp ya da havale/EFT ile sipariş
+    degerler: [hayır, hayır, evet]
+  - ozellik: Öncelikli iletişim
+    degerler: [hayır, hayır, evet]
+
+# Fiyat hesaplayıcıdaki eklentiler. Fiyat yalnızca sayı olarak yazılır (örnek: 750).
+# "aylik: true" olanlar tek seferlik toplama eklenmez, ayrıca "/ ay" olarak gösterilir.
+eklentiler:
+  - ad: İkinci dil (İngilizce sürüm)
+    aciklama: Sitenin İngilizce sürümü ve dil değiştirme düğmesi.
+    fiyat: 750
+    aylik: false
+  - ad: Logo tasarımı
+    aciklama: İşletmene özel logo.
+    fiyat: 1000
+    aylik: false
+  - ad: Aylık bakım
+    aciklama: İçerik güncelleme, hata düzeltme, hız ve güvenlik kontrolleri.
+    fiyat: 300
+    aylik: true

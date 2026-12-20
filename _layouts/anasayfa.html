@@ -413,6 +413,38 @@
         </article>
         {%- endfor %}
       </div>
+      <!-- "Bu site ne kadar hızlı?" kartı: puanlar _data/hiz.yml'den (Google Lighthouse, telefon) gelir -->
+      {%- assign hz = site.data.hiz -%}
+      {%- if hz.goster %}
+      {%- capture hz_url %}{{ site.url }}{{ t.ana_url }}{% endcapture %}
+      <div class="hiz" data-hiz data-reveal>
+        <div class="hiz__metin">
+          <span class="test__ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
+          <h3 class="hiz__baslik">{{ t.hiz_baslik }}</h3>
+          <p class="hiz__alt">{{ t.hiz_alt }}</p>
+          <p class="hiz__olcum">{{ t.hiz_olcum }}: {% if lang == "en" %}{{ hz.tarih_en | default: hz.tarih }}{% else %}{{ hz.tarih }}{% endif %} · <a href="https://pagespeed.web.dev/analysis?url={{ hz_url | url_encode }}&amp;form_factor=mobile" target="_blank" rel="noopener" title="{{ t.hiz_kendin_not }}">{{ t.hiz_kendin }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
+        </div>
+        <ul class="hiz__puanlar">
+          {%- assign hz_anahtarlar = "performans,erisilebilirlik,en_iyi_uygulamalar,seo" | split: "," %}
+          {%- for k in hz_anahtarlar %}
+          {%- assign p = hz[k] | default: 0 -%}
+          {%- case k -%}
+            {%- when "performans" -%}{%- assign hz_ad = t.hiz_performans -%}
+            {%- when "erisilebilirlik" -%}{%- assign hz_ad = t.hiz_erisilebilirlik -%}
+            {%- when "en_iyi_uygulamalar" -%}{%- assign hz_ad = t.hiz_en_iyi -%}
+            {%- else -%}{%- assign hz_ad = t.hiz_seo -%}
+          {%- endcase %}
+          <li class="hiz__puan{% if p >= 90 %} is-iyi{% elsif p >= 50 %} is-orta{% else %} is-zayif{% endif %}" style="--p: {{ p }}">
+            <span class="hiz__halka">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="hiz__iz" cx="32" cy="32" r="28"/><circle class="hiz__dolu" cx="32" cy="32" r="28" pathLength="100"/></svg>
+              <b data-hiz-sayi="{{ p }}">{{ p }}</b><span class="sr-only"> / 100</span>
+            </span>
+            <span class="hiz__ad">{{ hz_ad }}</span>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
     </section>
     {%- endif %}
 
@@ -513,6 +545,57 @@
       {%- if fy.not and fy.not != "" %}
       <p class="plans__note" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>{{ fy.not | escape }}</span></p>
       {%- endif %}
+      <!-- Paket karşılaştırma tablosu: satırlar panelden (Paketlerim → Karşılaştırma) gelir -->
+      {%- assign kiyas = fy.karsilastirma | default: TR.fiyatlar.karsilastirma %}
+      {%- if kiyas.size > 0 %}
+      {%- assign one_i = -1 -%}
+      {%- for pk in fy.paketler -%}
+        {%- assign pk0 = TR.fiyatlar.paketler[forloop.index0] -%}
+        {%- if pk.one_cikan == nil %}{% assign o = pk0.one_cikan %}{% else %}{% assign o = pk.one_cikan %}{% endif -%}
+        {%- if o %}{% assign one_i = forloop.index0 %}{% endif -%}
+      {%- endfor %}
+      <details class="kiyas" data-reveal>
+        <summary class="kiyas__ac">
+          <svg class="kiyas__ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9M15 21V9"/></svg>
+          <span>{{ t.kiyas_ac }}</span>
+          <svg class="kiyas__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        </summary>
+        <div class="kiyas__kutu">
+          <table class="kiyas__tablo">
+            <caption class="sr-only">{{ t.kiyas_ac }}</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="kiyas__oz">{{ t.kiyas_ozellik }}</th>
+                {%- for pk in fy.paketler %}
+                {%- assign pk0 = TR.fiyatlar.paketler[forloop.index0] -%}
+                {%- assign pk_fiyat = pk.fiyat | default: pk0.fiyat %}
+                <th scope="col"{% if forloop.index0 == one_i %} class="is-one"{% endif %}><span class="kiyas__ad">{{ pk.ad | escape }}</span><span class="kiyas__fiyat">{% if pk_fiyat and pk_fiyat != "" %}{{ pk_fiyat | escape }}{% else %}{{ t.teklife_gore }}{% endif %}</span></th>
+                {%- endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {%- for r in kiyas %}
+              <tr>
+                <th scope="row">{{ r.ozellik | escape }}</th>
+                {%- for d in r.degerler %}
+                {%- assign d_yazi = d | downcase %}
+                <td{% if forloop.index0 == one_i %} class="is-one"{% endif %}>
+                  {%- if d == true or d_yazi == "evet" or d_yazi == "yes" -%}
+                  <svg class="kiyas__var" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="sr-only">{{ t.kiyas_var }}</span>
+                  {%- elsif d == false or d_yazi == "hayır" or d_yazi == "no" -%}
+                  <span class="kiyas__yok" aria-hidden="true"></span><span class="sr-only">{{ t.kiyas_yok }}</span>
+                  {%- else -%}
+                  <span class="kiyas__yazi">{{ d | escape }}</span>
+                  {%- endif -%}
+                </td>
+                {%- endfor %}
+              </tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      {%- endif %}
       <!-- Paket testi: birkaç soruyla uygun paketi önerir (yalnızca JS ile görünür).
            Sıralama paket listesindeki yere göredir: 1. Başlangıç, 2. Profesyonel, 3. Premium. -->
       {%- if fy.paketler.size == 3 %}
@@ -584,6 +667,74 @@
         </div>
       </div>
       {%- endif %}
+
+      <!-- Fiyat hesaplayıcı (yalnızca JS ile görünür). Paket fiyatları kartlardan, eklentiler panelden
+           (Paketlerim → Eklentiler) gelir. "aylik" olan eklentiler toplama değil, ayrıca "/ ay" olarak eklenir. -->
+      <div class="hesap" data-hesap hidden data-reveal
+           data-tek="{{ t.hesap_tek | escape }}" data-ay="{{ t.hesap_ay | escape }}" data-teklife="{{ t.hesap_teklife | escape }}"
+           data-mesaj="{{ t.hesap_mesaj | escape }}" data-tahmini="{{ t.hesap_tahmini | escape }}">
+        <div class="test__bas">
+          <span class="test__ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg></span>
+          <div>
+            <h3 class="test__baslik" id="hesap-baslik">{{ t.hesap_baslik }}</h3>
+            <p class="test__alt">{{ t.hesap_alt }}</p>
+          </div>
+        </div>
+        <div class="hesap__izgara">
+          <div class="hesap__secim">
+            <fieldset class="hesap__grup">
+              <legend class="hesap__legend"><span class="hesap__no" aria-hidden="true">1</span>{{ t.hesap_paket }}</legend>
+              <div class="hesap__paketler">
+                {%- for pk in fy.paketler %}
+                {%- assign pk0 = TR.fiyatlar.paketler[forloop.index0] -%}
+                {%- assign pk_fiyat = pk.fiyat | default: pk0.fiyat -%}
+                {%- if pk.one_cikan == nil %}{% assign o = pk0.one_cikan %}{% else %}{% assign o = pk.one_cikan %}{% endif %}
+                <label class="hesap__paket">
+                  <input type="radio" name="hesap-paket" value="{{ forloop.index0 }}" data-ad="{{ pk.ad | escape }}" data-fiyat="{{ pk_fiyat | escape }}"{% if o %} checked{% endif %}>
+                  <span class="hesap__secenek">
+                    <span class="hesap__radyo" aria-hidden="true"></span>
+                    <span class="hesap__ad">{{ pk.ad | escape }}</span>
+                    <span class="hesap__tutar">{% if pk_fiyat and pk_fiyat != "" %}{{ pk_fiyat | escape }}{% else %}{{ t.hesap_teklife }}{% endif %}</span>
+                  </span>
+                </label>
+                {%- endfor %}
+              </div>
+            </fieldset>
+            {%- assign ekler = fy.eklentiler | default: TR.fiyatlar.eklentiler %}
+            {%- if ekler.size > 0 %}
+            <fieldset class="hesap__grup">
+              <legend class="hesap__legend"><span class="hesap__no" aria-hidden="true">2</span>{{ t.hesap_ek }} <small>{{ t.hesap_ek_not }}</small></legend>
+              <div class="hesap__ekler">
+                {%- for e in ekler %}
+                {%- assign e0 = TR.fiyatlar.eklentiler[forloop.index0] -%}
+                {%- assign e_fiyat = e.fiyat | default: e0.fiyat -%}
+                {%- if e.aylik == nil %}{% assign e_ay = e0.aylik %}{% else %}{% assign e_ay = e.aylik %}{% endif %}
+                <label class="hesap__ek">
+                  <input type="checkbox" data-ad="{{ e.ad | escape }}" data-fiyat="{{ e_fiyat }}" data-aylik="{% if e_ay %}1{% else %}0{% endif %}">
+                  <span class="hesap__secenek">
+                    <span class="hesap__tik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="hesap__ek-metin"><b>{{ e.ad | escape }}</b>{% if e.aciklama and e.aciklama != "" %}<small>{{ e.aciklama | escape }}</small>{% endif %}</span>
+                    <span class="hesap__tutar" data-ek-tutar></span>
+                  </span>
+                </label>
+                {%- endfor %}
+              </div>
+            </fieldset>
+            {%- endif %}
+          </div>
+          <div class="hesap__ozet">
+            <p class="hesap__etiket">{{ t.hesap_toplam }}</p>
+            <p class="hesap__toplam" aria-live="polite" aria-atomic="true"><b data-hesap-toplam></b><small data-hesap-tek>{{ t.hesap_tek }}</small></p>
+            <p class="hesap__aylik" data-hesap-aylik hidden></p>
+            <ul class="hesap__kalemler" data-hesap-kalemler></ul>
+            <a class="lg-btn lg-btn--xl lg-btn--primary hesap__cta" href="#{{ t.id.iletisim }}" data-paket="" data-hesap-teklif>
+              <span>{{ t.hesap_teklif }}</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <p class="hesap__not">{{ t.hesap_not }}</p>
+          </div>
+        </div>
+      </div>
     </section>
     {%- endif %}
 

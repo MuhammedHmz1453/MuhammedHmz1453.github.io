@@ -73,6 +73,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupSelects();
   setupPlanCta();
   setupTest();
+  setupHesap();
+  setupHiz();
   setupAltCubuk();
 
   const year = document.querySelector('[data-year]');
@@ -1002,3 +1004,128 @@ function setupLangSwitch() {
   window.addEventListener('pageshow', (e) => { if (e.persisted) gidiyor = false; });
 }
 
+
+// ============ Fiyat hesaplayıcı ============
+// Paket + eklentiler seçilir, tahmini toplam canlı hesaplanır.
+// "Bu seçimle teklif al" formda paketi seçer ve seçimi mesaj alanına yazar.
+function setupHesap() {
+  const kutu = document.querySelector('[data-hesap]');
+  if (!kutu) return;
+  kutu.hidden = false;
+
+  const d = kutu.dataset;
+  const paketler = [...kutu.querySelectorAll('input[name="hesap-paket"]')];
+  const ekler = [...kutu.querySelectorAll('.hesap__ek input')];
+  const toplamEl = kutu.querySelector('[data-hesap-toplam]');
+  const tekEl = kutu.querySelector('[data-hesap-tek]');
+  const aylikEl = kutu.querySelector('[data-hesap-aylik]');
+  const kalemEl = kutu.querySelector('[data-hesap-kalemler]');
+  const teklif = kutu.querySelector('[data-hesap-teklif]');
+  const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const sayi = (v) => { const n = parseInt(String(v || '').replace(/\D/g, ''), 10); return Number.isFinite(n) ? n : null; };
+  const tl = (n) => `${n.toLocaleString(DIL === 'en' ? 'en-US' : 'tr-TR')} TL`;
+
+  ekler.forEach((e) => {
+    const n = sayi(e.dataset.fiyat);
+    const yer = e.closest('.hesap__ek').querySelector('[data-ek-tutar]');
+    if (yer && n !== null) yer.textContent = `+${tl(n)}${e.dataset.aylik === '1' ? ` / ${d.ay}` : ''}`;
+  });
+  if (!paketler.some((r) => r.checked) && paketler[0]) paketler[0].checked = true;
+
+  // Toplam yumuşak geçişle sayarak değişir
+  let gosterilen = null;
+  let anim = 0;
+  const say = (hedef) => {
+    cancelAnimationFrame(anim);
+    if (gosterilen === null || azHareket.matches) { gosterilen = hedef; toplamEl.textContent = tl(hedef); return; }
+    const bas = gosterilen;
+    const t0 = performance.now();
+    const adim = (t) => {
+      const k = Math.min(1, (t - t0) / 450);
+      const e = 1 - Math.pow(1 - k, 3);
+      gosterilen = Math.round(bas + (hedef - bas) * e);
+      toplamEl.textContent = tl(gosterilen);
+      if (k < 1) anim = requestAnimationFrame(adim);
+    };
+    anim = requestAnimationFrame(adim);
+  };
+
+  let ozet = '';
+  const hesapla = () => {
+    const pk = paketler.find((r) => r.checked);
+    if (!pk) return;
+    const pkFiyat = sayi(pk.dataset.fiyat);
+    let tek = pkFiyat || 0;
+    let aylik = 0;
+    const satirlar = [[pk.dataset.ad, pkFiyat === null ? d.teklife : tl(pkFiyat)]];
+    const secilen = [];
+    ekler.filter((e) => e.checked).forEach((e) => {
+      const n = sayi(e.dataset.fiyat) || 0;
+      const ay = e.dataset.aylik === '1';
+      if (ay) aylik += n; else tek += n;
+      secilen.push(e.dataset.ad);
+      satirlar.push([e.dataset.ad, `+${tl(n)}${ay ? ` / ${d.ay}` : ''}`]);
+    });
+    kutu.querySelectorAll('.hesap__paket, .hesap__ek').forEach((l) => l.classList.toggle('is-secili', l.querySelector('input').checked));
+
+    if (pkFiyat === null) {
+      cancelAnimationFrame(anim); gosterilen = null;
+      toplamEl.textContent = d.teklife;
+      tekEl.hidden = true;
+    } else {
+      say(tek);
+      tekEl.hidden = false;
+    }
+    aylikEl.hidden = aylik === 0;
+    aylikEl.textContent = aylik ? `+ ${tl(aylik)} / ${d.ay}` : '';
+    kalemEl.replaceChildren(...satirlar.map(([ad, tutar]) => {
+      const li = document.createElement('li');
+      const a = document.createElement('span'); a.textContent = ad;
+      const b = document.createElement('span'); b.textContent = tutar;
+      li.append(a, b);
+      return li;
+    }));
+    teklif.dataset.paket = pk.dataset.ad;
+    const fiyatYazi = pkFiyat === null ? d.teklife : `${tl(tek)}${aylik ? ` + ${tl(aylik)} / ${d.ay}` : ''}`;
+    ozet = `${d.mesaj} ${[pk.dataset.ad, ...secilen].join(' + ')}. ${d.tahmini}: ${fiyatYazi}.`;
+  };
+
+  kutu.addEventListener('change', hesapla);
+  hesapla();
+
+  // Teklif: paket setupPlanCta ile seçilir; seçim özeti mesajın başına yazılır (önceki özet varsa değişir)
+  teklif.addEventListener('click', () => {
+    const mesaj = document.getElementById('f-mesaj');
+    if (!mesaj) return;
+    const satirlar = mesaj.value.split('\n').filter((l) => !l.startsWith(d.mesaj));
+    const kalan = satirlar.join('\n').replace(/^\n+/, '');
+    mesaj.value = `${ozet}\n${kalan ? `\n${kalan}` : '\n'}`;
+    mesaj.dispatchEvent(new Event('input', { bubbles: true }));
+    setTimeout(() => { mesaj.setSelectionRange(mesaj.value.length, mesaj.value.length); }, 720);
+  });
+}
+
+// ============ "Bu site ne kadar hızlı?" ============
+// Halkalar ve sayılar kart görününce dolar. Hareket azaltma açıksa doğrudan son hâli görünür.
+function setupHiz() {
+  const kart = document.querySelector('[data-hiz]');
+  if (!kart || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const sayilar = [...kart.querySelectorAll('[data-hiz-sayi]')];
+  kart.classList.add('hiz--hazir');
+  sayilar.forEach((b) => { b.textContent = '0'; });
+  const io = new IntersectionObserver((girdiler) => {
+    if (!girdiler.some((g) => g.isIntersecting)) return;
+    io.disconnect();
+    kart.classList.add('is-dolu');
+    const t0 = performance.now();
+    const adim = (t) => {
+      const k = Math.min(1, (t - t0) / 1200);
+      const e = 1 - Math.pow(1 - k, 3);
+      sayilar.forEach((b) => { b.textContent = String(Math.round(Number(b.dataset.hizSayi) * e)); });
+      if (k < 1) requestAnimationFrame(adim);
+    };
+    requestAnimationFrame(adim);
+  }, { threshold: 0.4 });
+  io.observe(kart);
+}

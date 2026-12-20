@@ -78,6 +78,34 @@ tr:
   test_teklif: Bu paketle teklif al
   test_tekrar: Testi yeniden başlat
   test_not: Bu yalnızca bir öneri; formda istediğin paketi seçebilirsin.
+  kiyas_ac: Paketleri yan yana karşılaştır
+  kiyas_ozellik: Özellik
+  kiyas_var: Var
+  kiyas_yok: Yok
+  kiyas_fiyat: Fiyat
+  hesap_baslik: Fiyatını hesapla
+  hesap_alt: Paketini ve eklemek istediklerini seç, tahmini fiyatı hemen gör.
+  hesap_paket: Site türü
+  hesap_ek: Eklemek istediklerin
+  hesap_ek_not: İsteğe bağlı
+  hesap_toplam: Tahmini toplam
+  hesap_tek: tek seferlik
+  hesap_ay: ay
+  hesap_ayrica: Ayrıca
+  hesap_teklife: Teklife göre
+  hesap_not: Tahmini fiyattır. Kesin fiyat, ihtiyaçlarını konuştuktan sonra ücretsiz teklifte netleşir.
+  hesap_teklif: Bu seçimle teklif al
+  hesap_mesaj: "Fiyat hesaplayıcıdaki seçimim:"
+  hesap_tahmini: Tahmini
+  hiz_baslik: Bu site ne kadar hızlı?
+  hiz_alt: Google Lighthouse ile telefon görünümünde ölçüldü. Senin siten de aynı özenle hazırlanır.
+  hiz_performans: Performans
+  hiz_erisilebilirlik: Erişilebilirlik
+  hiz_en_iyi: En iyi uygulamalar
+  hiz_seo: SEO
+  hiz_olcum: Ölçüm
+  hiz_kendin: Kendin ölç
+  hiz_kendin_not: Sonuç, bağlantıya göre birkaç puan değişebilir.
   alt_cubuk: Hızlı iletişim
   sss_baslik: SSS
   kopyalamak_icin: Kopyalamak için tıkla
@@ -196,6 +224,34 @@ en:
   test_teklif: Get a quote for this package
   test_tekrar: Start the quiz again
   test_not: This is only a suggestion; you can pick any package in the form.
+  kiyas_ac: Compare packages side by side
+  kiyas_ozellik: Feature
+  kiyas_var: Included
+  kiyas_yok: Not included
+  kiyas_fiyat: Price
+  hesap_baslik: Estimate your price
+  hesap_alt: Pick your package and any extras to see an estimated price right away.
+  hesap_paket: Type of site
+  hesap_ek: Extras
+  hesap_ek_not: Optional
+  hesap_toplam: Estimated total
+  hesap_tek: one-time
+  hesap_ay: month
+  hesap_ayrica: Plus
+  hesap_teklife: Quote-based
+  hesap_not: This is an estimate. The final price is set in your free quote after we talk about what you need.
+  hesap_teklif: Get a quote with this selection
+  hesap_mesaj: "My selection in the price calculator:"
+  hesap_tahmini: Estimate
+  hiz_baslik: How fast is this site?
+  hiz_alt: Measured with Google Lighthouse in mobile view. Your site gets the same care.
+  hiz_performans: Performance
+  hiz_erisilebilirlik: Accessibility
+  hiz_en_iyi: Best practices
+  hiz_seo: SEO
+  hiz_olcum: Measured on
+  hiz_kendin: Measure it yourself
+  hiz_kendin_not: Results may vary by a few points depending on the connection.
   alt_cubuk: Quick contact
   sss_baslik: FAQ
   kopyalamak_icin: Click to copy
