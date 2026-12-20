@@ -1,6 +1,9 @@
 # GitHub Pages bu siteyi Jekyll ile derler: _data/ klasöründeki içerik index.html'e yerleştirilir.
 # Sitenin asıl adresi (paylaşım önizlemesi ve arama motorları için)
 url: https://karacadesign.vercel.app
+# Teklif formu anahtarı (web3forms.com). Herkese açık bir anahtardır, şifre değildir.
+# Boş bırakılırsa form yedek olarak FormSubmit'i kullanır.
+web3forms_anahtar: ""
 
 exclude:
   - README.md

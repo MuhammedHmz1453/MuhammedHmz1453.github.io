@@ -703,13 +703,23 @@
 
         </div>
 
-        <!-- Mesajlar FormSubmit (formsubmit.co) ile doğrudan İletişim'deki e-posta adresine gelir.
-             JS çalışmazsa form yine FormSubmit'e gönderilir ve siteye geri dönülür. Ayrıntı README.md'de. -->
+        {%- assign w3 = site.web3forms_anahtar | default: "" | strip -%}
+        <!-- Mesajlar Web3Forms (web3forms.com) ile doğrudan İletişim'deki e-posta adresine gelir.
+             Anahtar _config.yml'deki web3forms_anahtar'dadır; boşsa yedek olarak FormSubmit kullanılır.
+             JS çalışmazsa form yine servise gönderilir ve siteye geri dönülür. Ayrıntı README.md'de. -->
+        {%- if w3 != "" %}
+        <form class="form" action="https://api.web3forms.com/submit" method="POST" data-contact-form data-w3="{{ w3 | escape }}" novalidate data-reveal style="--i: 1">
+          <input type="hidden" name="access_key" value="{{ w3 | escape }}">
+          <input type="hidden" name="subject" value="{{ t.form_konu }}">
+          <input type="hidden" name="from_name" value="{{ site.title | default: 'Karaca Design' }}">
+          <input type="hidden" name="redirect" value="{{ site.url }}{{ t.ana_url }}#{{ t.id.iletisim }}">
+        {%- else %}
         <form class="form" action="https://formsubmit.co/{{ i0.eposta | escape }}" method="POST" data-contact-form novalidate data-reveal style="--i: 1">
           <input type="hidden" name="_subject" value="{{ t.form_konu }}">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="{{ site.url }}{{ t.ana_url }}#{{ t.id.iletisim }}">
+        {%- endif %}
           <!-- Spam botları için tuzak alan: insanlar görmez, doldurulursa mesaj gönderilmez -->
           <input class="form__honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form__bas">

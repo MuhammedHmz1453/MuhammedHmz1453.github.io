@@ -196,7 +196,7 @@ function showToast(text, ok = true) {
 }
 
 // ---------- İletişim formu ----------
-// Mesaj FormSubmit (formsubmit.co) ile doğrudan e-posta adresine gönderilir; sayfa yenilenmez.
+// Mesaj Web3Forms (anahtar yoksa FormSubmit) ile doğrudan e-posta adresine gönderilir; sayfa yenilenmez.
 function setupContactForm() {
   const form = document.querySelector('[data-contact-form]');
   const link = document.querySelector('[data-email]');
@@ -320,17 +320,28 @@ function setupContactForm() {
 
     try {
       // URL kodlu gövde "basit istek" sayılır: tarayıcı önce ayrı bir CORS ön isteği göndermez
-      const res = await fetch(`https://formsubmit.co/ajax/${to}`, {
+      const alanlar = {
+        Hizmet: hizmet,
+        Paket: paket,
+        'İhtiyaçlar': message,
+        Dil: DIL === 'en' ? 'İngilizce (English)' : 'Türkçe',
+        'KVKK onayı': `Aydınlatma metni okundu, yurt dışına aktarıma açık rıza verildi (${new Date().toLocaleString('tr-TR')})`,
+      };
+      const w3 = form.dataset.w3;
+      const res = await fetch(w3 ? 'https://api.web3forms.com/submit' : `https://formsubmit.co/ajax/${to}`, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: new URLSearchParams({
+        body: new URLSearchParams(w3 ? {
+          access_key: w3,
+          subject: konu,
+          from_name: 'Karaca Design',
+          name,
+          email,
+          ...alanlar,
+        } : {
           Ad: name,
           email,
-          Hizmet: hizmet,
-          Paket: paket,
-          'İhtiyaçlar': message,
-          Dil: DIL === 'en' ? 'İngilizce (English)' : 'Türkçe',
-          'KVKK onayı': `Aydınlatma metni okundu, yurt dışına aktarıma açık rıza verildi (${new Date().toLocaleString('tr-TR')})`,
+          ...alanlar,
           _replyto: email,
           _subject: konu,
           _template: 'table',
