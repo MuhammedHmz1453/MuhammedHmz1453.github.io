@@ -2724,3 +2724,6 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .project__shot, .project__preview { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .service__icon, .why__icon { transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
 .showcase__item { transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease-out; }
+
+/* Fareyle seçilen yazının vurgusu: mor */
+::selection { background: #8b5cf6; color: #ffffff; }
