@@ -2784,3 +2784,17 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 @media (prefers-reduced-motion: reduce) {
   .lang__btn:hover .lang__globe { transform: none; }
 }
+
+/* ---------- Mor vurgular (#8b5cf6) ----------
+   Düğmeler ve bağlantılar mavi kalır; mor; simgeler, tik işaretleri, menü alt çizgisi
+   ve SSS'de açık soru gibi yazı olmayan ayrıntılarda kullanılır (okunabilirlik için). */
+:root { --mor: #8b5cf6; --mor-zemin: rgba(139, 92, 246, .1); }
+.service__icon, .why__icon { color: var(--mor); background: var(--mor-zemin); box-shadow: none; }
+.checklist li::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat,
+    var(--mor);
+}
+.mnav__link::after, .footer__nav a::after { background: var(--mor); }
+.faq__item[open] .faq__icon { background: var(--mor); border-color: transparent; color: #ffffff; }
+.lang__btn:hover .lang__globe { color: var(--mor); }
