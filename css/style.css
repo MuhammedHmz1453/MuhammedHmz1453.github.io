@@ -2986,19 +2986,21 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 
 /* ==========================================================
    Sayfa arka planı: üstten yayılan açık çivit (indigo) ışığı.
-   Sayfanın en üstünde bir ekran boyunca; aşağı doğru mat zemine karışır.
+   Ekrana sabit: sitenin her yerinde, kaydırırken de arkada durur.
    ========================================================== */
-body {
-  background:
-    radial-gradient(125% 125% at 50% -50%, #c7d2fe 40%, transparent 100%) 50% 0 / 100% 100vh no-repeat,
-    var(--paper);
+:root {
+  --site-glow: radial-gradient(125% 125% at 50% -50%, #c7d2fe 40%, transparent 100%);
+  /* çivit zeminde de rahat okunsun diye açıklama yazıları bir ton koyu */
+  --muted: #58585d;
+  --spot-muted: #58585d;
 }
-@supports (height: 100svh) {
-  body {
-    background:
-      radial-gradient(125% 125% at 50% -50%, #c7d2fe 40%, transparent 100%) 50% 0 / 100% 100svh no-repeat,
-      var(--paper);
-  }
+.site-footer { --ft-muted: #58585d; }
+/* bölüm etiketleri (#hizmetler vb.): çivit zeminde de okunsun diye koyu mavi */
+.anchor { color: #0055b3; }
+/* kaydırınca menü çubuğu: gri şerit yerine üstteki çivit ışıkla kaynaşan buzlu cam */
+.site-header.is-scrolled:not(.is-open) {
+  background: rgba(214, 221, 254, .7);
+  box-shadow: 0 1px 0 rgba(99, 102, 241, .14), 0 12px 30px -24px rgba(49, 46, 129, .25);
 }
 
 /* ==========================================================
