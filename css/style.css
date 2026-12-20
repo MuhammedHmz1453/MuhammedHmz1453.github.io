@@ -4320,3 +4320,50 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* ==========================================================
+   Neden Biz: üç parça (nedenler, hız, ücretsiz kontrol) tek ekrana sığsın.
+   Neden kutularında simge başlığın yanında; geniş ekranda hız kartıyla
+   ücretsiz kontrol yan yana durur.
+   ========================================================== */
+.why__item { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; align-content: start; }
+.why__icon { width: 42px; height: 42px; margin-bottom: 0; border-radius: 12px; }
+.why__icon svg { width: 21px; height: 21px; }
+.why__item h3 { font-size: 1.125rem; line-height: 1.25; }
+.why__item p { grid-column: 1 / -1; margin-top: 12px; font-size: .9375rem; line-height: 1.5; }
+@media (min-width: 1100px) { .why__item { padding: 22px; } }
+
+.neden__ikili { display: grid; gap: 16px; margin-top: 16px; }
+.neden__ikili > .hiz, .neden__ikili > .kontrol { margin: 0; }
+@media (min-width: 1100px) {
+  .neden__ikili { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; }
+  /* yan yana iki kart: içerik alt alta, sıkı */
+  .neden__ikili > .hiz, .neden__ikili > .kontrol {
+    grid-template-columns: minmax(0, 1fr); align-content: start; gap: 18px;
+    padding: 26px 28px;
+  }
+  .neden__ikili .test__ikon { width: 40px; height: 40px; margin-bottom: 0; border-radius: 12px; }
+  .hiz__metin, .kontrol__metin { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  .hiz__metin > :not(.test__ikon), .kontrol__metin > :not(.test__ikon) { grid-column: 1 / -1; }
+  .hiz__metin > .hiz__baslik, .kontrol__metin > .kontrol__baslik { grid-column: 2; }
+  .hiz__alt, .kontrol__alt { margin-top: 10px; max-width: none; }
+  .neden__ikili .hiz__puanlar { gap: 12px; }
+  .neden__ikili .hiz__halka { width: 68px; height: 68px; }
+  .neden__ikili .hiz__halka b { font-size: 1.125rem; }
+  .neden__ikili .hiz__puan { gap: 8px; }
+  .neden__ikili .hiz__olcum { margin-top: 8px; }
+  /* puan halkaları kartın altına otursun (yandaki formla aynı hizada) */
+  .neden__ikili .hiz { display: flex; flex-direction: column; justify-content: space-between; }
+  /* ücretsiz kontrol: adres ve düğme tek satırda, beyaz kutu yok */
+  .neden__ikili .kontrol__liste { margin-top: 12px; }
+  .neden__ikili .kontrol__form {
+    grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 6px;
+    padding: 0; background: none; box-shadow: none;
+  }
+  .neden__ikili .kontrol__hata, .neden__ikili .kontrol__not { grid-column: 1 / -1; }
+  /* etiket ekran okuyucuda kalır; görünürde kutunun içindeki örnek yeterli */
+  .neden__ikili .kontrol__etiket { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .neden__ikili .kontrol__dugme { width: auto; margin-top: 0; min-height: 52px; }
+  .neden__ikili .kontrol__satir { background: #fff; }
+  .neden__ikili .kontrol__not { text-align: left; margin-top: 2px; }
+}

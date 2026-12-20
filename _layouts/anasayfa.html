@@ -454,6 +454,8 @@
         </article>
         {%- endfor %}
       </div>
+      <!-- Hız kartı ve ücretsiz kontrol: geniş ekranda yan yana (bölümün üç parçası tek ekrana sığsın) -->
+      <div class="neden__ikili">
       <!-- "Bu site ne kadar hızlı?" kartı: puanlar _data/hiz.yml'den (Google Lighthouse, telefon) gelir -->
       {%- assign hzp = site.data.hiz -%}
       {%- if hzp.goster %}
@@ -515,6 +517,7 @@
           </button>
           <p class="kontrol__not">{{ t.kontrol_not }}</p>
         </form>
+      </div>
       </div>
     </section>
     {%- endif %}
