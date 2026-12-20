@@ -49,8 +49,6 @@ tr:
   canli_link: Canlı link
   deste_onceki: Önceki proje
   deste_sonraki: Sonraki proje
-  deste_durdur: Otomatik geçişi durdur
-  deste_oynat: Otomatik geçişi başlat
   deste_kart: Proje
   fiyatlar_baslik: Paketlerimiz
   onerilen: Önerilen
@@ -141,8 +139,6 @@ en:
   canli_link: Live link
   deste_onceki: Previous project
   deste_sonraki: Next project
-  deste_durdur: Pause autoplay
-  deste_oynat: Start autoplay
   deste_kart: Project
   fiyatlar_baslik: Our packages
   onerilen: Recommended

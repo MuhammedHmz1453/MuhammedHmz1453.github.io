@@ -435,11 +435,9 @@ function setupHeroGlow() {
   box.addEventListener('pointerleave', () => box.classList.remove('is-pointer'));
 }
 
-// ---------- Projeler: dönen kart destesi ----------
-// Kartlar üst üste durur; öndeki birkaç saniyede bir dönerek yana çıkar ve destenin
-// arkasına geçer, sıradaki öne gelir. Oklar, noktalar, durdur düğmesi, klavye ok tuşları
-// ve telefonda kaydırma ile de geçilir. Üzerine gelince, odaklanınca, ekrandan çıkınca
-// ve sekme gizlenince durur. "Hareketi azalt" açıksa kendiliğinden dönmez.
+// ---------- Projeler kaydırıcısı ----------
+// Ortadaki proje önde, öncekiyle sonraki yanlarda bulanık görünür. Kendiliğinden geçmez;
+// oklar, noktalar, klavye ok tuşları, yan karta tıklama ve sürükleme (fare, parmak) ile geçilir.
 function setupDeste() {
   const kutu = document.querySelector('[data-deste]');
   if (!kutu) return;
@@ -449,21 +447,13 @@ function setupDeste() {
   const kontrol = kutu.querySelector('.deste__kontrol');
   if (n < 2 || !kontrol) return;
   const noktalar = [...kutu.querySelectorAll('[data-deste-nokta]')];
-  const durdurBtn = kutu.querySelector('[data-deste-durdur]');
   const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const SURE = 6000; // her proje ortada kaç milisaniye kalır
   let aktif = 0;
-  let gecen = 0;
-  let son = 0;
-  let raf = 0;
-  let kullaniciDurdurdu = azHareket.matches;
-  let uzerinde = false;
-  let odakta = false;
-  let gorunur = false;
   let surukleniyor = false;
   const konumlar = new Array(n).fill(0);
 
   liste.classList.add('is-deste');
+  liste.setAttribute('aria-live', 'polite');
   kontrol.hidden = false;
 
   // Kartın ortaya göre yeri: 0 ortada, -1 solda, 1 sağda (dairesel)
@@ -505,38 +495,12 @@ function setupDeste() {
     const yeni = ((hedef % n) + n) % n;
     if (yeni === aktif) { ciz(false); return; }
     aktif = yeni;
-    gecen = 0;
-    kutu.style.setProperty('--ilerleme', '0');
     ciz(true);
-  };
-
-  const oynuyor = () => !kullaniciDurdurdu && !uzerinde && !odakta && !surukleniyor && gorunur && !document.hidden;
-  const dongu = (zaman) => {
-    raf = 0;
-    if (!oynuyor()) { son = 0; return; }
-    if (son) gecen += Math.min(100, zaman - son);
-    son = zaman;
-    if (gecen >= SURE) git(aktif + 1);
-    kutu.style.setProperty('--ilerleme', String(Math.min(1, gecen / SURE)));
-    raf = requestAnimationFrame(dongu);
-  };
-  const guncelle = () => {
-    const calisiyor = oynuyor();
-    kutu.classList.toggle('is-oynuyor', calisiyor);
-    kutu.classList.toggle('is-durdu', kullaniciDurdurdu);
-    liste.setAttribute('aria-live', calisiyor ? 'off' : 'polite');
-    if (durdurBtn) {
-      durdurBtn.classList.toggle('is-durdu', kullaniciDurdurdu);
-      durdurBtn.setAttribute('aria-label', kullaniciDurdurdu ? kutu.dataset.oynat : kutu.dataset.durdur);
-      durdurBtn.title = durdurBtn.getAttribute('aria-label');
-    }
-    if (calisiyor && !raf) { son = 0; raf = requestAnimationFrame(dongu); }
   };
 
   kutu.querySelector('[data-deste-onceki]')?.addEventListener('click', () => git(aktif - 1));
   kutu.querySelector('[data-deste-sonraki]')?.addEventListener('click', () => git(aktif + 1));
   noktalar.forEach((d, i) => d.addEventListener('click', () => git(i)));
-  durdurBtn?.addEventListener('click', () => { kullaniciDurdurdu = !kullaniciDurdurdu; guncelle(); });
 
   // Girişteki vitrin görsellerine basınca o proje ortaya gelir
   document.querySelectorAll('[data-proje-git]').forEach((a) => {
@@ -551,18 +515,6 @@ function setupDeste() {
     if (e.key === 'ArrowRight') { e.preventDefault(); git(aktif + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); git(aktif - 1); }
   });
-
-  kutu.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { uzerinde = true; guncelle(); } });
-  kutu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { uzerinde = false; guncelle(); } });
-  kutu.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { odakta = true; guncelle(); } });
-  kutu.addEventListener('focusout', (e) => { if (!kutu.contains(e.relatedTarget)) { odakta = false; guncelle(); } });
-  document.addEventListener('visibilitychange', guncelle);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; guncelle(); }, { threshold: 0.35 }).observe(kutu);
-  } else {
-    gorunur = true;
-  }
-  azHareket.addEventListener?.('change', () => { if (azHareket.matches) { kullaniciDurdurdu = true; guncelle(); } });
 
   // Sürükleme (fare, parmak, kalem): kartlar imleci izler; bırakınca en yakın projeye oturur.
   // Sürüklemeden tıklanan yan karta basınca o proje ortaya gelir.
@@ -588,7 +540,6 @@ function setupDeste() {
       surukleniyor = true;
       liste.classList.add('is-surukle');
       try { kutu.setPointerCapture(e.pointerId); } catch (_) {}
-      guncelle();
     }
     let f = dx / adim();
     f = Math.max(-1.15, Math.min(1.15, f));
@@ -614,7 +565,6 @@ function setupDeste() {
     if (dx < -esik || hiz < -0.5) git(aktif + 1);
     else if (dx > esik || hiz > 0.5) git(aktif - 1);
     else ciz(false);
-    guncelle();
   };
   kutu.addEventListener('pointerup', birak);
   kutu.addEventListener('pointercancel', birak);
@@ -624,7 +574,6 @@ function setupDeste() {
   }, true);
 
   ciz(false);
-  guncelle();
 }
 
 // ---------- Başa dön düğmesi ----------

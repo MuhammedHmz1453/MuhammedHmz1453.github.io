@@ -3227,7 +3227,7 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 /* ==========================================================
    Projeler kaydırıcısı
    Ortadaki proje net ve önde; önceki ve sonraki proje yanlarda hafif dönük, küçük ve bulanık.
-   Oklar, noktalar, sürükleme (fare ve parmak) ya da kendiliğinden geçiş.
+   Oklar, noktalar ya da sürükleme (fare ve parmak) ile geçiş.
    JS --k (ortaya göre yer: -1 sol, 0 orta, 1 sağ) ve --m (uzaklık) değerlerini verir.
    (JavaScript kapalıysa .is-deste eklenmez, kartlar alt alta kalır.)
    ========================================================== */
@@ -3302,7 +3302,7 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .reveal-on .projects.is-deste [data-reveal-project] .project__media,
 .reveal-on .projects.is-deste [data-reveal-project] .project__body { animation: none; opacity: 1; }
 
-/* Alt çubuk: ilerleme çizgisi, noktalar, durdur ve oklar */
+/* Alt çubuk: solda noktalar, sağda oklar */
 .deste__kontrol {
   display: flex;
   align-items: center;
@@ -3310,28 +3310,7 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   margin-top: clamp(24px, 3.4vw, 40px);
 }
 .deste__kontrol[hidden] { display: none; }
-.deste__ilerleme {
-  position: relative;
-  flex: 1 1 auto;
-  min-width: 40px;
-  max-width: 420px;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(19, 19, 42, .1);
-  overflow: hidden;
-  transition: opacity .3s ease;
-}
-.deste__ilerleme::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--dugme-alt), #6366f1);
-  transform-origin: left center;
-  transform: scaleX(var(--ilerleme, 0));
-}
-.deste.is-durdu .deste__ilerleme { opacity: .45; }
-.deste__noktalar { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.deste__noktalar { display: flex; align-items: center; gap: 8px; }
 .deste__nokta {
   position: relative;
   width: 8px;
@@ -3348,13 +3327,9 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .deste__nokta:hover { background: rgba(19, 19, 42, .4); }
 .deste__nokta[aria-current="true"] { width: 24px; background: var(--dugme-alt); }
 .deste__nokta:focus-visible { outline: 2px solid var(--dugme-odak); outline-offset: 4px; }
-.deste__oklar { display: flex; align-items: center; gap: 10px; }
+.deste__oklar { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 .deste__kontrol .lg-btn--icon { width: 44px; height: 44px; }
 .deste__kontrol .lg-btn--icon svg { width: 18px; height: 18px; }
-.deste__ikon-oynat { fill: currentColor; stroke: none; }
-.deste__durdur .deste__ikon-oynat,
-.deste__durdur.is-durdu .deste__ikon-durdur { display: none; }
-.deste__durdur.is-durdu .deste__ikon-oynat { display: block; }
 @media (max-width: 380px) {
   .deste__oklar { gap: 6px; }
   .deste__kontrol .lg-btn--icon { width: 40px; height: 40px; }
@@ -3365,5 +3340,4 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
     transform: translateX(calc(var(--k, 0) * var(--kart-g) * var(--adim-oran))) scale(calc(1 - var(--m, 0) * .14));
     transition: opacity .2s ease;
   }
-  .deste__ilerleme { visibility: hidden; }
 }
