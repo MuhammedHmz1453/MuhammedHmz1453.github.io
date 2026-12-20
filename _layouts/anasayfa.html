@@ -605,6 +605,11 @@
           <input type="hidden" name="_next" value="{{ site.url }}{{ t.ana_url }}#{{ t.id.iletisim }}">
           <!-- Spam botları için tuzak alan: insanlar görmez, doldurulursa mesaj gönderilmez -->
           <input class="form__honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form__bas">
+            <h3 class="form__baslik">{{ t.form_baslik }}</h3>
+            <p class="form__alt">{{ t.form_alt }}</p>
+          </div>
+          <div class="field-row">
           <div class="field">
             <label for="f-ad">{{ t.ad }}</label>
             <input id="f-ad" name="ad" type="text" autocomplete="name" required>
@@ -615,9 +620,10 @@
             <input id="f-eposta" name="eposta" type="email" autocomplete="email" required>
             <p class="field__error" id="f-eposta-hata"></p>
           </div>
+          </div>
           <div class="field-row">
             <div class="field">
-              <label for="f-hizmet">{{ t.hizmet }}</label>
+              <label for="f-hizmet">{{ t.hizmet }} <span class="field__ops">{{ t.istege_bagli }}</span></label>
               <select id="f-hizmet" name="hizmet">
                 <option value="">{{ t.sec }}</option>
                 {%- for sv in hz.liste %}
@@ -626,7 +632,7 @@
               </select>
             </div>
             <div class="field">
-              <label for="f-paket">{{ t.paket }}</label>
+              <label for="f-paket">{{ t.paket }} <span class="field__ops">{{ t.istege_bagli }}</span></label>
               <select id="f-paket" name="paket">
                 <option value="">{{ t.sec }}</option>
                 {%- for pk in fy.paketler %}
@@ -687,7 +693,10 @@
             </div>
             <p class="field__error" id="f-onay-hata"></p>
           </div>
-          <button class="lg-btn lg-btn--xl lg-btn--primary" type="submit" data-submit>{{ t.gonder }}</button>
+          <button class="lg-btn lg-btn--xl lg-btn--primary form__gonder" type="submit" data-submit>
+            <span>{{ t.gonder }}</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </button>
           <p class="form__status" role="status" aria-live="polite"></p>
           <p class="form__note">{{ t.form_not }}</p>
         </form>

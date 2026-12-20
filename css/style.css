@@ -3351,3 +3351,160 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   --font-mono: var(--font-body);
   --font-serif: var(--font-body);
 }
+
+/* ==========================================================
+   Teklif formu: premium ve sade
+   Beyaz, hafif buzlu kart; dolgulu alanlar odakta beyaza döner ve mor-mavi halka alır.
+   Hatalar yumuşak kırmızı, gönder düğmesi tam genişlik.
+   ========================================================== */
+.contact .form {
+  --alan-zemin: #f4f4f8;
+  --alan-zemin-ust: #efeff5;
+  --alan-cizgi: rgba(19, 19, 42, .08);
+  --alan-odak: #6366f1;
+  --alan-hata: #d6363c;
+  gap: 20px;
+  padding: clamp(24px, 3.6vw, 40px);
+  border: 1px solid rgba(19, 19, 42, .08);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    0 1px 2px rgba(19, 19, 42, .04),
+    0 32px 64px -36px rgba(30, 27, 75, .28);
+}
+.contact .form:hover,
+.contact .form:focus-within {
+  transform: none;
+  border-color: rgba(19, 19, 42, .08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    0 1px 2px rgba(19, 19, 42, .04),
+    0 32px 64px -36px rgba(30, 27, 75, .28);
+}
+
+/* başlık */
+.form__bas { display: grid; gap: 6px; padding-bottom: 4px; }
+.form__baslik {
+  font-size: clamp(1.375rem, 2.2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--strong);
+}
+.form__alt { color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+
+/* alanlar */
+.contact .field-row { gap: 20px 14px; }
+.contact .field > label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--strong);
+}
+.field__ops { font-size: .75rem; font-weight: 500; color: var(--muted); }
+.contact .field input,
+.contact .field textarea,
+.contact .dd__btn {
+  min-height: 50px;
+  padding: 13px 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--alan-zemin);
+  color: var(--strong);
+  font: 400 1rem var(--font-body);
+  box-shadow: inset 0 0 0 1px var(--alan-cizgi);
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.contact .dd__btn { padding: 8px 14px 8px 16px; font-weight: 500; }
+.contact .field textarea { min-height: 140px; line-height: 1.5; resize: vertical; }
+.contact .field input::placeholder,
+.contact .field textarea::placeholder { color: #8e8e98; }
+.contact .field input:hover,
+.contact .field textarea:hover,
+.contact .dd__btn:hover { background: var(--alan-zemin-ust); border-color: transparent; }
+.contact .field input:focus,
+.contact .field textarea:focus,
+.contact .dd__btn:focus-visible,
+.contact .dd.is-open .dd__btn {
+  outline: none;
+  background: #fff;
+  border-color: var(--alan-odak);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, .14);
+}
+/* hatalı alan */
+.contact .field :is(input, textarea)[aria-invalid="true"],
+.contact .field :is(input, textarea)[aria-invalid="true"]:focus {
+  background: #fff;
+  border-color: var(--alan-hata);
+  box-shadow: 0 0 0 4px rgba(214, 54, 60, .1);
+}
+.contact .field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: .8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--alan-hata);
+}
+.contact .field__error:empty { display: none; }
+.contact .field__error::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm0 10.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM8 3.5a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm0 10.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM8 3.5a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* seçim kutuları: boşken soru işareti simgesi yok, yazı alanlarla aynı hizada */
+.contact .dd__btn:has(.dd__val.is-empty) .dd__icon { display: none; }
+.contact .dd__val.is-empty { color: #8e8e98; font-weight: 400; }
+.contact .dd__icon { width: 30px; height: 30px; border-radius: 9px; background: rgba(99, 102, 241, .12); color: #4f46e5; }
+
+/* onay kutusu satırı */
+.contact .field--check { padding-top: 2px; }
+.contact .check__text { font-size: .8125rem; line-height: 1.55; }
+
+/* gönder: tam genişlik, oklu */
+.contact .form .form__gonder {
+  justify-self: stretch;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  margin-top: 4px;
+  font-size: 1rem;
+}
+.form__gonder svg { width: 16px; height: 16px; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.form__gonder:hover svg { transform: translateX(3px); }
+.form__gonder.is-gonderiliyor { cursor: progress; opacity: .85; }
+.form__gonder.is-gonderiliyor svg { animation: gonder-ok 1s ease-in-out infinite; }
+@keyframes gonder-ok { 50% { transform: translateX(5px); opacity: .4; } }
+
+.contact .form__note { text-align: center; font-size: .8125rem; line-height: 1.5; color: var(--muted); }
+
+/* gönderim sonucu: yumuşak renkli kutu */
+.contact .form__status {
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.contact .form__status:empty { display: none; }
+.contact .form__status.is-ok { background: rgba(22, 163, 74, .09); color: #15803d; box-shadow: inset 0 0 0 1px rgba(22, 163, 74, .18); }
+.contact .form__status.is-error { background: rgba(214, 54, 60, .07); color: #b42318; box-shadow: inset 0 0 0 1px rgba(214, 54, 60, .16); }
+
+@media (prefers-reduced-motion: reduce) {
+  .form__gonder svg, .form__gonder:hover svg { transition: none; transform: none; }
+  .form__gonder.is-gonderiliyor svg { animation: none; }
+}

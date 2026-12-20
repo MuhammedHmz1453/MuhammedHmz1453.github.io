@@ -236,7 +236,8 @@ function setupContactForm() {
 
   const btn = form.querySelector('[data-submit]');
   const status = form.querySelector('.form__status');
-  const btnText = btn.textContent;
+  const btnLabel = btn.querySelector('span') || btn;
+  const btnText = btnLabel.textContent;
   let sending = false;
 
   // Sonuç yazısı; hata olursa e-posta adresine doğrudan yazma bağlantısı da eklenir
@@ -270,7 +271,8 @@ function setupContactForm() {
 
     sending = true;
     btn.disabled = true;
-    btn.textContent = YAZI.gonderiliyor;
+    btn.classList.add('is-gonderiliyor');
+    btnLabel.textContent = YAZI.gonderiliyor;
     status.className = 'form__status';
     status.textContent = '';
     const controller = new AbortController();
@@ -312,7 +314,8 @@ function setupContactForm() {
       clearTimeout(timer);
       sending = false;
       btn.disabled = false;
-      btn.textContent = btnText;
+      btn.classList.remove('is-gonderiliyor');
+      btnLabel.textContent = btnText;
     }
   });
 }

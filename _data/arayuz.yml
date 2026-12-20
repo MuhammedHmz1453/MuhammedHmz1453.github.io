@@ -60,6 +60,9 @@ tr:
   whatsapp_yaz: WhatsApp'tan yaz
   whatsapp_mesaj: Merhaba, sitenizden ulaşıyorum.
   form_konu: Siteden yeni teklif talebi
+  form_baslik: Projeni anlat
+  form_alt: Formu doldur, sana özel teklifimizi e-postayla gönderelim.
+  istege_bagli: İsteğe bağlı
   ad: Adın
   eposta: E-posta adresin
   hizmet: Hangi hizmet?
@@ -150,6 +153,9 @@ en:
   whatsapp_yaz: Message us on WhatsApp
   whatsapp_mesaj: Hi, I'm reaching out from your website.
   form_konu: New quote request from the website (EN)
+  form_baslik: Tell us about your project
+  form_alt: Fill in the form and we'll email you a tailored quote.
+  istege_bagli: Optional
   ad: Your name
   eposta: Your email address
   hizmet: Which service?
