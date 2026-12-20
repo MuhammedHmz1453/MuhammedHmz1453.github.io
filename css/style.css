@@ -3892,3 +3892,12 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .test .test__soru { margin: 8px 0 0; }
 .test .test__paket-ad { margin: 0; }
 .test .test__baslik, .surec__adim h3 { margin-bottom: 0; }
+
+/* Menüde 7 bölüm var: 1024–1199px arasında bağlantılar biraz sıkışır ki "Teklif al" ekrandan taşmasın */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .mnav { gap: 0; }
+  .mnav__link { padding: 10px 9px; font-size: .875rem; }
+  .mnav__link::after { left: 9px; right: 9px; }
+  .topbar__end { gap: 8px; }
+  .site-header .topbar__cta { padding: 10px 16px; }
+}

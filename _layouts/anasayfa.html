@@ -105,6 +105,9 @@
         {%- if nd.liste.size > 0 %}
         <a class="mnav__link" href="#{{ t.id.neden }}">{{ t.menu.neden }}</a>
         {%- endif %}
+        {%- if sr.adimlar.size > 0 %}
+        <a class="mnav__link" href="#{{ t.id.surec }}">{{ t.menu.surec }}</a>
+        {%- endif %}
         <a class="mnav__link" href="#{{ t.id.fiyatlar }}">{{ t.menu.fiyatlar }}</a>
         <a class="mnav__link" href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a>
         <a class="mnav__link" href="#{{ t.id.sss }}">{{ t.menu.sss }}</a>
@@ -824,6 +827,9 @@
           <a href="#{{ t.id.projeler }}">{{ t.menu.projeler }}</a>
           {%- if nd.liste.size > 0 %}
           <a href="#{{ t.id.neden }}">{{ t.menu.neden }}</a>
+          {%- endif %}
+          {%- if sr.adimlar.size > 0 %}
+          <a href="#{{ t.id.surec }}">{{ t.menu.surec }}</a>
           {%- endif %}
           <a href="#{{ t.id.fiyatlar }}">{{ t.menu.fiyatlar }}</a>
           <a href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a>

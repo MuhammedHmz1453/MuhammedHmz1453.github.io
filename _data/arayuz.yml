@@ -32,6 +32,7 @@ tr:
     hizmetler: Hizmetler
     projeler: Projeler
     neden: Neden Biz
+    surec: Süreç
     fiyatlar: Paketler
     sss: SSS
     iletisim: Teklif al
@@ -149,6 +150,7 @@ en:
     hizmetler: Services
     projeler: Projects
     neden: Why Us
+    surec: Process
     fiyatlar: Packages
     sss: FAQ
     iletisim: Get a quote
