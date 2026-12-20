@@ -3043,9 +3043,10 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 /* yukarı çık düğmesi yuvarlak kalır */
 .lg-btn.to-top { border-radius: 50%; }
 
-/* Menüdeki "Teklif al": koyu lacivert hap, üst kenarında mavi ışık */
+/* Menüdeki "Teklif al" ve girişteki "Ücretsiz teklif al": koyu lacivert hap, üst kenarında mavi ışık */
 .site-header .topbar__cta,
-.site-header .mnav__link--cta {
+.site-header .mnav__link--cta,
+.spot__cta .lg-btn--primary {
   isolation: isolate;
   overflow: hidden;
   border: 1px solid rgba(99, 102, 241, .35);
@@ -3056,8 +3057,11 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   box-shadow: 0 6px 18px -8px rgba(37, 99, 235, .6), inset 0 1px 0 rgba(255, 255, 255, .06);
   transition: box-shadow .25s ease, border-color .25s ease, transform .2s cubic-bezier(.2, .8, .2, 1);
 }
+.spot__cta .lg-btn--primary { border-radius: 999px; font-weight: 600; }
+.spot__cta .lg-btn--primary:hover { opacity: 1; }
 .site-header .topbar__cta::before,
-.site-header .mnav__link--cta::before {
+.site-header .mnav__link--cta::before,
+.spot__cta .lg-btn--primary::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -3073,7 +3077,9 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .site-header .topbar__cta:hover,
 .site-header .topbar__cta.is-active,
 .site-header .mnav__link--cta:hover,
-.site-header .mnav__link--cta.is-active {
+.spot__cta .lg-btn--primary:hover,
+.site-header .mnav__link--cta.is-active,
+.spot__cta .lg-btn--primary.is-active {
   border-color: rgba(96, 165, 250, .6);
   background:
     radial-gradient(80% 70% at 50% -10%, rgba(37, 99, 235, .7), transparent 72%),
@@ -3082,16 +3088,19 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   box-shadow: 0 8px 24px -8px rgba(37, 99, 235, .85), inset 0 1px 0 rgba(255, 255, 255, .08);
 }
 .site-header .topbar__cta:hover::before,
-.site-header .mnav__link--cta:hover::before { left: 8%; right: 8%; }
+.site-header .mnav__link--cta:hover::before,
+.spot__cta .lg-btn--primary:hover::before { left: 8%; right: 8%; }
 .site-header .topbar__cta:focus-visible,
-.site-header .mnav__link--cta:focus-visible {
+.site-header .mnav__link--cta:focus-visible,
+.spot__cta .lg-btn--primary:focus-visible {
   outline: 2px solid #3b82f6;
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .site-header .topbar__cta::before,
-  .site-header .mnav__link--cta::before { transition: none; }
+  .site-header .mnav__link--cta::before,
+  .spot__cta .lg-btn--primary::before { transition: none; }
   .lg-btn:not(.topbar__cta):active { transform: none; }
 }
 
