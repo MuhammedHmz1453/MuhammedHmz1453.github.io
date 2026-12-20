@@ -3901,3 +3901,22 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   .topbar__end { gap: 8px; }
   .site-header .topbar__cta { padding: 10px 16px; }
 }
+
+/* Süreç: içerik üstten hizalı (kısa yazılı adımlarda başlık aşağı kaymasın);
+   tablette ve bilgisayarda her adım ortalı, böylece bölüm başlığıyla simetrik durur. */
+.surec__adim { align-content: start; }
+@media (min-width: 640px) {
+  .surec__adim { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .surec__no { grid-row: auto; }
+  .surec__adim h3 { margin-top: 22px; }
+  .surec__adim p { margin-inline: auto; }
+}
+@media (min-width: 1024px) {
+  /* çizgi bir numaranın sağından sonrakinin soluna */
+  .surec__adim:not(:last-child)::after {
+    left: calc(50% + 40px);
+    right: auto;
+    width: calc(100% + var(--surec-bosluk) - 80px);
+    background: linear-gradient(90deg, rgba(99, 102, 241, .45), rgba(99, 102, 241, .12));
+  }
+}
