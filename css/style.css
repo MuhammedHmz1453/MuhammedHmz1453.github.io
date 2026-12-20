@@ -2798,3 +2798,188 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .mnav__link::after, .footer__nav a::after { background: var(--mor); }
 .faq__item[open] .faq__icon { background: var(--mor); border-color: transparent; color: #ffffff; }
 .lang__btn:hover .lang__globe { color: var(--mor); }
+
+/* =========================================================
+   Paket kartları: "glowing pricing tiers" tasarımı (düz CSS)
+   - büyük yuvarlak köşeler, üzerine gelince kalkma ve gölge
+   - öne çıkan pakette 3px pembe-mor çerçeve; üzerine gelince
+     Instagram renklerinde dönen ışıklı çerçeve
+   - sıra: ad, açıklama, fiyat, düğme, "Neler dahil", maddeler
+   ========================================================= */
+.plans { padding-top: 0; gap: 32px; align-items: stretch; }
+@media (min-width: 900px) {
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 0; }
+  .plans .plan--featured { margin-block: 0; }
+}
+.plans .plan {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 2.5rem;
+  background: #fcfcfb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease-out;
+}
+@media (min-width: 1024px) { .plans .plan { padding: 32px; } }
+.plans .plan:hover {
+  transform: translateY(-8px);
+  border-color: var(--line);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .1), 0 8px 10px -6px rgba(0, 0, 0, .1);
+}
+
+/* Öne çıkan paket: çerçeve katmanları */
+.plans .plan--featured {
+  isolation: isolate;
+  overflow: hidden;
+  padding: 27px;
+  border: 0;
+  background: #bc1888;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .1), 0 8px 10px -6px rgba(0, 0, 0, .1);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease-out;
+}
+@media (min-width: 1024px) { .plans .plan--featured { padding: 35px; } }
+.plans .plan--featured::before,
+.plans .plan--featured::after {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  -webkit-mask: none;
+  mask: none;
+}
+/* dönen renk halkası (üzerine gelince görünür) */
+.plans .plan--featured::before {
+  z-index: -2;
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 0;
+  background: conic-gradient(from 90deg at 50% 50%, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity .5s ease;
+}
+/* kartın içi */
+.plans .plan--featured::after {
+  z-index: -1;
+  inset: 3px;
+  padding: 0;
+  border-radius: 2.3rem;
+  background: #fcfcfb;
+  opacity: 1;
+}
+.plans .plan--featured:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 40px -10px rgba(204, 35, 102, .5);
+}
+.plans .plan--featured:hover::before {
+  opacity: 1;
+  animation: kart-cerceve 1.5s linear infinite;
+}
+@keyframes kart-cerceve {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* "Önerilen" rozeti: sağ üstte koyu hap */
+.plans .plan__badge {
+  top: 24px;
+  right: 24px;
+  left: auto;
+  transform: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #1d1d1f;
+  color: #ffffff;
+  font-size: .625rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+}
+@media (min-width: 1024px) { .plans .plan__badge { top: 32px; right: 32px; } }
+
+/* Ad ve açıklama */
+.plans .plan h3 {
+  margin-top: 8px;
+  padding-right: 96px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--strong);
+}
+.plans .plan:not(.plan--featured) h3 { padding-right: 0; }
+.plans .plan__desc { margin-top: 8px; min-height: 3.2em; font-size: .875rem; line-height: 1.6; }
+
+/* Fiyat: büyük ve kalın, yanında "Tek seferlik" */
+.plans .plan__price {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 0;
+  border-top: 0;
+}
+.plans .plan__price b,
+.plans .plan--featured .plan__price b {
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--strong);
+}
+.plans .plan__price small { font-size: 1rem; font-weight: 600; color: var(--muted); }
+
+/* Düğme: tam genişlik, fiyatın hemen altında */
+.plans .plan__cta {
+  align-self: stretch;
+  justify-content: center;
+  height: 56px;
+  margin: 32px 0 32px;
+  border-radius: 1rem;
+  font-weight: 700;
+  transition: transform .15s ease, opacity .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.plans .plan__cta:active { transform: scale(.95); }
+.plans .plan:not(.plan--featured) .plan__cta {
+  border: 2px solid var(--line);
+  background: transparent;
+  color: var(--strong);
+  box-shadow: none;
+}
+.plans .plan:not(.plan--featured) .plan__cta:hover { border-color: var(--strong); background: transparent; }
+.plans .plan--featured .plan__cta { box-shadow: 0 10px 15px -3px rgba(0, 113, 227, .3); }
+.plans .plan--featured .plan__cta:hover { opacity: .9; }
+
+/* "Neler dahil" ve maddeler */
+.plans .plan__label {
+  margin: 0 0 24px;
+  font-size: .75rem;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.plans .plan .checklist { gap: 16px; margin: 0; }
+.plans .plan .checklist li { padding-left: 30px; font-size: .875rem; font-weight: 600; color: color-mix(in srgb, var(--strong) 90%, transparent); }
+.plans .plan .checklist li::before {
+  top: 1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+.plans .plan__inherit { margin-bottom: 16px; }
+.plans .plan--featured .plan__inherit { background: rgba(0, 113, 227, .07); }
+
+@media (hover: none) {
+  .plans .plan:hover, .plans .plan--featured:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plans .plan, .plans .plan--featured { transition: none; }
+  .plans .plan:hover, .plans .plan--featured:hover { transform: none; }
+  .plans .plan--featured:hover::before { animation: none; }
+}
+@media (min-width: 900px) and (max-width: 1199px) { .plans .plan__desc { min-height: 4.8em; } }
