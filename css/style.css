@@ -4136,3 +4136,6 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   .hesap__ek .hesap__tutar { grid-area: 1 / 3; }
   .hesap__ek-metin small { grid-area: 2 / 2 / 3 / 4; }
 }
+
+/* Hız kartı: üstteki "Neden" kutusuyla aynı genişlik ve köşe */
+.hiz { max-width: none; border-radius: 32px; }
