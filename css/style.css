@@ -3341,3 +3341,13 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
     transition: opacity .2s ease;
   }
 }
+
+/* ==========================================================
+   Tek yazı tipi: sitedeki bütün yazılar, Profesyonel paketin fiyat yazısıyla (3.500 TL)
+   aynı yazı tipini kullanır (Apple'da SF Pro Text, diğer cihazlarda Figtree).
+   ========================================================== */
+:root {
+  --font-display: var(--font-body);
+  --font-mono: var(--font-body);
+  --font-serif: var(--font-body);
+}
