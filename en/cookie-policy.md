@@ -6,7 +6,7 @@ title: Cookie Policy
 kisa_ad: Cookie Policy
 sira: 2
 permalink: /en/cookie-policy/
-guncelleme: 23 November 2026
+guncelleme: 20 December 2026
 aciklama: How cookies and similar browser storage technologies are used on this website.
 ---
 {%- assign eposta = site.data.iletisim.eposta -%}
@@ -37,7 +37,7 @@ The Site also briefly stores a version number in your browser's session storage 
 ## Third parties
 
 - **Fonts and other files** are loaded from the Site's own server. Opening the page sends no requests to third-party services such as Google Fonts.
-- **Contact form:** when you press "Request a free quote", your message is forwarded to the FormSubmit (formsubmit.co) service. If JavaScript is turned off in your browser, the form redirects you to FormSubmit's page; in that case FormSubmit may use its own cookies.
+- **Contact form:** when you press "Request a free quote", your message is forwarded to the Web3Forms (web3forms.com) service. If JavaScript is turned off in your browser, the form is sent to Web3Forms, which then redirects you back to this site; during that step Web3Forms may use its own cookies.
 - **External links:** when you click links to sites such as GitHub, Instagram, Oyunhane and Lazer Bahçesi, those sites' own cookie and privacy policies apply.
 - **The admin panel** (/admin) is only for the site owner. It does not create any entries for visitors.
 

@@ -6,7 +6,7 @@ title: Privacy Policy
 kisa_ad: Privacy Policy
 sira: 3
 permalink: /en/privacy-policy/
-guncelleme: 28 November 2026
+guncelleme: 20 December 2026
 aciklama: Privacy policy on what information is collected on this website and how it is used and protected.
 ---
 {%- assign g = site.data.genel -%}
@@ -44,7 +44,7 @@ The Site uses the infrastructure of the following services. Their servers are lo
 |---|---|---|
 | Vercel | Hosting the Site | [vercel.com/legal/privacy-policy](https://vercel.com/legal/privacy-policy) |
 | GitHub | Storing the Site's files, GitHub Pages copy | [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) |
-| FormSubmit | Forwarding messages from the contact form to my email | [formsubmit.co](https://formsubmit.co) |
+| Web3Forms | Forwarding messages from the contact form to my email | [web3forms.com](https://web3forms.com) |
 | Google (Gmail) | Receiving and replying to messages | [policies.google.com/privacy](https://policies.google.com/privacy) |{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %}
 | WhatsApp | Messaging, if you choose to write to me on WhatsApp | [whatsapp.com/legal/privacy-policy](https://www.whatsapp.com/legal/privacy-policy) |{% endif %}
 

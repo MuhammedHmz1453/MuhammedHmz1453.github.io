@@ -6,7 +6,7 @@ title: Gizlilik Politikası
 kisa_ad: Gizlilik Politikası
 sira: 3
 permalink: /gizlilik-politikasi/
-guncelleme: 28 Kasım 2026
+guncelleme: 20 Aralık 2026
 aciklama: Bu sitede hangi bilgilerin toplandığı, nasıl kullanıldığı ve korunduğuna dair gizlilik politikası.
 ---
 {%- assign g = site.data.genel -%}
@@ -44,7 +44,7 @@ Site, aşağıdaki hizmetlerin altyapısını kullanır. Bu hizmetlerin sunucula
 |---|---|---|
 | Vercel | Sitenin barındırılması | [vercel.com/legal/privacy-policy](https://vercel.com/legal/privacy-policy) |
 | GitHub | Site dosyalarının saklanması, GitHub Pages kopyası | [GitHub Gizlilik Bildirimi](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) |
-| FormSubmit | İletişim formundaki mesajların e-postama iletilmesi | [formsubmit.co](https://formsubmit.co) |
+| Web3Forms | İletişim formundaki mesajların e-postama iletilmesi | [web3forms.com](https://web3forms.com) |
 | Google (Gmail) | Mesajların alınması ve yanıtlanması | [policies.google.com/privacy](https://policies.google.com/privacy) |{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %}
 | WhatsApp | WhatsApp üzerinden yazmayı seçtiğinizde mesajlaşma | [whatsapp.com/legal/privacy-policy](https://www.whatsapp.com/legal/privacy-policy) |{% endif %}
 

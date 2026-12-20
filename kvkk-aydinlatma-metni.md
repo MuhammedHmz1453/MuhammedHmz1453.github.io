@@ -6,7 +6,7 @@ title: KVKK Aydınlatma Metni
 kisa_ad: KVKK Aydınlatma Metni
 sira: 1
 permalink: /kvkk-aydinlatma-metni/
-guncelleme: 28 Kasım 2026
+guncelleme: 20 Aralık 2026
 aciklama: 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, bu sitede kişisel verilerin nasıl işlendiğine dair aydınlatma metni.
 ---
 {%- assign g = site.data.genel -%}
@@ -62,7 +62,7 @@ Kişisel verileriniz satılmaz, kiralanmaz ve reklam amacıyla kimseyle paylaş�
 
 | Alıcı | Ne için | Aktarılan veriler |
 |---|---|---|
-| FormSubmit (formsubmit.co) | İletişim formundaki mesajın e-posta adresime iletilmesi | Ad, e-posta adresi, mesaj, IP adresi |
+| Web3Forms (web3forms.com) | İletişim formundaki mesajın e-posta adresime iletilmesi | Ad, e-posta adresi, mesaj, IP adresi |
 | Google LLC (Gmail) | E-posta kutusu; mesajların alınması, saklanması ve yanıtlanması | Ad, e-posta adresi, mesaj ve yazışma içeriği |
 | Vercel Inc. | Sitenin barındırılması | Sunucu kayıtları (IP adresi, tarayıcı bilgisi, ziyaret edilen sayfa, tarih ve saat) |
 | GitHub, Inc. | Sitenin dosyalarının saklanması ve sitenin GitHub Pages üzerindeki kopyasının yayınlanması | Sitenin GitHub Pages kopyasını ziyaret ettiğinizde sunucu kayıtları |{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %}

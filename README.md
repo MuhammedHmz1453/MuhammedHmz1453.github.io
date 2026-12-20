@@ -71,9 +71,9 @@ Sitenin adresi değişirse `_config.yml` dosyasındaki `url:` satırını da gü
 
 ## İletişim formu nasıl çalışıyor?
 
-Form, mesajları ücretsiz [FormSubmit](https://formsubmit.co) servisiyle doğrudan **İletişim** bölümündeki e-posta adresine gönderir. Hesap gerekmez; ziyaretçi sayfadan ayrılmaz, gönderince formun altında sonuç yazısı çıkar.
+Form, mesajları ücretsiz [Web3Forms](https://web3forms.com) servisiyle doğrudan e-posta adresine gönderir (ayda 250 mesaja kadar ücretsiz). Anahtar `_config.yml` içindeki `web3forms_anahtar` satırındadır; bu anahtar herkese açıktır, şifre değildir. Anahtar boş bırakılırsa form yedek olarak [FormSubmit](https://formsubmit.co) kullanır; ziyaretçi sayfadan ayrılmaz, gönderince formun altında sonuç yazısı çıkar.
 
-**İlk kurulum (bir kere):** Siteden ilk mesaj gönderildiğinde FormSubmit, e-posta adresine "Activate Form" bağlantılı bir onay e-postası yollar. Bağlantıya bas; o andan sonra bütün mesajlar e-postana gelir. Onaylanmadan önce gönderilen mesajlar iletilmez.
+**E-posta adresi değişirse:** web3forms.com'da yeni adresi yazıp yeni bir anahtar al ve `web3forms_anahtar` satırına yaz. Mesajlar, anahtarı alırken yazdığın adrese gelir.
 
 E-posta adresini panelden değiştirirsen yeni adres için de bir kere onay gerekir. Spam'e karşı formda botların doldurduğu gizli bir tuzak alan var; dolu gelen mesajlar gönderilmez.
 
@@ -87,4 +87,4 @@ E-posta adresini panelden değiştirirsen yeni adres için de bir kere onay gere
 
 İletişim formunda, mesaj gönderilmeden önce işaretlenmesi gereken bir KVKK onay kutusu vardır; onay bilgisi gelen e-postada "KVKK onayı" satırında görünür.
 
-Metinler sitenin bugünkü işleyişine göre yazıldı: çerez yok, sadece tema tercihi tarayıcıda saklanıyor, yazı tipleri sitenin kendi sunucusundan geliyor (`assets/fonts`, `css/fonts.css`), form FormSubmit ile Gmail'e gidiyor, site Vercel'de barındırılıyor. Siteye analiz (analytics), reklam, yeni bir form servisi gibi bir şey eklenirse bu üç metnin de güncellenmesi gerekir.
+Metinler sitenin bugünkü işleyişine göre yazıldı: çerez yok, sadece tema tercihi tarayıcıda saklanıyor, yazı tipleri sitenin kendi sunucusundan geliyor (`assets/fonts`, `css/fonts.css`), form Web3Forms ile Gmail'e gidiyor, site Vercel'de barındırılıyor. Siteye analiz (analytics), reklam, yeni bir form servisi gibi bir şey eklenirse bu üç metnin de güncellenmesi gerekir.

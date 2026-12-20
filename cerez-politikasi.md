@@ -6,7 +6,7 @@ title: Çerez Politikası
 kisa_ad: Çerez Politikası
 sira: 2
 permalink: /cerez-politikasi/
-guncelleme: 23 Kasım 2026
+guncelleme: 20 Aralık 2026
 aciklama: Bu sitede çerez ve benzeri tarayıcı depolama teknolojilerinin nasıl kullanıldığına dair bilgiler.
 ---
 {%- assign eposta = site.data.iletisim.eposta -%}
@@ -37,7 +37,7 @@ Site ayrıca sayfanın en güncel sürümünü kendiliğinden yükleyebilmek iç
 ## Üçüncü taraflar
 
 - **Yazı tipleri ve diğer dosyalar** sitenin kendi sunucusundan yüklenir. Sayfayı açtığınızda Google Fonts gibi üçüncü taraf hizmetlere istek gönderilmez.
-- **İletişim formu:** "Ücretsiz teklif iste" düğmesine bastığınızda mesajınız FormSubmit (formsubmit.co) hizmetine iletilir. Tarayıcınızda JavaScript kapalıysa form sizi FormSubmit'in sayfasına yönlendirir. Bu durumda FormSubmit kendi çerezlerini kullanabilir.
+- **İletişim formu:** "Ücretsiz teklif iste" düğmesine bastığınızda mesajınız Web3Forms (web3forms.com) hizmetine iletilir. Tarayıcınızda JavaScript kapalıysa form Web3Forms'a gönderilir ve sizi yeniden bu siteye yönlendirir. Bu sırada Web3Forms kendi çerezlerini kullanabilir.
 - **Dış bağlantılar:** GitHub, Instagram, Oyunhane ve Lazer Bahçesi gibi sitelere verilen bağlantılara tıkladığınızda, o sitelerin kendi çerez ve gizlilik politikaları geçerli olur.
 - **Yönetim paneli** (/admin) yalnızca site sahibinin kullanımı içindir. Ziyaretçiler için herhangi bir kayıt oluşturmaz.
 

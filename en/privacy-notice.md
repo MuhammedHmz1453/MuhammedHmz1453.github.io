@@ -6,7 +6,7 @@ title: Privacy Notice (KVKK)
 kisa_ad: Privacy Notice (KVKK)
 sira: 1
 permalink: /en/privacy-notice/
-guncelleme: 28 November 2026
+guncelleme: 20 December 2026
 aciklama: Privacy notice on how personal data is processed on this website under the Turkish Personal Data Protection Law No. 6698 (KVKK).
 ---
 {%- assign g = site.data.genel -%}
@@ -64,7 +64,7 @@ Your personal data is not sold, rented or shared with anyone for advertising. It
 
 | Recipient | Purpose | Data transferred |
 |---|---|---|
-| FormSubmit (formsubmit.co) | Forwarding the message from the contact form to my email address | Name, email address, message, IP address |
+| Web3Forms (web3forms.com) | Forwarding the message from the contact form to my email address | Name, email address, message, IP address |
 | Google LLC (Gmail) | Email inbox; receiving, storing and replying to messages | Name, email address, message and correspondence |
 | Vercel Inc. | Hosting the Site | Server logs (IP address, browser information, page visited, date and time) |
 | GitHub, Inc. | Storing the Site's files and publishing the copy of the Site on GitHub Pages | Server logs when you visit the GitHub Pages copy of the Site |{% if site.data.iletisim.whatsapp and site.data.iletisim.whatsapp != "" %}

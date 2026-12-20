@@ -3,7 +3,7 @@
 url: https://karacadesign.vercel.app
 # Teklif formu anahtarı (web3forms.com). Herkese açık bir anahtardır, şifre değildir.
 # Boş bırakılırsa form yedek olarak FormSubmit'i kullanır.
-web3forms_anahtar: ""
+web3forms_anahtar: "75de47ba-80f6-44c4-a614-9b939d062474"
 
 exclude:
   - README.md

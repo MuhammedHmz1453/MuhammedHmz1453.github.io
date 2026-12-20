@@ -312,7 +312,7 @@ collections:
         fields:
           - { name: baslik, label: Başlık, widget: string }
           - { name: yazi, label: Yazı, widget: text }
-          - { name: eposta, label: E-posta adresin, widget: string, hint: "Sitede görünür; iletişim formundan gelen mesajlar bu adrese gelir. Değiştirirsen yeni adres için FormSubmit’in gönderdiği onay e-postasını bir kere onaylaman gerekir." }
+          - { name: eposta, label: E-posta adresin, widget: string, hint: "Sitede görünür; iletişim formundan gelen mesajlar bu adrese gelir. Değiştirirsen web3forms.com’dan yeni adres için yeni bir anahtar alıp _config.yml’deki web3forms_anahtar’a yazman gerekir." }
           - { name: whatsapp, label: WhatsApp numarası, widget: string, required: false, hint: "Örnek: 0555 123 45 67. Yazarsan İletişim bölümünde “WhatsApp'tan yaz” düğmesi çıkar; boş bırakırsan çıkmaz. Numara sitede herkese açık olur." }
           - name: linkler
             label: Profil linkleri
