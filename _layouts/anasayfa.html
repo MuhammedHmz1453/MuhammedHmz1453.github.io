@@ -68,13 +68,13 @@
 
   <!-- Yazı tipleri sitenin kendi sunucusundan (Google Fonts yok) -->
   <link rel="preload" href="{{ '/assets/fonts/figtree-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="preload" href="{{ '/assets/fonts/figtree-latin-ext-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <style>{% capture yazi_tipleri %}{% include fonts.css %}{% endcapture %}{{ yazi_tipleri | strip_newlines }}</style>
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
   <script>
-    // Animasyonlar için: JS çalışıyor. Bir sorun olursa 2 sn sonra her şey yine görünür.
-    document.documentElement.classList.add('js');
-    setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 2000);
+    // Animasyonlar için: JS çalışıyor. Giriş bölümü beklemeden, ilk boyamada açılır.
+    document.documentElement.classList.add('js', 'is-ready');
     // Dil değiştirildiyse açık bölüme yumuşak kaydırmadan, anında git
     try {
       if (sessionStorage.getItem('dil-gecis')) {
@@ -211,7 +211,8 @@
         {%- for p in pr.liste limit: 3 %}
         {%- assign p0 = TR.projeler.liste[forloop.index0] %}
         <a class="showcase__item showcase__item--{{ forloop.index }}" href="#{{ t.id.projeler }}">
-          <img src="{{ p0.gorsel | relative_url }}" alt="{{ p.ad | escape }} {{ t.gorseli }}" width="1600" height="1000" loading="lazy" decoding="async">
+          {%- assign r_alt = p.ad | append: " " | append: t.gorseli %}
+          {% include resim.html src=p0.gorsel alt=r_alt sizes="(min-width: 860px) 720px, 64vw" %}
         </a>
         {%- endfor %}
       </div>
@@ -316,7 +317,8 @@
         <article class="project" data-reveal-project style="--i: {{ forloop.index0 | modulo: 3 }}">
           <div class="project__media">
           {%- if p_gorsel and p_gorsel != "" %}
-          <img class="project__shot" src="{{ p_gorsel | relative_url }}" alt="{{ p.ad | escape }} {{ t.gorseli }}" loading="lazy" decoding="async">
+          {%- assign r_alt = p.ad | append: " " | append: t.gorseli %}
+          {% include resim.html src=p_gorsel alt=r_alt sinif="project__shot" sizes="(min-width: 860px) 560px, 92vw" %}
           {%- elsif p_cizim == "todo" %}
           <div class="project__preview preview-todo" aria-hidden="true">
             <div class="pt-card">

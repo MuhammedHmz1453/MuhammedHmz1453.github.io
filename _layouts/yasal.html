@@ -24,7 +24,7 @@
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=6" sizes="48x48">
   <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}?v=6" type="image/png">
   <link rel="preload" href="{{ '/assets/fonts/figtree-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <style>{% capture yazi_tipleri %}{% include fonts.css %}{% endcapture %}{{ yazi_tipleri | strip_newlines }}</style>
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script>
     // Dil değiştirildiyse açık bölüme yumuşak kaydırmadan, anında git

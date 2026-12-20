@@ -55,7 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setupMenu();
   setupCopyEmail();
   setupContactForm();
-  setupIntro();
   setupReveal();
   setupScrollSpy();
   setupHeaderShadow();
@@ -315,15 +314,6 @@ function setupContactForm() {
       btn.textContent = btnText;
     }
   });
-}
-
-// ---------- Giriş bölümü açılışı ----------
-// Yazı tipleri yüklenince satırlar sırayla açılır (en geç 1,2 sn sonra).
-function setupIntro() {
-  const root = document.documentElement;
-  const ready = () => root.classList.add('is-ready');
-  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-  Promise.race([fonts, new Promise((r) => setTimeout(r, 600))]).then(ready);
 }
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

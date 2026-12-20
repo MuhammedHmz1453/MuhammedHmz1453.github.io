@@ -1,0 +1,11 @@
+{%- comment -%}
+  Proje görseli: yanında aynı adlı .webp (ve küçük -960.webp) varsa tarayıcı onları alır,
+  yoksa yalnızca .jpg kullanılır. Parametreler: src, alt, sinif, sizes
+{%- endcomment -%}
+{%- assign r_webp = include.src | replace: '.jpg', '.webp' | replace: '.jpeg', '.webp' | replace: '.png', '.webp' -%}
+{%- assign r_kucuk = r_webp | replace: '.webp', '-960.webp' -%}
+{%- assign r_var = site.static_files | where: 'path', r_webp | first -%}
+{%- assign r_kvar = site.static_files | where: 'path', r_kucuk | first -%}
+{%- if r_var and r_webp != include.src %}<picture><source type="image/webp" srcset="{% if r_kvar %}{{ r_kucuk | relative_url }} 960w, {% endif %}{{ r_webp | relative_url }} 1600w" sizes="{{ include.sizes }}">{% endif -%}
+<img{% if include.sinif %} class="{{ include.sinif }}"{% endif %} src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" width="1600" height="1000" loading="lazy" decoding="async" fetchpriority="low">
+{%- if r_var and r_webp != include.src %}</picture>{% endif -%}

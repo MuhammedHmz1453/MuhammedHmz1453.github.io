@@ -25,11 +25,10 @@ permalink: /404.html
   <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}?v=6" type="image/png">
   <!-- Yazı tipleri sitenin kendi sunucusundan (Google Fonts yok) -->
   <link rel="preload" href="{{ '/assets/fonts/figtree-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <style>{% capture yazi_tipleri %}{% include fonts.css %}{% endcapture %}{{ yazi_tipleri | strip_newlines }}</style>
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script>
-    document.documentElement.classList.add('js');
-    setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 2000);
+    document.documentElement.classList.add('js', 'is-ready');
   </script>
   <script src="{{ '/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/js/lazer-bahcesi.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
