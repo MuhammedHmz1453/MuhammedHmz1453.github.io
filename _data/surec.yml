@@ -1,0 +1,12 @@
+# Bu dosya yönetim panelinden (/admin) düzenlenir. "Nasıl çalışıyoruz?" bölümü.
+baslik: Nasıl çalışıyoruz?
+aciklama: Teklif isteğinden yayına kadar dört adım. Her adımda ne olacağını bilirsin.
+adimlar:
+  - baslik: Tanışma
+    aciklama: İşini, ihtiyaçlarını ve beğendiğin siteleri konuşuruz; sana özel, ücretsiz teklifimizi göndeririz.
+  - baslik: Tasarım
+    aciklama: Sitenin görünümünü hazırlayıp sana gösteririz; görüşlerinle son hâline getiririz.
+  - baslik: Geliştirme
+    aciklama: Siteyi kodlar; telefonda, tablette ve bilgisayarda tek tek deneriz.
+  - baslik: Yayın
+    aciklama: Siteni internette yayına alır, nasıl kullanacağını sana gösteririz.

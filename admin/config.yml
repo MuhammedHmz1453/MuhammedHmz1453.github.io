@@ -217,6 +217,26 @@ collections:
               - { name: baslik, label: Başlık, widget: string, hint: "Kısa olsun. Örnek: Sana özel tasarım" }
               - { name: aciklama, label: Açıklama, widget: text, hint: "1–2 cümle." }
 
+      # ---------- Nasıl çalışıyoruz? ----------
+      - name: surec
+        icon: route
+        description: "“Neden Karaca Design?” bölümünün altındaki “Nasıl çalışıyoruz?” adımları."
+        label: Nasıl çalışıyoruz?
+        file: _data/surec.yml
+        fields:
+          - { name: baslik, label: Bölüm başlığı, widget: string }
+          - { name: aciklama, label: Bölüm açıklaması, widget: text, required: false }
+          - name: adimlar
+            label: Adımlar
+            label_singular: Adım
+            widget: list
+            collapsed: true
+            summary: "{{baslik}}"
+            hint: "Sırayla 01, 02, 03… diye numaralanır. Liste boşsa bölüm görünmez."
+            fields:
+              - { name: baslik, label: Başlık, widget: string, hint: "Kısa olsun. Örnek: Tasarım" }
+              - { name: aciklama, label: Açıklama, widget: text, hint: "1–2 cümle." }
+
       # ---------- Müşteri yorumları ----------
       - name: yorumlar
         icon: reviews
@@ -484,6 +504,32 @@ collections:
       - name: liste
         label: Nedenler
         label_singular: Neden
+        widget: list
+        collapsed: true
+        summary: '{{baslik}}'
+        fields:
+        - name: baslik
+          label: Başlık
+          widget: string
+        - name: aciklama
+          label: Açıklama
+          widget: text
+    - name: surec_en
+      icon: route
+      label: Nasıl çalışıyoruz? (English)
+      description: İngilizce sürüm (/en/). “How we work” adımları.
+      file: _data/en/surec.yml
+      fields:
+      - name: baslik
+        label: Bölüm başlığı
+        widget: string
+      - name: aciklama
+        label: Bölüm açıklaması
+        widget: text
+        required: false
+      - name: adimlar
+        label: Adımlar
+        label_singular: Adım
         widget: list
         collapsed: true
         summary: '{{baslik}}'

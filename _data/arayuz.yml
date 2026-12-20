@@ -21,6 +21,7 @@ tr:
     hizmetler: hizmetler
     projeler: projeler
     neden: neden-biz
+    surec: surec
     yorumlar: yorumlar
     fiyatlar: fiyatlar
     sss: sss
@@ -55,6 +56,28 @@ tr:
   teklife_gore: Teklife göre
   teklife_gore_not: İhtiyacına göre fiyatlandırılır
   teklif_al: Teklif al
+  test_baslik: Hangi paket bana uygun?
+  test_alt: Birkaç kısa soruyu yanıtla, sana uygun paketi önerelim.
+  test_soru: Soru
+  test_geri: Geri
+  test_s1: Sitende ürün satmak istiyor musun?
+  test_s1_evet: Evet, ürün satacağım
+  test_s1_hayir: Hayır, işimi tanıtacağım
+  test_s2: Siten kaç sayfadan oluşsun?
+  test_s2_tek: Tek sayfa yeter
+  test_s2_cok: Birden çok sayfa (Hakkımızda, Hizmetler…)
+  test_s3: Sitedeki yazıları sonradan kendin değiştirmek ister misin?
+  test_s3_evet: Evet, kendim güncellemek isterim
+  test_s3_hayir: Hayır, gerek yok
+  test_sonuc: Sana önerdiğimiz paket
+  test_neden_satis: Ürün satmak istediğin için ürün ve kategori sayfaları olan paket.
+  test_neden_cok: Birden çok sayfa istediğin için çok sayfalı, sana özel tasarımlı paket.
+  test_neden_panel: Yazıları kendin değiştirmek istediğin için içerik düzenleme paneli olan paket.
+  test_neden_tek: Tek sayfalık bir tanıtım sitesi senin için yeterli.
+  test_teklif: Bu paketle teklif al
+  test_tekrar: Testi yeniden başlat
+  test_not: Bu yalnızca bir öneri; formda istediğin paketi seçebilirsin.
+  alt_cubuk: Hızlı iletişim
   sss_baslik: SSS
   kopyalamak_icin: Kopyalamak için tıkla
   whatsapp_yaz: WhatsApp'tan yaz
@@ -115,6 +138,7 @@ en:
     hizmetler: services
     projeler: projects
     neden: why-us
+    surec: process
     yorumlar: reviews
     fiyatlar: packages
     sss: faq
@@ -149,6 +173,28 @@ en:
   teklife_gore: On request
   teklife_gore_not: Priced to your needs
   teklif_al: Get a quote
+  test_baslik: Which package is right for me?
+  test_alt: Answer a few short questions and we'll suggest the right package.
+  test_soru: Question
+  test_geri: Back
+  test_s1: Do you want to sell products on your site?
+  test_s1_evet: Yes, I'll sell products
+  test_s1_hayir: No, I want to present my business
+  test_s2: How many pages should your site have?
+  test_s2_tek: One page is enough
+  test_s2_cok: Several pages (About, Services…)
+  test_s3: Do you want to edit the texts on your site yourself later?
+  test_s3_evet: Yes, I'd like to update it myself
+  test_s3_hayir: No, no need
+  test_sonuc: The package we suggest
+  test_neden_satis: Since you want to sell products, the package with product and category pages.
+  test_neden_cok: Since you want several pages, the multi-page package with a design made for you.
+  test_neden_panel: Since you want to edit the texts yourself, the package with a content editing panel.
+  test_neden_tek: A one-page presentation site is enough for you.
+  test_teklif: Get a quote for this package
+  test_tekrar: Start the quiz again
+  test_not: This is only a suggestion; you can pick any package in the form.
+  alt_cubuk: Quick contact
   sss_baslik: FAQ
   kopyalamak_icin: Click to copy
   whatsapp_yaz: Message us on WhatsApp

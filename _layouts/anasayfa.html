@@ -19,6 +19,7 @@
 {%- assign fy = D.fiyatlar -%}
 {%- assign sss = D.sss -%}
 {%- assign nd = D.neden -%}
+{%- assign sr = D.surec -%}
 {%- assign yr = TR.yorumlar -%}
 {%- comment %} WhatsApp numarası: boşluk, tire, parantez ve + atılır; 0 ile başlıyorsa 9, 5 ile başlıyorsa 90 eklenir {% endcomment -%}
 {%- assign wa = i0.whatsapp | default: "" | remove: " " | remove: "-" | remove: "(" | remove: ")" | remove: "+" -%}
@@ -412,6 +413,29 @@
     </section>
     {%- endif %}
 
+    <!-- ============ ÇALIŞMA SÜRECİ ============
+         Adımlar panelden (Nasıl çalışıyoruz?) gelir. Liste boşsa bölüm görünmez. -->
+    {%- if sr.adimlar.size > 0 %}
+    <section class="section container" id="{{ t.id.surec }}" aria-labelledby="surec-baslik">
+      <header class="section__head" data-reveal>
+        <a class="anchor" href="#{{ t.id.surec }}">#{{ t.id.surec }}</a>
+        <h2 id="surec-baslik">{{ sr.baslik | escape }}</h2>
+        {%- if sr.aciklama and sr.aciklama != "" %}
+        <p class="section__sub">{{ sr.aciklama | escape }}</p>
+        {%- endif %}
+      </header>
+      <ol class="surec">
+        {%- for a in sr.adimlar %}
+        <li class="surec__adim" data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}">
+          <span class="surec__no" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <h3>{{ a.baslik | escape }}</h3>
+          <p>{{ a.aciklama | escape }}</p>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endif %}
+
     <!-- ============ FİYATLANDIRMA ============
          Paketler panelden (Fiyatlandırma) gelir. Fiyat boşsa "Teklif al" yazar.
          "Teklif al" düğmesi teklif formuna gider ve paketi formda seçili hâle getirir. -->
@@ -485,6 +509,77 @@
       </div>
       {%- if fy.not and fy.not != "" %}
       <p class="plans__note" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>{{ fy.not | escape }}</span></p>
+      {%- endif %}
+      <!-- Paket testi: birkaç soruyla uygun paketi önerir (yalnızca JS ile görünür).
+           Sıralama paket listesindeki yere göredir: 1. Başlangıç, 2. Profesyonel, 3. Premium. -->
+      {%- if fy.paketler.size == 3 %}
+      <div class="test" data-test hidden data-reveal
+           data-neden-satis="{{ t.test_neden_satis | escape }}" data-neden-cok="{{ t.test_neden_cok | escape }}"
+           data-neden-panel="{{ t.test_neden_panel | escape }}" data-neden-tek="{{ t.test_neden_tek | escape }}">
+        <div class="test__bas">
+          <span class="test__ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4M22 5h-4"/></svg></span>
+          <div>
+            <h3 class="test__baslik" id="test-baslik">{{ t.test_baslik }}</h3>
+            <p class="test__alt">{{ t.test_alt }}</p>
+          </div>
+        </div>
+        <div class="test__cizgi" aria-hidden="true"><span></span></div>
+        <div class="test__govde" role="group" aria-labelledby="test-baslik">
+          <div class="test__adim" data-adim="1">
+            <div class="test__ust">
+              <p class="test__sayac">{{ t.test_soru }} 1 / 3</p>
+              
+            </div>
+            <h4 class="test__soru" tabindex="-1">{{ t.test_s1 }}</h4>
+            <div class="test__secenekler">
+              <button class="test__secenek" type="button" data-cevap="satis"><span>{{ t.test_s1_evet }}</span><svg class="test__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+              <button class="test__secenek" type="button" data-cevap="tanitim"><span>{{ t.test_s1_hayir }}</span><svg class="test__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+            </div>
+          </div>
+          <div class="test__adim" data-adim="2" hidden>
+            <div class="test__ust">
+              <p class="test__sayac">{{ t.test_soru }} 2 / 3</p>
+              <button class="test__geri" type="button" data-test-geri><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>{{ t.test_geri }}</button>
+            </div>
+            <h4 class="test__soru" tabindex="-1">{{ t.test_s2 }}</h4>
+            <div class="test__secenekler">
+              <button class="test__secenek" type="button" data-cevap="tek"><span>{{ t.test_s2_tek }}</span><svg class="test__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+              <button class="test__secenek" type="button" data-cevap="cok"><span>{{ t.test_s2_cok }}</span><svg class="test__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+            </div>
+          </div>
+          <div class="test__adim" data-adim="3" hidden>
+            <div class="test__ust">
+              <p class="test__sayac">{{ t.test_soru }} 3 / 3</p>
+              <button class="test__geri" type="button" data-test-geri><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>{{ t.test_geri }}</button>
+            </div>
+            <h4 class="test__soru" tabindex="-1">{{ t.test_s3 }}</h4>
+            <div class="test__secenekler">
+              <button class="test__secenek" type="button" data-cevap="panel"><span>{{ t.test_s3_evet }}</span><svg class="test__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+              <button class="test__secenek" type="button" data-cevap="panelsiz"><span>{{ t.test_s3_hayir }}</span><svg class="test__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+            </div>
+          </div>
+          <div class="test__sonuc" data-test-sonuc hidden>
+            <p class="test__sayac">{{ t.test_sonuc }}</p>
+            {%- for pk in fy.paketler %}
+            {%- assign pk0 = TR.fiyatlar.paketler[forloop.index0] -%}
+            {%- assign pk_fiyat = pk.fiyat | default: pk0.fiyat %}
+            <div class="test__paket" data-sonuc-paket="{{ forloop.index0 }}" data-ad="{{ pk.ad | escape }}" hidden>
+              <h4 class="test__paket-ad" tabindex="-1">{{ pk.ad | escape }}</h4>
+              {%- if pk_fiyat and pk_fiyat != "" %}<b class="test__fiyat">{{ pk_fiyat | escape }}</b>{% endif %}
+            </div>
+            {%- endfor %}
+            <p class="test__neden" data-test-neden></p>
+            <div class="test__eylemler">
+              <a class="lg-btn lg-btn--xl lg-btn--primary" href="#{{ t.id.iletisim }}" data-paket="" data-test-teklif>
+                <span>{{ t.test_teklif }}</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </a>
+              <button class="lg-btn lg-btn--xl" type="button" data-test-tekrar>{{ t.test_tekrar }}</button>
+            </div>
+            <p class="test__not">{{ t.test_not }}</p>
+          </div>
+        </div>
+      </div>
       {%- endif %}
     </section>
     {%- endif %}
@@ -797,6 +892,21 @@
     </div>
 
   </footer>
+
+  <!-- Telefonda alt çubuk: giriş bölümü geçilince altta belirir; teklif formu ya da alt bilgi
+       görünürken ve menü açıkken gizlenir. Geniş ekranda yok. -->
+  <nav class="alt-cubuk" data-alt-cubuk aria-label="{{ t.alt_cubuk }}" hidden>
+    {%- if wa != "" %}
+    <a class="alt-cubuk__wa" href="https://wa.me/{{ wa }}?text={{ t.whatsapp_mesaj | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener" aria-label="{{ t.whatsapp_yaz }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    {%- endif %}
+    <a class="lg-btn lg-btn--primary alt-cubuk__teklif" href="#{{ t.id.iletisim }}">
+      <span>{{ t.ucretsiz_teklif_al }}</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </nav>
 
   <!-- Başa dön: giriş bölümü ekrandan çıkınca sağ alt köşede belirir -->
   <a class="lg-btn lg-btn--icon to-top" href="#" aria-label="{{ t.basa_don }}" title="{{ t.basa_don }}">

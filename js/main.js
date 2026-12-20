@@ -66,6 +66,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupLangSwitch();
   setupSelects();
   setupPlanCta();
+  setupTest();
+  setupAltCubuk();
 
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
@@ -785,6 +787,98 @@ function setupPlanCta() {
       setTimeout(() => mesaj.focus({ preventScroll: true }), 700);
     });
   });
+}
+
+// ---------- Paket testi ----------
+// Birkaç soruyla uygun paketi önerir. Ürün satılacaksa 3. paket (Premium); çok sayfa ya da
+// içerik paneli isteniyorsa 2. paket (Profesyonel); yoksa 1. paket (Başlangıç).
+// Sonuçtaki düğme teklif formuna gider ve paketi formda seçili getirir (setupPlanCta).
+function setupTest() {
+  const kutu = document.querySelector('[data-test]');
+  if (!kutu) return;
+  kutu.hidden = false;
+  const adimlar = [...kutu.querySelectorAll('[data-adim]')];
+  const sonuc = kutu.querySelector('[data-test-sonuc]');
+  const paketler = [...kutu.querySelectorAll('[data-sonuc-paket]')];
+  const neden = kutu.querySelector('[data-test-neden]');
+  const teklif = kutu.querySelector('[data-test-teklif]');
+  const cizgi = kutu.querySelector('.test__cizgi span');
+  const azHareket = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let gecmis = [1];
+
+  const goster = (el, odak) => {
+    [...adimlar, sonuc].forEach((x) => { x.hidden = x !== el; x.classList.remove('is-giris'); });
+    if (!azHareket()) { void el.offsetWidth; el.classList.add('is-giris'); }
+    if (odak) odak.focus({ preventScroll: true });
+  };
+  const adimaGit = (n, odakla) => {
+    const el = adimlar.find((a) => a.dataset.adim === String(n));
+    cizgi.style.transform = `scaleX(${(n - 1) / 3})`;
+    goster(el, odakla ? el.querySelector('.test__soru') : null);
+  };
+  const sonucuGoster = (sira, nedenAd) => {
+    paketler.forEach((p) => { p.hidden = p.dataset.sonucPaket !== String(sira); });
+    const p = paketler.find((x) => !x.hidden);
+    teklif.dataset.paket = p.dataset.ad;
+    neden.textContent = kutu.dataset[`neden${nedenAd}`] || '';
+    cizgi.style.transform = 'scaleX(1)';
+    goster(sonuc, p.querySelector('.test__paket-ad'));
+    try { navigator.vibrate && navigator.vibrate(8); } catch (_) {}
+  };
+
+  kutu.addEventListener('click', (e) => {
+    const secenek = e.target.closest('[data-cevap]');
+    if (secenek) {
+      const c = secenek.dataset.cevap;
+      if (c === 'satis') { gecmis.push('sonuc'); sonucuGoster(2, 'Satis'); }
+      else if (c === 'tanitim') { gecmis.push(2); adimaGit(2, true); }
+      else if (c === 'cok') { gecmis.push('sonuc'); sonucuGoster(1, 'Cok'); }
+      else if (c === 'tek') { gecmis.push(3); adimaGit(3, true); }
+      else if (c === 'panel') { gecmis.push('sonuc'); sonucuGoster(1, 'Panel'); }
+      else if (c === 'panelsiz') { gecmis.push('sonuc'); sonucuGoster(0, 'Tek'); }
+      return;
+    }
+    if (e.target.closest('[data-test-geri]')) {
+      gecmis.pop();
+      adimaGit(gecmis[gecmis.length - 1] || 1, true);
+      return;
+    }
+    if (e.target.closest('[data-test-tekrar]')) {
+      gecmis = [1];
+      adimaGit(1, true);
+    }
+  });
+  adimaGit(1, false);
+}
+
+// ---------- Telefonda alt çubuk ----------
+// Giriş bölümü geçilince altta "Ücretsiz teklif al" ve WhatsApp düğmeleri belirir.
+// Teklif formu ya da alt bilgi ekrandayken ve menü açıkken gizlenir.
+function setupAltCubuk() {
+  const cubuk = document.querySelector('[data-alt-cubuk]');
+  const hero = document.querySelector('.hero--full');
+  const iletisim = document.querySelector('.contact');
+  const altBilgi = document.querySelector('.site-footer');
+  const baslik = document.querySelector('.site-header');
+  if (!cubuk || !hero || !('IntersectionObserver' in window)) return;
+  cubuk.hidden = false;
+  const gorunen = new Set();
+  const dar = window.matchMedia('(max-width: 1023px)');
+  const guncelle = () => {
+    const goster = dar.matches && !gorunen.has(hero) && !gorunen.has(iletisim) && !gorunen.has(altBilgi)
+      && !(baslik && baslik.classList.contains('is-open'));
+    cubuk.classList.toggle('is-gorunur', goster);
+    cubuk.inert = !goster;
+    document.documentElement.classList.toggle('alt-cubuk-acik', goster);
+  };
+  const io = new IntersectionObserver((girdiler) => {
+    girdiler.forEach((g) => (g.isIntersecting ? gorunen.add(g.target) : gorunen.delete(g.target)));
+    guncelle();
+  });
+  [hero, iletisim, altBilgi].forEach((el) => el && io.observe(el));
+  if (baslik) new MutationObserver(guncelle).observe(baslik, { attributes: true, attributeFilter: ['class'] });
+  dar.addEventListener?.('change', guncelle);
+  guncelle();
 }
 
 // ---------- Otomatik güncelleme ----------

@@ -1,0 +1,12 @@
+# Edited from the admin panel (/admin). "How we work" section.
+baslik: How we work
+aciklama: Four steps from your quote request to launch. You always know what happens next.
+adimlar:
+  - baslik: Getting to know you
+    aciklama: We talk about your business, your needs and the sites you like, then send you a free quote tailored to you.
+  - baslik: Design
+    aciklama: We prepare the look of your site and show it to you, then finalise it with your feedback.
+  - baslik: Development
+    aciklama: We build the site and test it one by one on phones, tablets and computers.
+  - baslik: Launch
+    aciklama: We put your site live and show you how to use it.
