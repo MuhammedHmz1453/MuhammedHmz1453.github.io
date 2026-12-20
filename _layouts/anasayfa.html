@@ -399,6 +399,28 @@
             {%- assign ilk = false -%}{% endif %}{% endfor %}
           </div>
           {%- endif %}
+          <!-- Seçili projenin kısa tanıtımı: sekmeyle birlikte değişir (geniş ekranda) -->
+          {%- assign ilk = true -%}
+          {%- for p in pr.liste %}{% assign p0 = TR.projeler.liste[forloop.index0] %}{% assign pm = p.gorsel_mobil | default: p0.gorsel_mobil %}{% if pm and pm != "" %}
+          {%- assign b_oz = p.ozellikler | default: p0.ozellikler %}
+          {%- assign b_et = p.etiketler | default: p0.etiketler %}
+          <div class="telefon__bilgi" data-telefon-bilgi="{{ forloop.index0 }}"{% unless ilk %} hidden{% endunless %}>
+            <div class="telefon__bilgi-ust">
+              <h4 class="telefon__bilgi-ad">{{ p.ad | escape }}</h4>
+              {%- if b_et.size > 0 %}
+              <ul class="telefon__etiketler" aria-label="{{ t.teknolojiler | default: 'Teknolojiler' }}">
+                {%- for e in b_et limit: 3 %}<li>{{ e | escape }}</li>{% endfor %}
+              </ul>
+              {%- endif %}
+            </div>
+            <p class="telefon__bilgi-metin">{{ p.aciklama | escape }}</p>
+            {%- if b_oz.size > 0 %}
+            <ul class="telefon__ozellikler">
+              {%- for o in b_oz limit: 4 %}<li>{{ o | escape }}</li>{% endfor %}
+            </ul>
+            {%- endif %}
+          </div>
+          {%- assign ilk = false -%}{% endif %}{% endfor %}
           {%- for p in pr.liste %}{% assign p0 = TR.projeler.liste[forloop.index0] %}{% assign pm = p.gorsel_mobil | default: p0.gorsel_mobil %}{% if pm and pm != "" %}{% assign ilk_demo = p.demo | default: p0.demo %}{% break %}{% endif %}{% endfor %}
           {%- if ilk_demo and ilk_demo != "" %}
           <a class="telefon__canli" href="{{ ilk_demo | escape }}" target="_blank" rel="noopener" data-telefon-canli>{{ t.telefon_canli }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>

@@ -1161,6 +1161,7 @@ function setupTelefon() {
       }
     });
     if (canli && sekme.dataset.demo) canli.href = sekme.dataset.demo;
+    kutu.querySelectorAll('[data-telefon-bilgi]').forEach((b) => { b.hidden = b.dataset.telefonBilgi !== sekme.dataset.telefonSekme; });
     if (odak) sekme.focus();
   };
   sekmeler.forEach((s, i) => {
