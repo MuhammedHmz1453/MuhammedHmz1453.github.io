@@ -440,12 +440,34 @@ function setupToTop() {
   const btn = document.querySelector('.to-top');
   const hero = document.querySelector('.hero--full');
   if (!btn) return;
+  // Tıklayınca: ok yukarı fırlar, etrafa halka yayılır (her tıkta baştan oynar).
+  // Sayfa çok hızlı yukarı çıksa da düğme animasyon bitene kadar görünür kalır.
+  let gorunsun = true;
+  const uygula = () => btn.classList.toggle('is-visible', gorunsun || btn.classList.contains('is-firlat'));
+  let zaman = 0;
+  const bitir = () => {
+    clearTimeout(zaman);
+    btn.classList.remove('is-firlat');
+    uygula();
+  };
+  btn.addEventListener('click', () => {
+    btn.classList.remove('is-firlat');
+    void btn.offsetWidth;
+    btn.classList.add('is-firlat');
+    clearTimeout(zaman);
+    zaman = setTimeout(bitir, 450); // animasyon kapalıysa (hareketi azalt) da düğme kaybolsun
+    try { navigator.vibrate && navigator.vibrate(8); } catch (_) {}
+  });
+  btn.addEventListener('animationend', (e) => {
+    if (e.target === btn && e.animationName === 'ok-halka') bitir();
+  });
   if (!hero || !('IntersectionObserver' in window)) {
-    btn.classList.add('is-visible');
+    uygula();
     return;
   }
   new IntersectionObserver(([entry]) => {
-    btn.classList.toggle('is-visible', !entry.isIntersecting);
+    gorunsun = !entry.isIntersecting;
+    uygula();
   }).observe(hero);
 }
 

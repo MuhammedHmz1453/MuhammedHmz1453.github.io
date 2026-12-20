@@ -3109,3 +3109,55 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 @media (max-width: 1023px) { .nav__mark { width: 48px; height: 48px; } }
 @media (max-width: 380px) { .nav__mark { width: 44px; height: 44px; } }
 @media (max-width: 340px) { .nav__mark { width: 40px; height: 40px; } .nav__brand { gap: 8px; } }
+
+/* ==========================================================
+   Yukarı çık düğmesi: hızlı animasyonlar
+   Belirirken hafif zıplar; üzerine gelince ok yukarı oynar;
+   tıklayınca ok yukarı fırlayıp alttan geri gelir, etrafa halka yayılır.
+   ========================================================== */
+.lg-btn.to-top {
+  overflow: hidden;
+  transition: opacity .18s ease, transform .22s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease, visibility 0s;
+}
+.js .lg-btn.to-top:not(.is-visible) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px) scale(.6);
+  transition: opacity .15s ease, transform .15s ease-in, visibility 0s .15s;
+}
+.lg-btn.to-top:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 22px -6px rgba(0, 113, 227, .45);
+}
+.lg-btn.to-top:active { transform: translateY(-1px) scale(.92); }
+.lg-btn.to-top svg { transition: transform .18s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) {
+  .lg-btn.to-top:hover svg { animation: ok-zipla .32s cubic-bezier(.4, 0, .2, 1) infinite alternate; }
+}
+.lg-btn.to-top.is-firlat { animation: ok-halka .4s ease-out; }
+.lg-btn.to-top.is-firlat svg { animation: ok-firlat .34s cubic-bezier(.5, 0, .2, 1); }
+@keyframes ok-zipla {
+  from { transform: translateY(1px); }
+  to { transform: translateY(-3px); }
+}
+@keyframes ok-firlat {
+  0% { transform: none; opacity: 1; }
+  45% { transform: translateY(-28px); opacity: 0; }
+  46% { transform: translateY(24px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes ok-halka {
+  from { box-shadow: 0 0 0 0 rgba(0, 113, 227, .55), 0 10px 15px -3px rgba(0, 113, 227, .3); }
+  to { box-shadow: 0 0 0 16px rgba(0, 113, 227, 0), 0 10px 15px -3px rgba(0, 113, 227, .3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-btn.to-top,
+  .js .lg-btn.to-top:not(.is-visible) { transition: opacity .15s ease, visibility 0s; transform: none; }
+  .lg-btn.to-top:hover,
+  .lg-btn.to-top:active { transform: none; }
+  .lg-btn.to-top:hover svg,
+  .lg-btn.to-top.is-firlat,
+  .lg-btn.to-top.is-firlat svg { animation: none; }
+}
