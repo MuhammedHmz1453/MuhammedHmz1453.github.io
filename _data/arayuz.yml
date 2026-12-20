@@ -15,17 +15,17 @@ tr:
   acik_tema: Açık temaya geç
   koyu_tema: Koyu temaya geç
   id:
-    hakkimda: hakkimda
+    hakkimda: hakkimizda
     hizmetler: hizmetler
     projeler: projeler
-    neden: neden-ben
+    neden: neden-biz
     yorumlar: yorumlar
     fiyatlar: fiyatlar
     sss: sss
     iletisim: iletisim
   menu:
     ana: Ana sayfa
-    hakkimda: Hakkımda
+    hakkimda: Hakkımızda
     hizmetler: Hizmetler
     projeler: Projeler
     neden: Neden Biz
@@ -34,18 +34,18 @@ tr:
     iletisim: Teklif al
   one_cikan_hizmetler: Öne çıkan hizmetler
   ucretsiz_teklif_al: Ücretsiz teklif al
-  projeleri_gor: Projelerimi gör
+  projeleri_gor: Projelerimizi gör
   neler_dahil: Neler dahil
-  vitrin: Yaptığım sitelerden örnekler
-  teknolojiler: Kullandığım teknolojiler
-  hakkimda_baslik: Hakkımda
+  vitrin: Yaptığımız sitelerden örnekler
+  teknolojiler: Kullandığımız teknolojiler
+  hakkimda_baslik: Hakkımızda
   portresi: portresi
-  hizmetler_baslik: Hizmetlerim
-  projeler_baslik: Projelerim
+  hizmetler_baslik: Hizmetlerimiz
+  projeler_baslik: Projelerimiz
   gorseli: görseli
   ozellikler: Öne çıkan özellikler
   canli_link: Canlı link
-  fiyatlar_baslik: Paketlerim
+  fiyatlar_baslik: Paketlerimiz
   onerilen: Önerilen
   teklife_gore: Teklife göre
   teklife_gore_not: İhtiyacına göre fiyatlandırılır
@@ -53,7 +53,7 @@ tr:
   sss_baslik: SSS
   kopyalamak_icin: Kopyalamak için tıkla
   whatsapp_yaz: WhatsApp'tan yaz
-  whatsapp_mesaj: Merhaba, sitenden ulaşıyorum.
+  whatsapp_mesaj: Merhaba, sitenizden ulaşıyorum.
   form_konu: Siteden yeni teklif talebi
   ad: Adın
   eposta: E-posta adresin
@@ -66,14 +66,14 @@ tr:
   onay_baglanti: KVKK Aydınlatma Metni
   onay_metni: "’ni okudum. Talebimin yanıtlanabilmesi için verilerimin yurt dışındaki hizmet sağlayıcılara (FormSubmit, Google) aktarılmasına açık rıza veriyorum."
   gonder: Ücretsiz teklif iste
-  form_not: Talebin doğrudan bana ulaşır, sayfadan ayrılman gerekmez. Teklif ücretsizdir ve seni hiçbir şeye bağlamaz.
+  form_not: Talebin doğrudan bize ulaşır, sayfadan ayrılman gerekmez. Teklif ücretsizdir ve seni hiçbir şeye bağlamaz.
   basa_don: Başa dön
   sayfa_basina: Sayfanın başına dön
   sosyal: Sosyal medya
   alt_bilgi: Alt bilgi
   bolumler: Bölümler
   iletisim_baslik: İletişim
-  eposta_kopyala: E-postamı kopyala
+  eposta_kopyala: E-postamızı kopyala
   haklar: Tüm hakları saklıdır.
   yasal: Yasal metinler
   kvkk: KVKK Aydınlatma Metni
@@ -103,7 +103,7 @@ en:
     hakkimda: about
     hizmetler: services
     projeler: projects
-    neden: why-me
+    neden: why-us
     yorumlar: reviews
     fiyatlar: packages
     sss: faq
@@ -119,25 +119,25 @@ en:
     iletisim: Get a quote
   one_cikan_hizmetler: Featured services
   ucretsiz_teklif_al: Get a free quote
-  projeleri_gor: See my work
+  projeleri_gor: See our work
   neler_dahil: What's included
-  vitrin: Examples of sites I've built
-  teknolojiler: Technologies I use
-  hakkimda_baslik: About
+  vitrin: Examples of sites we've built
+  teknolojiler: Technologies we use
+  hakkimda_baslik: About us
   portresi: portrait
-  hizmetler_baslik: My services
-  projeler_baslik: My projects
+  hizmetler_baslik: Our services
+  projeler_baslik: Our projects
   gorseli: preview
   ozellikler: Key features
   canli_link: Live link
-  fiyatlar_baslik: My packages
+  fiyatlar_baslik: Our packages
   onerilen: Recommended
   teklife_gore: On request
   teklife_gore_not: Priced to your needs
   teklif_al: Get a quote
   sss_baslik: FAQ
   kopyalamak_icin: Click to copy
-  whatsapp_yaz: Message me on WhatsApp
+  whatsapp_yaz: Message us on WhatsApp
   whatsapp_mesaj: Hi, I'm reaching out from your website.
   form_konu: New quote request from the website (EN)
   ad: Your name
@@ -151,14 +151,14 @@ en:
   onay_baglanti: Privacy Notice
   onay_metni: ". I give my explicit consent for my data to be transferred to service providers abroad (FormSubmit, Google) so that my request can be answered."
   gonder: Request a free quote
-  form_not: Your request comes straight to me, no need to leave the page. The quote is free and doesn't commit you to anything.
+  form_not: Your request comes straight to us, no need to leave the page. The quote is free and doesn't commit you to anything.
   basa_don: Back to top
   sayfa_basina: Back to the top of the page
   sosyal: Social media
   alt_bilgi: Footer
   bolumler: Sections
   iletisim_baslik: Contact
-  eposta_kopyala: Copy my email
+  eposta_kopyala: Copy our email
   haklar: All rights reserved.
   yasal: Legal
   kvkk: Privacy Notice (KVKK)

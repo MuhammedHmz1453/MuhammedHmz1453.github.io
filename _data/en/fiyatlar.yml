@@ -1,6 +1,6 @@
 # "fiyat" boş bırakılırsa Türkçe dosyadaki (fiyatlar.yml) aynı sıradaki paketin fiyatı kullanılır.
-baslik: My packages
-aciklama: Pick the package that fits you and tell me what you need; I'll prepare a free quote tailored to you.
+baslik: Our packages
+aciklama: Pick the package that fits you and tell us what you need; we'll prepare a free quote tailored to you.
 not: "Package prices are one-time payments. Maintenance after launch (content updates, bug fixes, speed and security checks) is not included in the packages; it is offered separately for a monthly fee. E-commerce sites have no online card payment; orders are taken via WhatsApp or bank transfer."
 paketler:
   - ad: Starter

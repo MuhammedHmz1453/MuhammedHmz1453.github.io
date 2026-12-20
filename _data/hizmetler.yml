@@ -1,5 +1,5 @@
 # Bu dosya yönetim panelinden (/admin) düzenlenir.
-baslik: Hizmetlerim
+baslik: Hizmetlerimiz
 aciklama: İşini internete taşıyan, hızlı ve telefona uyumlu siteler. Sıfırdan bir site ya da var olan sitenin yenilenmesi.
 liste:
   - ad: Kurumsal site
@@ -25,7 +25,7 @@ liste:
       - Menü, fiyat listesi ya da galeri
   - ad: Site yenileme
     ikon: yenileme
-    aciklama: Eski, yavaş ya da telefonda bozuk görünen siteni modern ve hızlı bir hâle getiriyorum.
+    aciklama: Eski, yavaş ya da telefonda bozuk görünen siteni modern ve hızlı bir hâle getiriyoruz.
     maddeler:
       - Yeni ve modern tasarım
       - Telefona uyum ve hız iyileştirmesi

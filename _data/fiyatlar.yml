@@ -1,7 +1,7 @@
 # Bu dosya yönetim panelinden (/admin) düzenlenir.
 # "fiyat" boş bırakılırsa kartta "Teklife göre" yazar.
-baslik: Paketlerim
-aciklama: Sana uyan paketi seç, ihtiyacını yaz; sana özel ücretsiz teklif hazırlayayım.
+baslik: Paketlerimiz
+aciklama: Sana uyan paketi seç, ihtiyacını yaz; sana özel ücretsiz teklif hazırlayalım.
 not: "Paket fiyatları tek seferliktir. Yayından sonraki bakım (içerik güncelleme, hata düzeltme, hız ve güvenlik kontrolleri) paketlere dahil değildir; isteyenlere aylık ücretle ayrıca verilir. E-ticaret sitelerinde kartla online ödeme altyapısı yoktur; siparişler WhatsApp ya da havale/EFT ile alınır."
 paketler:
   - ad: Başlangıç

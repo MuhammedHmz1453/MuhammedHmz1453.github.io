@@ -1,5 +1,5 @@
 # Simgeler Türkçe dosyadaki (hizmetler.yml) aynı sıradaki hizmetten alınır.
-baslik: My services
+baslik: Our services
 aciklama: Fast, mobile-friendly websites that bring your business online. A brand-new site or a refresh of the one you already have.
 liste:
   - ad: Corporate website
@@ -21,7 +21,7 @@ liste:
       - One-tap call and directions
       - Menu, price list or gallery
   - ad: Website redesign
-    aciklama: I turn your old, slow or broken-on-mobile website into a modern, fast one.
+    aciklama: We turn your old, slow or broken-on-mobile website into a modern, fast one.
     maddeler:
       - A new, modern design
       - Mobile-friendly and faster

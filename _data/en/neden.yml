@@ -1,16 +1,16 @@
 # Edited from the admin panel (/admin). "Why me?" section.
 baslik: Why Karaca Design?
-aciklama: A few reasons you can be sure you're working with the right person for your website.
+aciklama: A few reasons you can be sure you're in the right place for your website.
 liste:
   - ikon: tasarim
     baslik: Designed for you
     aciklama: Not the same template for every business; a design built around your work and your customers.
   - ikon: mobil
     baslik: Works on every screen
-    aciklama: I test your site on phone, tablet and desktop one by one before handing it over.
+    aciklama: We test your site on phone, tablet and desktop one by one before handing it over.
   - ikon: hiz
     baslik: Fast-loading pages
     aciklama: A clean, lightweight build keeps pages fast, so visitors find what they need without waiting.
   - ikon: iletisim
-    baslik: Talk to me directly
-    aciklama: No middlemen; you talk directly with me on WhatsApp or by email. Quotes are free.
+    baslik: Talk to us directly
+    aciklama: No middlemen; you talk directly with us on WhatsApp or by email. Quotes are free.
