@@ -101,11 +101,11 @@
       <nav class="mnav" id="ana-menu" aria-label="{{ t.ana_menu }}">
         <a class="mnav__link" href="#{{ t.id.hizmetler }}">{{ t.menu.hizmetler }}</a>
         <a class="mnav__link" href="#{{ t.id.projeler }}">{{ t.menu.projeler }}</a>
-        <a class="mnav__link" href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a>
         {%- if nd.liste.size > 0 %}
         <a class="mnav__link" href="#{{ t.id.neden }}">{{ t.menu.neden }}</a>
         {%- endif %}
         <a class="mnav__link" href="#{{ t.id.fiyatlar }}">{{ t.menu.fiyatlar }}</a>
+        <a class="mnav__link" href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a>
         <a class="mnav__link" href="#{{ t.id.sss }}">{{ t.menu.sss }}</a>
         <a class="mnav__link mnav__link--cta" href="#{{ t.id.iletisim }}">{{ t.menu.iletisim }}</a>
       </nav>
@@ -354,39 +354,6 @@
       </div>
     </section>
 
-    <!-- ============ HAKKIMDA ============ -->
-    <section class="section container about" id="{{ t.id.hakkimda }}" aria-labelledby="hakkimda-baslik">
-      <header class="section__head" data-reveal>
-        <a class="anchor" href="#{{ t.id.hakkimda }}">#{{ t.id.hakkimda }}</a>
-        <h2 id="hakkimda-baslik">{{ t.hakkimda_baslik }}</h2>
-      </header>
-
-      {%- comment %} Panelde fotoğraf boş bırakılırsa bu bölümde fotoğraf olmaz, yazı tek sütun durur {% endcomment %}
-      {%- assign foto_var = false -%}
-      {%- assign foto = TR.hakkimda.foto -%}
-      {%- if foto and foto != "" %}{% assign foto_var = true %}{% endif %}
-      <div class="about__grid{% unless foto_var %} about__grid--yazi{% endunless %}">
-        {%- if foto_var %}
-        <img class="about__photo" src="{{ foto | relative_url }}" alt="{{ tam_ad | escape }} {{ t.portresi }}" width="320" height="320" decoding="async" data-reveal>
-        {%- endif %}
-
-        <div class="about__text{% unless foto_var %} about__card{% endunless %}" data-reveal style="--i: 1">
-          <div class="about__prose">
-            <p class="about__intro">{{ h.giris | escape }}</p>
-            {{ h.yazi | markdownify }}
-          </div>
-
-          {%- if h.bilgiler.size > 0 %}
-          <dl class="facts">
-            {%- for b in h.bilgiler %}
-            <div><dt>{{ b.baslik | escape }}</dt><dd>{{ b.deger | escape }}</dd></div>
-            {%- endfor %}
-          </dl>
-          {%- endif %}
-        </div>
-      </div>
-    </section>
-
     <!-- ============ NEDEN BEN ============
          Yazılar panelden (Neden ben?) gelir. -->
     {%- if nd.liste.size > 0 %}
@@ -523,6 +490,39 @@
       </div>
     </section>
     {%- endif %}
+
+    <!-- ============ HAKKIMDA ============ -->
+    <section class="section container about" id="{{ t.id.hakkimda }}" aria-labelledby="hakkimda-baslik">
+      <header class="section__head" data-reveal>
+        <a class="anchor" href="#{{ t.id.hakkimda }}">#{{ t.id.hakkimda }}</a>
+        <h2 id="hakkimda-baslik">{{ t.hakkimda_baslik }}</h2>
+      </header>
+
+      {%- comment %} Panelde fotoğraf boş bırakılırsa bu bölümde fotoğraf olmaz, yazı tek sütun durur {% endcomment %}
+      {%- assign foto_var = false -%}
+      {%- assign foto = TR.hakkimda.foto -%}
+      {%- if foto and foto != "" %}{% assign foto_var = true %}{% endif %}
+      <div class="about__grid{% unless foto_var %} about__grid--yazi{% endunless %}">
+        {%- if foto_var %}
+        <img class="about__photo" src="{{ foto | relative_url }}" alt="{{ tam_ad | escape }} {{ t.portresi }}" width="320" height="320" decoding="async" data-reveal>
+        {%- endif %}
+
+        <div class="about__text{% unless foto_var %} about__card{% endunless %}" data-reveal style="--i: 1">
+          <div class="about__prose">
+            <p class="about__intro">{{ h.giris | escape }}</p>
+            {{ h.yazi | markdownify }}
+          </div>
+
+          {%- if h.bilgiler.size > 0 %}
+          <dl class="facts">
+            {%- for b in h.bilgiler %}
+            <div><dt>{{ b.baslik | escape }}</dt><dd>{{ b.deger | escape }}</dd></div>
+            {%- endfor %}
+          </dl>
+          {%- endif %}
+        </div>
+      </div>
+    </section>
 
     <!-- ============ SSS ============
          Sorular panelden (SSS) gelir. Tıklayınca cevap açılır. -->
@@ -688,11 +688,11 @@
         <nav class="footer__nav" aria-label="{{ t.alt_bilgi }}">
           <a href="#{{ t.id.hizmetler }}">{{ t.menu.hizmetler }}</a>
           <a href="#{{ t.id.projeler }}">{{ t.menu.projeler }}</a>
-          <a href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a>
           {%- if nd.liste.size > 0 %}
           <a href="#{{ t.id.neden }}">{{ t.menu.neden }}</a>
           {%- endif %}
           <a href="#{{ t.id.fiyatlar }}">{{ t.menu.fiyatlar }}</a>
+          <a href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a>
           <a href="#{{ t.id.sss }}">{{ t.menu.sss }}</a>
           <a href="#{{ t.id.iletisim }}">{{ t.menu.iletisim }}</a>
         </nav>

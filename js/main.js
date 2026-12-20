@@ -663,7 +663,7 @@ function setupAutoUpdate() {
 
 // ---------- Dil değiştirme ----------
 // TR/EN düğmesine basınca öteki dile hemen geçilir; bulunduğun bölüm korunur (Projeler'deysen öteki dilde de Projeler açılır).
-const BOLUMLER = { tr: ['hizmetler', 'projeler', 'hakkimda', 'neden-ben', 'fiyatlar', 'sss', 'iletisim'], en: ['services', 'projects', 'about', 'why-me', 'packages', 'faq', 'contact'] };
+const BOLUMLER = { tr: ['hizmetler', 'projeler', 'neden-ben', 'fiyatlar', 'hakkimda', 'sss', 'iletisim'], en: ['services', 'projects', 'why-me', 'packages', 'about', 'faq', 'contact'] };
 function setupLangSwitch() {
   const links = document.querySelectorAll('[data-lang-link]');
   if (!links.length) return;
