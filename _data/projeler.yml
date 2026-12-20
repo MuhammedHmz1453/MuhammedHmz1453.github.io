@@ -14,7 +14,7 @@ liste:
       - Animasyon
     demo: https://www.lazerbahcesi.com
     gorsel: /assets/uploads/lazer-bahcesi-2.jpg
-    gorsel_mobil: /assets/uploads/lazer-bahcesi-mobil.jpg
+    gorsel_mobil: /assets/uploads/lazer-bahcesi-mobil.webp
     cizim: bahce
     kod: https://github.com/MuhammedHmz1453/lazer-bahcesi
   - ad: Oyunhane
@@ -32,7 +32,7 @@ liste:
       - Web Audio
     demo: https://oyunhane.vercel.app
     gorsel: /assets/uploads/oyunhane-2.jpg
-    gorsel_mobil: /assets/uploads/oyunhane-mobil.jpg
+    gorsel_mobil: /assets/uploads/oyunhane-mobil.webp
     cizim: duz
     kod: ''
   - ad: Karaca Design
@@ -50,6 +50,6 @@ liste:
       - GitHub Pages
     demo: https://karacadesign.vercel.app/
     gorsel: /assets/uploads/karaca-design-8.jpg
-    gorsel_mobil: /assets/uploads/karaca-design-mobil.jpg
+    gorsel_mobil: /assets/uploads/karaca-design-mobil.webp
     cizim: site
     kod: https://github.com/MuhammedHmz1453/MuhammedHmz1453.github.io

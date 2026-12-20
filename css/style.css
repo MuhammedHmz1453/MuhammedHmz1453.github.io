@@ -4444,3 +4444,35 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 }
 @keyframes telefonBilgi { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .telefon__bilgi { animation: none; } }
+
+/* ==========================================================
+   Hızlandırma: görünüşü ve animasyonları değiştirmeden gereksiz yükü kaldır.
+   ========================================================== */
+/* Düğmelerin arkası düz renk ya da yumuşak renk geçişi; bulanıklık görünmüyor ama
+   kaydırırken her karede hesaplanıyordu. (Önceki kural daha zayıf kalıp uygulanmamıştı.) */
+.lg-btn:not(.to-top), .kiyas__ac {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* Telefondaki alt çubuk: sabit durduğu için arkasındaki bulanıklık her karede
+   yeniden hesaplanıyordu; zemin dolu beyaz, bulanıklık yok. */
+.alt-cubuk {
+  background: #fff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* Kartlar için sürekli ayrı GPU katmanı tutulmuyor; üzerine gelince kalkma
+   animasyonu aynen çalışır (tarayıcı katmanı o an kendisi açar). */
+.project, .service, .plan, .why__item { will-change: auto; }
+/* Onay kutusunun kenar ışıkları yalnızca işaretliyken oynar (önceden görünmezken de dönüyordu). */
+.neon-checkbox__borders span:nth-child(n) { animation-play-state: paused; }
+/* Ekran dışındaki sürekli animasyonlar durur (bkz. setupEkranDisiDurdur) */
+.marquee.is-durdu .marquee__track,
+[data-telefon].is-durdu .telefon__ipucu svg { animation-play-state: paused; }
+/* Üst menü (kaydırınca): arka plan bulanıklığı en büyük yüktü (masaüstünde çizimin ~%40'ı).
+   Aynı lavanta tonunda dolu zemin; arkadan yazı sızmaz, kaydırma akıcı. */
+.site-header.is-scrolled:not(.is-open) {
+  background: rgb(220, 226, 253);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
