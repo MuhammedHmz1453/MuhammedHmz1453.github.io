@@ -4367,3 +4367,64 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   .neden__ikili .kontrol__satir { background: #fff; }
   .neden__ikili .kontrol__not { text-align: left; margin-top: 2px; }
 }
+
+/* ==========================================================
+   Paketler: iki ekrana sığsın.
+   1. ekran: paket kartları + not + karşılaştır düğmesi (kartlar daha sıkı).
+   2. ekran: paket testi (yatay şerit) + fiyat hesaplayıcı (eklentiler yan yana).
+   Yalnızca geniş ekranda; telefonda düzen aynı kalır.
+   ========================================================== */
+@media (min-width: 1100px) {
+  .plans { gap: 24px; }
+  .plans .plan { padding: 24px 26px; }
+  .plans .plan.plan--featured { padding: calc(24px - var(--one-fark, 0px)) calc(26px - var(--one-fark, 0px)); }
+  .plans .plan h3 { margin-top: 0; font-size: 1.375rem; }
+  .plans .plan__desc { margin-top: 6px; font-size: .875rem; line-height: 1.5; }
+  .plans .plan__price { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 14px; }
+  .plans .plan__price b, .plans .plan--featured .plan__price b { font-size: 2.5rem; }
+  .plans .plan__price small { font-size: .9375rem; }
+  .plans .plan .plan__cta { height: 48px; margin: 18px 0 18px; }
+  .plans .plan__label { margin: 0 0 10px; }
+  .plans .plan__label + .checklist { margin-top: 0; }
+  .plans .plan__inherit { margin-top: 10px; }
+  .plans .plan__inherit summary { padding-top: 8px; padding-bottom: 8px; }
+  .plans .plan .checklist { gap: 9px; margin-top: 12px; }
+  .plans .plan .checklist li { line-height: 1.4; }
+  .plans__note { margin-top: 16px; padding: 12px 18px; font-size: .875rem; line-height: 1.5; }
+  .kiyas { margin-top: 16px; }
+
+  /* 2. ekran: test ve hesaplayıcı paket kartlarıyla aynı genişlikte */
+  .test, .hesap { max-width: none; margin-left: 0; margin-right: 0; }
+  .test { margin-top: clamp(48px, 6vw, 72px); padding: 24px 28px; }
+  .hesap { margin-top: 14px; padding: 22px 28px 24px; }
+
+  /* test: solda başlık, sağda soru ve seçenekler */
+  .test { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); column-gap: 40px; align-items: center; }
+  .test > .test__bas { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+  .test > .test__cizgi { grid-column: 2; margin: 0 0 14px; }
+  .test > .test__govde { grid-column: 2; }
+  .test .test__soru { margin-top: 4px; font-size: 1.125rem; }
+  .test .test__secenekler { margin-top: 12px; }
+  .test .test__secenek { min-height: 52px; padding-top: 10px; padding-bottom: 10px; }
+  /* sonuç: daha sıkı, ikinci ekrana sığsın */
+  .test .test__paket { margin-top: 4px; }
+  .test .test__paket-ad { font-size: 1.75rem; }
+  .test .test__neden { margin-top: 10px; padding-top: 10px; padding-bottom: 10px; }
+  .test .test__eylemler { margin-top: 12px; }
+  .test .test__eylemler .lg-btn { min-height: 48px; height: 48px; }
+  .test .test__not { margin-top: 8px; }
+
+  /* hesaplayıcı: eklentiler üç kart yan yana */
+  .hesap .hesap__izgara { margin-top: 18px; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 28px; }
+  .hesap__ekler { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .hesap__ek { height: 100%; }
+  .hesap__ek .hesap__secenek {
+    display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; row-gap: 4px;
+    align-items: start; align-content: start; height: 100%; padding: 12px 14px;
+  }
+  .hesap__ek-metin { display: contents; }
+  .hesap__ek .hesap__tik { grid-area: 1 / 1; margin-top: 1px; }
+  .hesap__ek-metin b { grid-area: 1 / 2; line-height: 1.3; }
+  .hesap__ek .hesap__tutar { grid-area: 2 / 2; justify-self: start; margin: 0; text-align: left; }
+  .hesap__ek-metin small { grid-area: 3 / 1 / 4 / 3; margin-top: 2px; }
+}
