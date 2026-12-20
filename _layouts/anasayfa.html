@@ -430,7 +430,7 @@
       <ol class="surec">
         {%- for a in sr.adimlar %}
         <li class="surec__adim" data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}">
-          <span class="surec__no" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <span class="surec__no" aria-hidden="true">{{ forloop.index }}</span>
           <h3>{{ a.baslik | escape }}</h3>
           <p>{{ a.aciklama | escape }}</p>
         </li>
