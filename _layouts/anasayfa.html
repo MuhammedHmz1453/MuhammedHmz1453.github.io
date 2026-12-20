@@ -62,9 +62,9 @@
   <meta name="theme-color" content="#f6f6f3">
 
   <!-- Sekme logosu: her tarayıcı için ICO, destekleyenlere keskin SVG -->
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=6" sizes="48x48">
-  <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}?v=6" type="image/png">
-  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}?v=6">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=7" sizes="48x48">
+  <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}?v=7" type="image/png">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}?v=7">
 
   <!-- Yazı tipleri sitenin kendi sunucusundan (Google Fonts yok) -->
   <link rel="preload" href="{{ '/assets/fonts/figtree-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -95,7 +95,7 @@
   <header class="site-header" data-menu>
     <div class="topbar container">
       <a class="nav__brand" href="{{ t.ana_url | relative_url }}" aria-label="{{ g0.logo_yazi | default: g0.site_adi | escape }} · {{ t.sayfayi_yenile }}" data-reload>
-        <img class="nav__mark" src="{{ '/assets/logo-96.png' | relative_url }}" alt="" width="44" height="44" fetchpriority="high">
+        <img class="nav__mark" src="{{ '/assets/logo-168.png' | relative_url }}" alt="" width="52" height="52" fetchpriority="high">
         <span>{% if g0.logo_yazi and g0.logo_yazi != "" %}{{ g0.logo_yazi | escape }}{% else %}{{ g0.site_adi | default: tam_ad | downcase | replace: " ", "" | escape }}{% endif %}</span>
       </a>
       <nav class="mnav" id="ana-menu" aria-label="{{ t.ana_menu }}">
@@ -682,7 +682,7 @@
       <!-- Üst menüyle aynı düzen: solda logo, ortada bölümler, sağda sosyal medya -->
       <div class="footer__row">
         <a class="nav__brand footer__brand" href="#" aria-label="{{ g0.site_adi | default: tam_ad | escape }} · {{ t.sayfa_basina }}">
-          <img class="nav__mark" src="{{ '/assets/logo-96.png' | relative_url }}" alt="" width="44" height="44" loading="lazy">
+          <img class="nav__mark" src="{{ '/assets/logo-168.png' | relative_url }}" alt="" width="52" height="52" loading="lazy">
           <span>{{ g0.site_adi | default: tam_ad | escape }}</span>
         </a>
         <nav class="footer__nav" aria-label="{{ t.alt_bilgi }}">

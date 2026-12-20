@@ -3052,3 +3052,9 @@ body {
   .site-header .topbar__cta::before,
   .site-header .mnav__link--cta::before { transition: none; }
 }
+
+/* Logo: daha büyük (yüksek çözünürlüklü görselden, her ekranda net) */
+.nav__mark { width: 52px; height: 52px; flex: none; }
+@media (max-width: 1023px) { .nav__mark { width: 48px; height: 48px; } }
+@media (max-width: 380px) { .nav__mark { width: 44px; height: 44px; } }
+@media (max-width: 340px) { .nav__mark { width: 40px; height: 40px; } .nav__brand { gap: 8px; } }

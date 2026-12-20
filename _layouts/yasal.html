@@ -21,8 +21,8 @@
   <link rel="alternate" hreflang="{% if lang == 'tr' %}en{% else %}tr{% endif %}" href="{{ page.ceviri | absolute_url }}">
   {%- endif %}
   <meta name="theme-color" content="#f6f6f3">
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=6" sizes="48x48">
-  <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}?v=6" type="image/png">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=7" sizes="48x48">
+  <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}?v=7" type="image/png">
   <link rel="preload" href="{{ '/assets/fonts/figtree-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <style>{% capture yazi_tipleri %}{% include fonts.css %}{% endcapture %}{{ yazi_tipleri | strip_newlines }}</style>
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -44,7 +44,7 @@
   <header class="site-header">
     <div class="topbar container">
       <a class="nav__brand" href="{{ t.ana_url | relative_url }}" aria-label="{{ g.logo_yazi | default: site_adi | escape }} · {{ t.ana_sayfaya_don }}">
-        <img class="nav__mark" src="{{ '/assets/logo-96.png' | relative_url }}" alt="" width="44" height="44" fetchpriority="high">
+        <img class="nav__mark" src="{{ '/assets/logo-168.png' | relative_url }}" alt="" width="52" height="52" fetchpriority="high">
         <span>{% if g.logo_yazi and g.logo_yazi != "" %}{{ g.logo_yazi | escape }}{% else %}{{ site_adi | downcase | replace: " ", "" | escape }}{% endif %}</span>
       </a>
       {%- include dil-secici.html t=t diger=page.ceviri %}
