@@ -58,6 +58,7 @@ tr:
   sss_baslik: SSS
   kopyalamak_icin: Kopyalamak için tıkla
   whatsapp_yaz: WhatsApp'tan yaz
+  eposta_kanal: E-posta
   whatsapp_mesaj: Merhaba, sitenizden ulaşıyorum.
   form_konu: Siteden yeni teklif talebi
   form_baslik: Projeni anlat
@@ -151,6 +152,7 @@ en:
   sss_baslik: FAQ
   kopyalamak_icin: Click to copy
   whatsapp_yaz: Message us on WhatsApp
+  eposta_kanal: Email
   whatsapp_mesaj: Hi, I'm reaching out from your website.
   form_konu: New quote request from the website (EN)
   form_baslik: Tell us about your project
