@@ -28,7 +28,7 @@ const YAZI = {
     waIle: 'WhatsApp’tan gönder',
     tesekkurler: (ad, e) => `Teşekkürler ${ad}, teklif talebin bize ulaştı. Teklifimizi en kısa sürede ${e} adresine gönderiyoruz.`,
     etkinDegil: 'Mesaj formu henüz etkinleştirilmedi, mesajın iletilemedi. Şimdilik',
-    gonderilemedi: 'Mesaj gönderilemedi. İnternet bağlantını kontrol edip tekrar dene ya da',
+    gonderilemedi: 'Mesajın şu an gönderilemedi. Birazdan tekrar dene, WhatsApp’tan gönder ya da',
     yeniSurum: 'Sitenin yeni sürümü hazır. Mesajını gönderdikten sonra sayfayı yenileyebilirsin.',
   },
   en: {
@@ -52,7 +52,7 @@ const YAZI = {
     waIle: 'Send via WhatsApp',
     tesekkurler: (ad, e) => `Thank you ${ad}, your quote request has reached us. We'll send our quote to ${e} as soon as possible.`,
     etkinDegil: "The contact form hasn't been activated yet, so your message couldn't be delivered. For now, you can write to",
-    gonderilemedi: "Your message couldn't be sent. Check your internet connection and try again, or write to",
+    gonderilemedi: "Your message couldn't be sent right now. Try again shortly, send it via WhatsApp, or write to",
     yeniSurum: 'A new version of the site is ready. You can refresh the page after sending your message.',
   },
 }[DIL];
