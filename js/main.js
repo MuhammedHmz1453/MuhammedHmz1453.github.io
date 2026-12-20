@@ -23,6 +23,9 @@ const YAZI = {
     onayHata: 'Talebini gönderebilmek için onay kutusunu işaretlemelisin. İstemezsen bize doğrudan e-posta da yazabilirsin.',
     dogrudanYaz: ' adresine doğrudan yazabilirsin.',
     gonderiliyor: 'Gönderiliyor…',
+    gonderiliyorUzun: 'Gönderiliyor… Lütfen sayfayı kapatma.',
+    yavas: 'Sunucu biraz yavaş yanıt veriyor, mesajın hâlâ gönderiliyor. Lütfen bekle…',
+    waIle: 'WhatsApp’tan gönder',
     tesekkurler: (ad, e) => `Teşekkürler ${ad}, teklif talebin bize ulaştı. Teklifimizi en kısa sürede ${e} adresine gönderiyoruz.`,
     etkinDegil: 'Mesaj formu henüz etkinleştirilmedi, mesajın iletilemedi. Şimdilik',
     gonderilemedi: 'Mesaj gönderilemedi. İnternet bağlantını kontrol edip tekrar dene ya da',
@@ -44,6 +47,9 @@ const YAZI = {
     onayHata: 'Please tick the consent box to send your request. If you prefer not to, you can also email us directly.',
     dogrudanYaz: ' directly.',
     gonderiliyor: 'Sending…',
+    gonderiliyorUzun: 'Sending… Please keep this page open.',
+    yavas: 'The server is responding slowly, your message is still being sent. Please wait…',
+    waIle: 'Send via WhatsApp',
     tesekkurler: (ad, e) => `Thank you ${ad}, your quote request has reached us. We'll send our quote to ${e} as soon as possible.`,
     etkinDegil: "The contact form hasn't been activated yet, so your message couldn't be delivered. For now, you can write to",
     gonderilemedi: "Your message couldn't be sent. Check your internet connection and try again, or write to",
@@ -242,16 +248,36 @@ function setupContactForm() {
   const btnText = btnLabel.textContent;
   let sending = false;
 
-  // Sonuç yazısı; hata olursa e-posta adresine doğrudan yazma bağlantısı da eklenir
-  const showStatus = (type, text, withMail) => {
+  const waLink = document.querySelector('.kanal--wa');
+  const acilis = Date.now();
+
+  const gorunurYap = () => {
+    const r = status.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      status.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  };
+
+  // Sonuç yazısı; hata olursa e-posta ve (varsa) WhatsApp ile gönderme yolu da eklenir
+  const showStatus = (type, text, yedek) => {
     status.className = `form__status is-${type}`;
     status.textContent = text;
-    if (withMail) {
+    if (yedek) {
       const a = document.createElement('a');
-      a.href = `mailto:${to}`;
+      a.href = `mailto:${to}?subject=${encodeURIComponent(yedek.konu)}&body=${encodeURIComponent(yedek.metin)}`;
       a.textContent = to;
       status.append(' ', a, YAZI.dogrudanYaz);
+      if (waLink) {
+        const w = document.createElement('a');
+        w.href = `${waLink.href.split('?')[0]}?text=${encodeURIComponent(yedek.metin)}`;
+        w.target = '_blank';
+        w.rel = 'noopener';
+        w.className = 'form__wa';
+        w.textContent = YAZI.waIle;
+        status.append(w);
+      }
     }
+    gorunurYap();
   };
 
   form.addEventListener('submit', async (e) => {
@@ -264,36 +290,49 @@ function setupContactForm() {
       firstBad.focus();
       return;
     }
-    // Tuzak alan doluysa gönderen bir bottur: sessizce geç
-    if (form._honey && form._honey.value) return;
+    // Tuzak alan doluysa ve form birkaç saniyede gönderildiyse bu bir bottur.
+    // (Tarayıcının otomatik doldurması tuzağı doldursa bile gerçek kişi engellenmez.)
+    if (form._honey && form._honey.value && Date.now() - acilis < 3000) return;
 
     const name = form.ad.value.trim();
     const email = form.eposta.value.trim();
     const message = form.mesaj.value.trim();
 
+    const hizmet = (form.hizmet && form.hizmet.value) || 'Seçilmedi';
+    const paket = (form.paket && form.paket.value) || 'Seçilmedi';
+    const konu = `Yeni teklif talebi${DIL === 'en' ? ' (EN)' : ''}: ${name}`;
+    const yedek = {
+      konu,
+      metin: `${konu}\n\nAd: ${name}\nE-posta: ${email}\nHizmet: ${hizmet}\nPaket: ${paket}\n\n${message}`,
+    };
+
     sending = true;
     btn.disabled = true;
     btn.classList.add('is-gonderiliyor');
     btnLabel.textContent = YAZI.gonderiliyor;
-    status.className = 'form__status';
-    status.textContent = '';
+    status.className = 'form__status is-bilgi';
+    status.textContent = YAZI.gonderiliyorUzun;
+    gorunurYap();
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
+    // Ücretsiz form servisi bazen yavaş yanıt veriyor: kullanıcıya haber ver, daha uzun bekle
+    const yavasTimer = setTimeout(() => { status.textContent = YAZI.yavas; }, 7000);
+    const timer = setTimeout(() => controller.abort(), 60000);
 
     try {
+      // URL kodlu gövde "basit istek" sayılır: tarayıcı önce ayrı bir CORS ön isteği göndermez
       const res = await fetch(`https://formsubmit.co/ajax/${to}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
+        headers: { Accept: 'application/json' },
+        body: new URLSearchParams({
           Ad: name,
           email,
-          Hizmet: (form.hizmet && form.hizmet.value) || 'Seçilmedi',
-          Paket: (form.paket && form.paket.value) || 'Seçilmedi',
+          Hizmet: hizmet,
+          Paket: paket,
           'İhtiyaçlar': message,
           Dil: DIL === 'en' ? 'İngilizce (English)' : 'Türkçe',
           'KVKK onayı': `Aydınlatma metni okundu, yurt dışına aktarıma açık rıza verildi (${new Date().toLocaleString('tr-TR')})`,
           _replyto: email,
-          _subject: `Yeni teklif talebi${DIL === 'en' ? ' (EN)' : ''}: ${name}`,
+          _subject: konu,
           _template: 'table',
           _captcha: 'false',
         }),
@@ -303,17 +342,19 @@ function setupContactForm() {
       if (res.ok && String(data.success) === 'true') {
         form.reset();
         if (form.onay) form.onay.removeAttribute('aria-invalid');
+        form.querySelectorAll('select').forEach((s) => s.dispatchEvent(new Event('change', { bubbles: true })));
         showStatus('ok', YAZI.tesekkurler(name, email));
       } else if (/activ/i.test(data.message || '')) {
         // FormSubmit'te ilk mesajdan sonra site sahibinin onaylaması gerekir
-        showStatus('error', YAZI.etkinDegil, true);
+        showStatus('error', YAZI.etkinDegil, yedek);
       } else {
         throw new Error(data.message || `HTTP ${res.status}`);
       }
     } catch (err) {
-      showStatus('error', YAZI.gonderilemedi, true);
+      showStatus('error', YAZI.gonderilemedi, yedek);
     } finally {
       clearTimeout(timer);
+      clearTimeout(yavasTimer);
       sending = false;
       btn.disabled = false;
       btn.classList.remove('is-gonderiliyor');
