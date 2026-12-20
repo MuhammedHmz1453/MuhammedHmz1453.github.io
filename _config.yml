@@ -11,3 +11,13 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+
+# Blog yazıları (_posts klasörü): adresleri /blog/yazinin-adi/ olur
+permalink: /blog/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: yazi
+      lang: tr

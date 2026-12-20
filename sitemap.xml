@@ -23,4 +23,18 @@ permalink: /sitemap.xml
   </url>
 {%- endfor -%}
 {%- endfor %}
+{%- if site.posts.size > 0 %}
+  <url>
+    <loc>{{ '/blog/' | absolute_url }}</loc>
+    <lastmod>{{ site.posts.first.date | date_to_xmlschema }}</lastmod>
+    <priority>0.6</priority>
+  </url>
+{%- for y in site.posts %}
+  <url>
+    <loc>{{ y.url | absolute_url }}</loc>
+    <lastmod>{{ y.guncelleme | default: y.date | date_to_xmlschema }}</lastmod>
+    <priority>0.5</priority>
+  </url>
+{%- endfor %}
+{%- endif %}
 </urlset>

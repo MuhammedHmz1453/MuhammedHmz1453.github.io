@@ -75,6 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupTest();
   setupHesap();
   setupHiz();
+  setupTelefon();
+  setupKontrol();
   setupAltCubuk();
 
   const year = document.querySelector('[data-year]');
@@ -1128,4 +1130,95 @@ function setupHiz() {
     requestAnimationFrame(adim);
   }, { threshold: 0.4 });
   io.observe(kart);
+}
+
+// ============ Telefonda önizleme ============
+// Sekmelerle proje seçilir (ok tuşlarıyla da), ekran çerçevenin içinde kaydırılır.
+function setupTelefon() {
+  const kutu = document.querySelector('[data-telefon]');
+  if (!kutu) return;
+  const sekmeKutusu = kutu.querySelector('.telefon__sekmeler');
+  const sekmeler = [...kutu.querySelectorAll('[data-telefon-sekme]')];
+  const canli = kutu.querySelector('[data-telefon-canli]');
+  const ekranlar = [...kutu.querySelectorAll('.telefon__ekran')];
+
+  const kaydiIzle = (ekran) => ekran.addEventListener('scroll', () => {
+    if (ekran.scrollTop > 24) kutu.classList.add('is-kaydi');
+  }, { passive: true });
+  ekranlar.forEach(kaydiIzle);
+
+  if (!sekmeler.length) return;
+  sekmeKutusu.hidden = false;
+  const sec = (sekme, odak) => {
+    sekmeler.forEach((s) => {
+      const secili = s === sekme;
+      s.setAttribute('aria-selected', String(secili));
+      s.tabIndex = secili ? 0 : -1;
+      const ekran = document.getElementById(s.getAttribute('aria-controls'));
+      if (ekran) {
+        ekran.hidden = !secili;
+        if (secili) ekran.scrollTop = 0;
+      }
+    });
+    if (canli && sekme.dataset.demo) canli.href = sekme.dataset.demo;
+    if (odak) sekme.focus();
+  };
+  sekmeler.forEach((s, i) => {
+    s.addEventListener('click', () => sec(s, false));
+    s.addEventListener('keydown', (e) => {
+      const yon = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (e.key === 'Home' || e.key === 'End' || yon) {
+        e.preventDefault();
+        const j = e.key === 'Home' ? 0 : e.key === 'End' ? sekmeler.length - 1 : (i + yon + sekmeler.length) % sekmeler.length;
+        sec(sekmeler[j], true);
+      }
+    });
+  });
+}
+
+// ============ Ücretsiz site kontrolü ============
+// Adres yazılınca teklif formunda "Site yenileme" seçilir, mesaj hazır yazılır ve forma gidilir.
+function setupKontrol() {
+  const form = document.querySelector('[data-kontrol]');
+  if (!form) return;
+  const girdi = form.querySelector('input');
+  const satir = form.querySelector('.kontrol__satir');
+  const hata = form.querySelector('.kontrol__hata');
+  const d = form.dataset;
+
+  const temizle = (v) => v.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+  const gecerli = (v) => /^[^\s.\/]+(\.[^\s.\/]+)+(\/\S*)?$/.test(v);
+  const hataGoster = (yazi) => {
+    hata.textContent = yazi;
+    satir.classList.toggle('is-hata', !!yazi);
+    if (yazi) girdi.setAttribute('aria-invalid', 'true'); else girdi.removeAttribute('aria-invalid');
+  };
+  girdi.addEventListener('input', () => {
+    // önde "https://" sabit yazıyor; yapıştırılan adresteki protokolü sil
+    if (/^\s*https?:\/\//i.test(girdi.value)) girdi.value = girdi.value.replace(/^\s*https?:\/\//i, '');
+    if (hata.textContent) hataGoster('');
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const adres = temizle(girdi.value);
+    if (!adres) { hataGoster(d.bos); girdi.focus(); return; }
+    if (!gecerli(adres)) { hataGoster(d.hatali); girdi.focus(); return; }
+    hataGoster('');
+    const hizmet = document.getElementById('f-hizmet');
+    if (hizmet && d.hizmet) {
+      hizmet.value = d.hizmet;
+      hizmet.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    const mesaj = document.getElementById('f-mesaj');
+    if (mesaj) {
+      const kalan = mesaj.value.split('\n').filter((l) => !l.startsWith(d.mesaj)).join('\n').replace(/^\n+/, '');
+      mesaj.value = `${d.mesaj} https://${adres}\n${kalan ? `\n${kalan}` : '\n'}`;
+      mesaj.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    const hedef = document.querySelector(form.getAttribute('action'));
+    if (hedef) hedef.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    const ad = document.getElementById('f-ad');
+    if (ad) setTimeout(() => ad.focus({ preventScroll: true }), 700);
+  });
 }

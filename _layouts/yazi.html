@@ -1,0 +1,38 @@
+---
+---
+{%- assign t = site.data.arayuz.tr -%}
+{%- assign g = site.data.genel -%}
+{%- capture yapisal -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.aciklama | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.guncelleme | default: page.date | date_to_xmlschema }}","inLanguage":"tr","url":"{{ page.url | absolute_url }}","image":"{{ '/assets/og.png' | absolute_url }}","author":{"@type":"Organization","name":{{ g.site_adi | default: "Karaca Design" | jsonify }},"url":"{{ '/' | absolute_url }}"},"publisher":{"@type":"Organization","name":{{ g.site_adi | default: "Karaca Design" | jsonify }},"logo":{"@type":"ImageObject","url":"{{ '/assets/logo.png' | absolute_url }}"}}}</script>
+{%- endcapture -%}
+{%- include blog-bas.html baslik=page.title aciklama=page.aciklama tur="article" ek=yapisal -%}
+  <main class="legal yazi container" id="icerik">
+    <a class="legal__back" href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">←</span> {{ t.blog_geri }}</a>
+    <header class="legal__head">
+      <p class="legal__eyebrow">{{ t.blog }}</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="legal__meta">{% include blog-tarih.html tarih=page.date icerik=content %}</p>
+    </header>
+    <article class="legal__body yazi__govde">
+      {{ content }}
+    </article>
+    <aside class="yazi__cta">
+      <div>
+        <h2>{{ t.blog_cta_baslik }}</h2>
+        <p>{{ t.blog_cta_alt }}</p>
+      </div>
+      <a class="lg-btn lg-btn--xl lg-btn--primary" href="{{ '/' | relative_url }}#{{ t.id.iletisim }}"><span>{{ t.teklif_al }}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </aside>
+    {%- assign digerleri = site.posts | where_exp: "y", "y.url != page.url" %}
+    {%- if digerleri.size > 0 %}
+    <nav class="yazi__diger" aria-labelledby="diger-baslik">
+      <h2 id="diger-baslik">{{ t.blog_diger }}</h2>
+      <ul>
+        {%- for y in digerleri limit: 3 %}
+        <li><a href="{{ y.url | relative_url }}"><span>{{ y.title | escape }}</span><small>{% include blog-tarih.html tarih=y.date %}</small></a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
+  </main>
+{%- include blog-alt.html %}

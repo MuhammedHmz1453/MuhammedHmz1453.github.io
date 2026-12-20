@@ -1,0 +1,4 @@
+{%- assign _aylar = site.data.arayuz.tr.aylar | split: "," -%}
+{%- assign _ay = include.tarih | date: "%-m" | minus: 1 -%}
+<time datetime="{{ include.tarih | date_to_xmlschema }}">{{ include.tarih | date: "%-d" }} {{ _aylar[_ay] }} {{ include.tarih | date: "%Y" }}</time>
+{%- if include.icerik %} · {% assign _k = include.icerik | number_of_words | plus: 179 | divided_by: 180 %}{{ _k }} {{ site.data.arayuz.tr.blog_dakika }}{% endif -%}

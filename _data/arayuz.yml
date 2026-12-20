@@ -106,6 +106,36 @@ tr:
   hiz_olcum: Ölçüm
   hiz_kendin: Kendin ölç
   hiz_kendin_not: Sonuç, bağlantıya göre birkaç puan değişebilir.
+  kontrol_baslik: Siten var mı? Ücretsiz kontrol edelim
+  kontrol_alt: Mevcut sitenin adresini yaz; hızına, telefonda nasıl göründüğüne ve kullanımına bakıp kısa bir değerlendirme gönderelim.
+  kontrol_m1: Hız ölçümü
+  kontrol_m2: Telefona uyum
+  kontrol_m3: Görünüm ve kullanım önerileri
+  kontrol_etiket: Sitenin adresi
+  kontrol_ornek: ornekisletme.com
+  kontrol_dugme: Ücretsiz kontrol iste
+  kontrol_bos: Sitenin adresini yaz.
+  kontrol_hatali: "Adresi kontrol et: ornekisletme.com gibi olmalı."
+  kontrol_not: Ücretsizdir ve seni hiçbir şeye bağlamaz. Sonraki adımda adını ve e-postanı yazacaksın.
+  kontrol_mesaj: "Mevcut sitemin ücretsiz kontrolünü istiyorum (hız, telefona uyum, görünüm). Sitemin adresi:"
+  telefon_baslik: Telefonda nasıl görünüyor?
+  telefon_alt: Projelerimizin telefondaki gerçek görüntüsü. Ekranı kaydırarak gezebilirsin.
+  telefon_secim: Proje seç
+  telefon_canli: Canlı siteyi aç
+  telefon_kaydir: Kaydır
+  telefon_ekran: telefonda
+  blog: Blog
+  blog_baslik: Blog
+  blog_ust: İpuçları ve rehberler
+  blog_alt: Web siteleri, küçük işletmeler ve internette bulunmak üzerine kısa, işe yarar yazılar.
+  blog_oku: Devamını oku
+  blog_dakika: dk okuma
+  blog_geri: Tüm yazılar
+  blog_diger: Diğer yazılar
+  blog_cta_baslik: Senin işin için de bir site yapalım mı?
+  blog_cta_alt: İhtiyacını anlat, sana özel ücretsiz teklif hazırlayalım.
+  blog_bos: Henüz yazı yok.
+  aylar: Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık
   alt_cubuk: Hızlı iletişim
   sss_baslik: SSS
   kopyalamak_icin: Kopyalamak için tıkla
@@ -252,6 +282,36 @@ en:
   hiz_olcum: Measured on
   hiz_kendin: Measure it yourself
   hiz_kendin_not: Results may vary by a few points depending on the connection.
+  kontrol_baslik: Already have a site? Let us check it for free
+  kontrol_alt: Enter your current site's address; we'll look at its speed, how it looks on phones and how easy it is to use, and send you a short review.
+  kontrol_m1: Speed test
+  kontrol_m2: Mobile-friendliness
+  kontrol_m3: Design and usability tips
+  kontrol_etiket: Your site's address
+  kontrol_ornek: yourbusiness.com
+  kontrol_dugme: Request a free check
+  kontrol_bos: Enter your site's address.
+  kontrol_hatali: "Check the address: it should look like yourbusiness.com."
+  kontrol_not: It's free and you're under no obligation. In the next step you'll enter your name and email.
+  kontrol_mesaj: "I'd like a free check of my current site (speed, mobile-friendliness, design). My site's address:"
+  telefon_baslik: How does it look on a phone?
+  telefon_alt: The real mobile view of our projects. Scroll the screen to look around.
+  telefon_secim: Choose a project
+  telefon_canli: Open the live site
+  telefon_kaydir: Scroll
+  telefon_ekran: on a phone
+  blog: Blog
+  blog_baslik: Blog
+  blog_ust: Tips and guides
+  blog_alt: Short, useful posts about websites, small businesses and getting found online.
+  blog_oku: Read more
+  blog_dakika: min read
+  blog_geri: All posts
+  blog_diger: More posts
+  blog_cta_baslik: Shall we build a site for your business too?
+  blog_cta_alt: Tell us what you need and we'll prepare a free quote tailored to you.
+  blog_bos: No posts yet.
+  aylar: January,February,March,April,May,June,July,August,September,October,November,December
   alt_cubuk: Quick contact
   sss_baslik: FAQ
   kopyalamak_icin: Click to copy

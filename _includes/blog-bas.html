@@ -1,0 +1,43 @@
+{%- comment %} Blog sayfalarının ortak <head> ve üst çubuğu. include.baslik, include.aciklama, include.tur (website/article) {% endcomment -%}
+{%- assign t = site.data.arayuz.tr -%}
+{%- assign g = site.data.genel -%}
+{%- assign tam_ad = g.ad | append: " " | append: g.soyad | strip -%}
+{%- assign site_adi = g.site_adi | default: tam_ad -%}
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="darkreader-lock">
+  <meta name="surum" content="{{ site.time | date: '%s' }}">
+  <title>{{ include.baslik | escape }} · {{ site_adi | escape }}</title>
+  <meta name="description" content="{{ include.aciklama | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="{{ include.tur | default: 'website' }}">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="{{ site_adi | escape }}">
+  <meta property="og:title" content="{{ include.baslik | escape }}">
+  <meta property="og:description" content="{{ include.aciklama | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/og.png' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f6f3">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=7" sizes="48x48">
+  <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}?v=7" type="image/png">
+  <link rel="preload" href="{{ '/assets/fonts/figtree-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <style>{% capture yazi_tipleri %}{% include fonts.css %}{% endcapture %}{{ yazi_tipleri | strip_newlines }}</style>
+  <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script src="{{ '/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {{ include.ek }}
+</head>
+<body class="legal-page blog-page">
+  <a class="skip-link" href="#icerik">{{ t.icerige_atla }}</a>
+  <header class="site-header">
+    <div class="topbar container">
+      <a class="nav__brand" href="{{ '/' | relative_url }}" aria-label="{{ g.logo_yazi | default: site_adi | escape }} · {{ t.ana_sayfaya_don }}">
+        <img class="nav__mark" src="{{ '/assets/logo-168.png' | relative_url }}" alt="" width="52" height="52" fetchpriority="high">
+        <span>{% if g.logo_yazi and g.logo_yazi != "" %}{{ g.logo_yazi | escape }}{% else %}{{ site_adi | downcase | replace: " ", "" | escape }}{% endif %}</span>
+      </a>
+      <a class="lg-btn lg-btn--primary blog__ust-cta" href="{{ '/' | relative_url }}#{{ t.id.iletisim }}">{{ t.menu.iletisim }}</a>
+    </div>
+  </header>

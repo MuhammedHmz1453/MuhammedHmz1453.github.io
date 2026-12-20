@@ -139,6 +139,7 @@ collections:
                 pattern: ['^(https?://\S+)?$', "Link https:// ile başlamalı. Örnek: https://muhammedhmz1453.github.io/todo/"]
                 hint: "Projenin tarayıcıda açıldığı adres. Kartta “Canlı link” düğmesi bu adrese gider. Boş bırakırsan düğme görünmez."
               - { name: gorsel, label: Ekran görüntüsü, widget: image, required: false, hint: "Yüklersen kartın üstünde bu görsel görünür. Yatay (16:10) görseller en iyi sonucu verir." }
+              - { name: gorsel_mobil, label: Telefon görseli, widget: image, required: false, hint: "Sitenin telefondaki uzun ekran görüntüsü (genişlik 780 px önerilir). “Telefonda nasıl görünüyor?” bölümünde çerçeve içinde kaydırılır. Boşsa proje orada görünmez." }
               - name: cizim
                 label: Görsel yoksa kartın üstünde
                 hint: "Ekran görüntüsü yüklediysen bu seçim kullanılmaz."
@@ -364,6 +365,22 @@ collections:
               - { name: adres, label: Link, widget: string, hint: "Örnek: https://www.linkedin.com/in/kullaniciadin" }
 
   # ---------- İngilizce site (/en/) ----------
+  - name: blog
+    label: Blog yazıları
+    label_singular: Yazı
+    icon: article
+    description: "Blog yazıları (/blog/). Yeni yazı ekleyince 1–2 dakika sonra sitede görünür. Yazılar yalnızca Türkçedir."
+    folder: _posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} · {{date | date('DD.MM.YYYY')}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Başlık, widget: string }
+      - { name: date, label: Yayın tarihi, widget: datetime, hint: "Gelecekteki bir tarih seçersen yazı o gün gelene kadar sitede görünmez." }
+      - { name: aciklama, label: Kısa açıklama, widget: text, hint: "Blog listesinde ve Google'da görünür. 1–2 cümle." }
+      - { name: body, label: Yazı, widget: markdown, hint: "Ara başlıklar için “Heading 2” kullan." }
+
   - name: site_en
     label: English (İngilizce site)
     icon: translate

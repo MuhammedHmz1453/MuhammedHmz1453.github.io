@@ -1,0 +1,11 @@
+{%- assign t = site.data.arayuz.tr -%}
+{%- assign g = site.data.genel -%}
+{%- assign tam_ad = g.ad | append: " " | append: g.soyad | strip -%}
+  <footer class="legal-footer">
+    <div class="container legal-footer__inner">
+      <p>© {{ site.time | date: "%Y" }} {{ g.site_adi | default: tam_ad | escape }}</p>
+      <a href="{{ '/' | relative_url }}">{{ t.ana_sayfa }}</a>
+    </div>
+  </footer>
+</body>
+</html>

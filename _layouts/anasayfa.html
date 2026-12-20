@@ -111,6 +111,9 @@
         <a class="mnav__link" href="#{{ t.id.fiyatlar }}">{{ t.menu.fiyatlar }}</a>
         <a class="mnav__link" href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a>
         <a class="mnav__link" href="#{{ t.id.sss }}">{{ t.menu.sss }}</a>
+        {%- if lang != "en" and site.posts.size > 0 %}
+        <a class="mnav__link mnav__link--blog" href="{{ '/blog/' | relative_url }}">{{ t.blog }}</a>
+        {%- endif %}
         <a class="mnav__link mnav__link--cta" href="#{{ t.id.iletisim }}">{{ t.menu.iletisim }}</a>
       </nav>
       <div class="topbar__end">
@@ -377,6 +380,44 @@
       </div>
       {%- endif %}
       </div>
+
+      <!-- Telefonda önizleme: projelerin telefondaki gerçek ekran görüntüsü, çerçeve içinde kaydırılır.
+           Görseller panelden (Projeler → Telefon görseli) gelir; görseli olmayan proje listede çıkmaz. -->
+      {%- assign tel_sayi = 0 -%}
+      {%- for p in pr.liste %}{% assign p0 = TR.projeler.liste[forloop.index0] %}{% assign pm = p.gorsel_mobil | default: p0.gorsel_mobil %}{% if pm and pm != "" %}{% assign tel_sayi = tel_sayi | plus: 1 %}{% endif %}{% endfor -%}
+      {%- if tel_sayi > 0 %}
+      <div class="telefon" data-telefon data-reveal>
+        <div class="telefon__metin">
+          <span class="test__ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
+          <h3 class="telefon__baslik" id="telefon-baslik">{{ t.telefon_baslik }}</h3>
+          <p class="telefon__alt">{{ t.telefon_alt }}</p>
+          {%- if tel_sayi > 1 %}
+          <div class="telefon__sekmeler" role="tablist" aria-label="{{ t.telefon_secim }}" hidden>
+            {%- assign ilk = true -%}
+            {%- for p in pr.liste %}{% assign p0 = TR.projeler.liste[forloop.index0] %}{% assign pm = p.gorsel_mobil | default: p0.gorsel_mobil %}{% if pm and pm != "" %}
+            <button class="telefon__sekme" type="button" role="tab" id="telefon-sekme-{{ forloop.index0 }}" aria-controls="telefon-ekran-{{ forloop.index0 }}" aria-selected="{% if ilk %}true{% else %}false{% endif %}"{% unless ilk %} tabindex="-1"{% endunless %} data-telefon-sekme="{{ forloop.index0 }}" data-demo="{{ p.demo | default: p0.demo | escape }}">{{ p.ad | escape }}</button>
+            {%- assign ilk = false -%}{% endif %}{% endfor %}
+          </div>
+          {%- endif %}
+          {%- for p in pr.liste %}{% assign p0 = TR.projeler.liste[forloop.index0] %}{% assign pm = p.gorsel_mobil | default: p0.gorsel_mobil %}{% if pm and pm != "" %}{% assign ilk_demo = p.demo | default: p0.demo %}{% break %}{% endif %}{% endfor %}
+          {%- if ilk_demo and ilk_demo != "" %}
+          <a class="telefon__canli" href="{{ ilk_demo | escape }}" target="_blank" rel="noopener" data-telefon-canli>{{ t.telefon_canli }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+          {%- endif %}
+        </div>
+        <div class="telefon__cihaz">
+          <div class="telefon__cerceve">
+            <span class="telefon__ada" aria-hidden="true"></span>
+            {%- assign ilk = true -%}
+            {%- for p in pr.liste %}{% assign p0 = TR.projeler.liste[forloop.index0] %}{% assign pm = p.gorsel_mobil | default: p0.gorsel_mobil %}{% if pm and pm != "" %}
+            <div class="telefon__ekran" id="telefon-ekran-{{ forloop.index0 }}"{% if tel_sayi > 1 %} role="tabpanel" aria-labelledby="telefon-sekme-{{ forloop.index0 }}"{% else %} role="region" aria-labelledby="telefon-baslik"{% endif %} tabindex="0"{% unless ilk %} hidden{% endunless %}>
+              <img src="{{ pm | relative_url }}" alt="{{ p.ad | escape }} {{ t.telefon_ekran }}" width="390" height="2200" loading="lazy" decoding="async">
+            </div>
+            {%- assign ilk = false -%}{% endif %}{% endfor %}
+            <span class="telefon__ipucu" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M4.5 9.5 8 13l3.5-3.5"/></svg>{{ t.telefon_kaydir }}</span>
+          </div>
+        </div>
+      </div>
+      {%- endif %}
     </section>
 
     <!-- ============ NEDEN BEN ============
@@ -414,20 +455,20 @@
         {%- endfor %}
       </div>
       <!-- "Bu site ne kadar hızlı?" kartı: puanlar _data/hiz.yml'den (Google Lighthouse, telefon) gelir -->
-      {%- assign hz = site.data.hiz -%}
-      {%- if hz.goster %}
+      {%- assign hzp = site.data.hiz -%}
+      {%- if hzp.goster %}
       {%- capture hz_url %}{{ site.url }}{{ t.ana_url }}{% endcapture %}
       <div class="hiz" data-hiz data-reveal>
         <div class="hiz__metin">
           <span class="test__ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
           <h3 class="hiz__baslik">{{ t.hiz_baslik }}</h3>
           <p class="hiz__alt">{{ t.hiz_alt }}</p>
-          <p class="hiz__olcum">{{ t.hiz_olcum }}: {% if lang == "en" %}{{ hz.tarih_en | default: hz.tarih }}{% else %}{{ hz.tarih }}{% endif %} · <a href="https://pagespeed.web.dev/analysis?url={{ hz_url | url_encode }}&amp;form_factor=mobile" target="_blank" rel="noopener" title="{{ t.hiz_kendin_not }}">{{ t.hiz_kendin }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
+          <p class="hiz__olcum">{{ t.hiz_olcum }}: {% if lang == "en" %}{{ hzp.tarih_en | default: hzp.tarih }}{% else %}{{ hzp.tarih }}{% endif %} · <a href="https://pagespeed.web.dev/analysis?url={{ hz_url | url_encode }}&amp;form_factor=mobile" target="_blank" rel="noopener" title="{{ t.hiz_kendin_not }}">{{ t.hiz_kendin }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
         </div>
         <ul class="hiz__puanlar">
           {%- assign hz_anahtarlar = "performans,erisilebilirlik,en_iyi_uygulamalar,seo" | split: "," %}
           {%- for k in hz_anahtarlar %}
-          {%- assign p = hz[k] | default: 0 -%}
+          {%- assign p = hzp[k] | default: 0 -%}
           {%- case k -%}
             {%- when "performans" -%}{%- assign hz_ad = t.hiz_performans -%}
             {%- when "erisilebilirlik" -%}{%- assign hz_ad = t.hiz_erisilebilirlik -%}
@@ -445,6 +486,36 @@
         </ul>
       </div>
       {%- endif %}
+
+      <!-- Ücretsiz site kontrolü: adres yazılınca teklif formu "Site yenileme" ve hazır mesajla dolar;
+           gönderim (ve KVKK onayı) teklif formundan yapılır. -->
+      {%- assign k_hizmet = "" -%}
+      {%- for sv in hz.liste %}{% assign sv0 = TR.hizmetler.liste[forloop.index0].ad | downcase %}{% if sv0 contains "yenileme" %}{% assign k_hizmet = sv.ad %}{% endif %}{% endfor %}
+      <div class="kontrol" data-reveal>
+        <div class="kontrol__metin">
+          <span class="test__ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m8 11 2 2 4-4"/></svg></span>
+          <h3 class="kontrol__baslik">{{ t.kontrol_baslik }}</h3>
+          <p class="kontrol__alt">{{ t.kontrol_alt }}</p>
+          <ul class="kontrol__liste">
+            <li>{{ t.kontrol_m1 }}</li>
+            <li>{{ t.kontrol_m2 }}</li>
+            <li>{{ t.kontrol_m3 }}</li>
+          </ul>
+        </div>
+        <form class="kontrol__form" action="#{{ t.id.iletisim }}" data-kontrol data-hizmet="{{ k_hizmet | escape }}" data-mesaj="{{ t.kontrol_mesaj | escape }}" data-bos="{{ t.kontrol_bos | escape }}" data-hatali="{{ t.kontrol_hatali | escape }}" novalidate>
+          <label class="kontrol__etiket" for="k-adres">{{ t.kontrol_etiket }}</label>
+          <div class="kontrol__satir">
+            <span class="kontrol__on" aria-hidden="true">https://</span>
+            <input id="k-adres" name="adres" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="{{ t.kontrol_ornek }}" aria-describedby="k-adres-hata">
+          </div>
+          <p class="kontrol__hata" id="k-adres-hata" aria-live="polite"></p>
+          <button class="lg-btn lg-btn--xl lg-btn--primary kontrol__dugme" type="submit">
+            <span>{{ t.kontrol_dugme }}</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </button>
+          <p class="kontrol__not">{{ t.kontrol_not }}</p>
+        </form>
+      </div>
     </section>
     {%- endif %}
 
@@ -995,6 +1066,9 @@
           <a href="#{{ t.id.fiyatlar }}">{{ t.menu.fiyatlar }}</a>
           <a href="#{{ t.id.hakkimda }}">{{ t.menu.hakkimda }}</a>
           <a href="#{{ t.id.sss }}">{{ t.menu.sss }}</a>
+          {%- if lang != "en" and site.posts.size > 0 %}
+          <a href="{{ '/blog/' | relative_url }}">{{ t.blog }}</a>
+          {%- endif %}
           <a href="#{{ t.id.iletisim }}">{{ t.menu.iletisim }}</a>
         </nav>
         {%- assign wa_listede = false -%}

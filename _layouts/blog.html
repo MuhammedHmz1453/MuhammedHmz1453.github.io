@@ -1,0 +1,29 @@
+---
+---
+{%- assign t = site.data.arayuz.tr -%}
+{%- include blog-bas.html baslik=page.title aciklama=t.blog_alt -%}
+  <main class="legal blog container" id="icerik">
+    <a class="legal__back" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> {{ t.ana_sayfaya_don }}</a>
+    <header class="legal__head">
+      <p class="legal__eyebrow">{{ t.blog_ust }}</p>
+      <h1>{{ t.blog_baslik }}</h1>
+      <p class="legal__meta">{{ t.blog_alt }}</p>
+    </header>
+    {%- if site.posts.size > 0 %}
+    <div class="blog__liste">
+      {%- for y in site.posts %}
+      <article class="blog__kart">
+        <a class="blog__link" href="{{ y.url | relative_url }}">
+          <p class="blog__tarih">{% include blog-tarih.html tarih=y.date icerik=y.content %}</p>
+          <h2 class="blog__baslik">{{ y.title | escape }}</h2>
+          {%- if y.aciklama %}<p class="blog__ozet">{{ y.aciklama | escape }}</p>{% endif %}
+          <span class="blog__oku">{{ t.blog_oku }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </article>
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <p class="blog__bos">{{ t.blog_bos }}</p>
+    {%- endif %}
+  </main>
+{%- include blog-alt.html %}
