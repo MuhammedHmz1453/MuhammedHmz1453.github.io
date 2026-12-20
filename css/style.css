@@ -4205,6 +4205,7 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .telefon__ipucu svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: telefonOk 1.6s ease-in-out infinite; }
 @keyframes telefonOk { 50% { transform: translateY(2px); } }
 .telefon.is-kaydi .telefon__ipucu { opacity: 0; transform: translate(-50%, 8px); }
+.telefon.is-kaydi .telefon__ipucu svg { animation: none; } /* görünmezken boşuna çizim yapmasın */
 @media (prefers-reduced-motion: reduce) {
   .telefon__ipucu svg { animation: none; }
   .telefon__ipucu, .telefon__sekme { transition: none; }
@@ -4306,3 +4307,16 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .telefon__cerceve::before { content: ""; position: absolute; z-index: 1; top: 11px; left: 11px; right: 11px; height: 40px; border-radius: 38px 38px 0 0; background: #0b0b16; pointer-events: none; }
 .telefon__ekran { padding-top: 40px; background: #0b0b16; }
 .telefon__ekran img { background: #fff; }
+
+/* ==========================================================
+   Kaydırma performansı: büyük kartlardaki arka plan bulanıklığı kapalı.
+   Bu kartların arkasında yalnızca yumuşak bir renk geçişi (--site-glow) var;
+   onu bulanıklaştırmak görünüşü değiştirmiyor ama telefonda her karede GPU'yu
+   yoruyor ve kaydırırken kasma yapıyordu.
+   Proje kartlarındaki düğmelerle kaydırıcı oklarının arkası da düz renk; orada da gereksiz.
+   ========================================================== */
+.contact .form, .kanal, .test, .kiyas__kutu, .hesap, .hiz, .telefon, .kontrol, .blog__link,
+.project .lg-btn, .deste__ok {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
