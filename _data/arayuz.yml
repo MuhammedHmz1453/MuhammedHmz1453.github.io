@@ -9,6 +9,8 @@ tr:
   diger_dil: EN
   diger_dil_ad: English
   dil_secimi: Dil seçimi
+  dil_kodu: TR
+  dil_gec: İngilizceye geç (English)
   icerige_atla: İçeriğe atla
   sayfayi_yenile: Sayfayı yenile
   ana_menu: Ana menü
@@ -94,6 +96,8 @@ en:
   diger_dil: TR
   diger_dil_ad: Türkçe
   dil_secimi: Language
+  dil_kodu: EN
+  dil_gec: Switch to Turkish (Türkçe)
   icerige_atla: Skip to content
   sayfayi_yenile: Reload the page
   ana_menu: Main menu

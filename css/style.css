@@ -2748,3 +2748,39 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 @media (max-width: 1199px) { .site-header .nav__brand span { font-size: 1rem; } }
 @media (max-width: 380px) { .site-header .nav__brand span { font-size: .9375rem; } }
 @media (max-width: 340px) { .site-header .nav__brand span { font-size: .8125rem; } }
+
+/* ---------- Dil seçici: dünya simgesi + kısa ad (TR / EN) ---------- */
+.lang.lang--globe {
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.lang__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, #ffffff 55%, transparent);
+  color: var(--strong);
+  font: 600 .875rem/1 var(--font-body);
+  letter-spacing: .04em;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.lang__globe { flex: none; color: var(--muted); transition: transform .4s var(--ease-apple), color .2s ease; }
+.lang__btn:hover { background: #ffffff; border-color: rgba(0, 0, 0, .16); }
+.lang__btn:hover .lang__globe { color: #0071e3; transform: rotate(-20deg); }
+.lang__btn:active { background: var(--surface); }
+.lang__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 1023px) { .lang__btn { height: 44px; } }
+@media (max-width: 380px) {
+  .lang__btn { padding: 0 11px 0 10px; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang__btn:hover .lang__globe { transform: none; }
+}
