@@ -4566,3 +4566,104 @@ html.is-sonuc-acik { overflow: hidden; }
 .kontrol__satir input:-webkit-autofill:hover,
 .kontrol__satir input:-webkit-autofill:focus { -webkit-text-fill-color: var(--strong); caret-color: var(--strong); box-shadow: 0 0 0 100px #fff inset; transition: background-color 9999s ease 0s; }
 .kontrol__satir input:autofill { background: transparent; }
+
+/* =====================================================================
+   GİRİŞ (HERO) — premium görünüm
+   Yumuşak renk ışıkları + silik ızgara zemini, parlayan rozet, renk geçişli
+   vurgu satırı ve gerçek bilgilerle iki küçük kart.
+   ===================================================================== */
+.spot__fon { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.spot__isik { position: absolute; display: block; border-radius: 50%; will-change: transform; }
+.spot__isik--1 { width: 62vmax; height: 62vmax; left: -22vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(99, 102, 241, .30), rgba(99, 102, 241, 0)); }
+.spot__isik--2 { width: 56vmax; height: 56vmax; right: -20vmax; top: -18vmax; background: radial-gradient(closest-side, rgba(56, 189, 248, .22), rgba(56, 189, 248, 0)); }
+.spot__isik--3 { width: 48vmax; height: 48vmax; left: 30%; bottom: -30vmax; background: radial-gradient(closest-side, rgba(168, 85, 247, .16), rgba(168, 85, 247, 0)); }
+.spot__izgara {
+  position: absolute; inset: 0; display: block;
+  background-image: linear-gradient(rgba(79, 70, 229, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(79, 70, 229, .07) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 38%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 38%, #000 20%, transparent 75%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spot__isik--1 { animation: spot-suz-1 22s ease-in-out infinite alternate; }
+  .spot__isik--2 { animation: spot-suz-2 26s ease-in-out infinite alternate; }
+  .spot__isik--3 { animation: spot-suz-3 30s ease-in-out infinite alternate; }
+  @keyframes spot-suz-1 { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.08); } }
+  @keyframes spot-suz-2 { to { transform: translate3d(-7vmax, 8vmax, 0) scale(.94); } }
+  @keyframes spot-suz-3 { to { transform: translate3d(-10vmax, -6vmax, 0) scale(1.1); } }
+}
+.spot.is-durdu .spot__isik, .spot.is-durdu .kanit, .spot.is-durdu .spot__rozet::after { animation-play-state: paused; }
+
+/* Rozet: beyaz cam hap, renk geçişli ince kenar ve üzerinden geçen parıltı */
+.spot__rozet {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: clamp(18px, 2.6vw, 28px); padding: 7px 16px 7px 10px; overflow: hidden;
+  border-radius: 999px; background: rgba(255, 255, 255, .78);
+  box-shadow: inset 0 0 0 1px rgba(99, 102, 241, .22), 0 8px 24px -14px rgba(79, 70, 229, .55);
+  font-size: .875rem; font-weight: 600; letter-spacing: -0.005em; color: #312e81;
+}
+.spot__rozet svg { flex: none; width: 18px; height: 18px; fill: #6366f1; }
+.spot__rozet::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .9) 50%, transparent 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spot__rozet::after { animation: rozet-parilti 5.5s ease-in-out 1.4s infinite; }
+  @keyframes rozet-parilti { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+}
+
+/* Vurgu satırı: sitenin mor-mavi renkleriyle geçiş */
+.spot__title--cumle .spot__line--serif {
+  background: linear-gradient(100deg, #4f46e5 0%, #2563eb 45%, #7c3aed 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* Kanıt kartları */
+.spot__kanit { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.kanit {
+  display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px;
+  border-radius: 20px; background: rgba(255, 255, 255, .86);
+  box-shadow: inset 0 0 0 1px rgba(19, 19, 42, .06), 0 18px 40px -22px rgba(30, 27, 75, .45);
+  color: var(--strong); text-align: left; text-decoration: none;
+}
+a.kanit { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease; }
+a.kanit:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(99, 102, 241, .25), 0 22px 44px -22px rgba(30, 27, 75, .5); }
+a.kanit:focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; }
+.kanit__yazi { display: grid; line-height: 1.25; }
+.kanit__yazi b { font-size: .9375rem; font-weight: 700; letter-spacing: -0.01em; }
+.kanit__yazi small { margin-top: 2px; font-size: .8125rem; color: var(--muted); }
+.kanit__halka { position: relative; flex: none; display: grid; place-items: center; width: 48px; height: 48px; }
+.kanit__halka svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.kanit__halka circle { fill: none; stroke-width: 4; }
+.kanit__halka circle:first-child { stroke: rgba(22, 163, 74, .16); }
+.kanit__halka circle:last-child { stroke: #16a34a; stroke-linecap: round; stroke-dasharray: calc(var(--p) * 1) 100; }
+.kanit__halka b { font-size: .8125rem; font-weight: 800; letter-spacing: -0.02em; color: #15803d; font-variant-numeric: tabular-nums; }
+.kanit__yuzler { display: flex; flex: none; padding-left: 6px; }
+.kanit__yuzler img { width: 34px; height: 34px; margin-left: -10px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 2.5px #fff, 0 4px 10px -4px rgba(30, 27, 75, .4); }
+
+/* Kartlar düğmelerin altında tam satır; geniş ekranda düğmelerin iki yanında süzülür */
+.spot__cta { position: relative; }
+.spot__kanit { flex-basis: 100%; margin-top: clamp(6px, 1vw, 10px); }
+@media (min-width: 1200px) {
+  .spot__kanit { display: contents; }
+  .kanit { position: absolute; z-index: 1; top: 50%; width: max-content; }
+  .kanit--lh { right: calc(100% + clamp(40px, 5vw, 88px)); margin-top: -40px; }
+  .kanit--proje { left: calc(100% + clamp(40px, 5vw, 88px)); margin-top: -18px; }
+  .hero--full .spot__band { margin-top: clamp(40px, 5vw, 64px); }
+}
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .kanit--lh { animation: kanit-gel .8s cubic-bezier(.2, .8, .2, 1) .55s both, kanit-yuz 6s ease-in-out 1.4s infinite alternate; }
+  .kanit--proje { animation: kanit-gel .8s cubic-bezier(.2, .8, .2, 1) .7s both, kanit-yuz 7s ease-in-out 1.6s infinite alternate-reverse; }
+  @keyframes kanit-gel { from { opacity: 0; translate: 0 18px; } }
+  @keyframes kanit-yuz { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+  a.kanit--proje:hover { transform: none; }
+}
+@media (max-width: 420px) {
+  .spot__kanit { flex-direction: column; align-items: stretch; width: 100%; max-width: 340px; }
+  .spot__rozet { font-size: .8125rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .spot__rozet { opacity: 0; }
+  .js.is-ready .spot__rozet { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; }
+}
