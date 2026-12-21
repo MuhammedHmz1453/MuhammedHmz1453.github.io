@@ -533,13 +533,39 @@
             <input id="k-adres" name="adres" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="{{ t.kontrol_ornek }}" aria-describedby="k-adres-hata">
           </div>
           <p class="kontrol__hata" id="k-adres-hata" aria-live="polite"></p>
-          <button class="lg-btn lg-btn--xl lg-btn--primary kontrol__dugme" type="submit">
+          <button class="kontrol__yedek" type="button" data-kontrol-yedek hidden>{{ t.kontrol_s.yedek }}</button>
+          <button class="lg-btn lg-btn--xl lg-btn--primary kontrol__dugme" type="submit" data-bekle="{{ t.kontrol_s.bekle | escape }}">
             <span>{{ t.kontrol_dugme }}</span>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </button>
           <p class="kontrol__not">{{ t.kontrol_not }}</p>
         </form>
       </div>
+
+      <!-- Kontrol sonucu: /api/site-kontrol'den gelen puanlar ve bulgular burada gösterilir -->
+      <dialog class="sonuc" data-sonuc aria-labelledby="sonuc-adres" data-s="{{ t.kontrol_s | jsonify | escape }}">
+        <div class="sonuc__kutu">
+          <button class="sonuc__kapat" type="button" data-sonuc-kapat aria-label="{{ t.kontrol_s.kapat }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <p class="sonuc__ust">{{ t.kontrol_s.ust }}</p>
+          <h3 class="sonuc__adres" id="sonuc-adres" data-sonuc-adres></h3>
+          <div class="sonuc__ozet">
+            <div class="sonuc__halka" data-sonuc-halka>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="sonuc__iz" cx="60" cy="60" r="52"/><circle class="sonuc__dolu" cx="60" cy="60" r="52" pathLength="100"/></svg>
+              <span class="sonuc__genel"><b data-sonuc-genel>0</b><small>{{ t.kontrol_s.genel }}</small></span>
+            </div>
+            <div class="sonuc__ozet-sag">
+              <p class="sonuc__yorum" data-sonuc-yorum></p>
+              <ul class="sonuc__katlar" data-sonuc-katlar></ul>
+            </div>
+          </div>
+          <div class="sonuc__bulgular" data-sonuc-bulgular></div>
+          <p class="sonuc__not">{{ t.kontrol_s.not }}</p>
+          <div class="sonuc__dugmeler">
+            <button class="lg-btn lg-btn--xl lg-btn--primary" type="button" data-sonuc-teklif><span>{{ t.kontrol_s.teklif }}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+            <button class="sonuc__yeni" type="button" data-sonuc-yeni>{{ t.kontrol_s.yeni }}</button>
+          </div>
+        </div>
+      </dialog>
       </div>
     </section>
     {%- endif %}

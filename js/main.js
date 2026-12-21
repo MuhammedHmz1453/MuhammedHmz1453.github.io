@@ -1211,14 +1211,12 @@ function setupKontrol() {
     // önde "https://" sabit yazıyor; yapıştırılan adresteki protokolü sil
     if (/^\s*https?:\/\//i.test(girdi.value)) girdi.value = girdi.value.replace(/^\s*https?:\/\//i, '');
     if (hata.textContent) hataGoster('');
+    const y = form.querySelector('[data-kontrol-yedek]');
+    if (y) y.hidden = true;
   });
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const adres = temizle(girdi.value);
-    if (!adres) { hataGoster(d.bos); girdi.focus(); return; }
-    if (!gecerli(adres)) { hataGoster(d.hatali); girdi.focus(); return; }
-    hataGoster('');
+  // Teklif formunu "Site yenileme" ve hazır mesajla doldurup forma kaydırır
+  const formaGit = (adres, ek) => {
     const hizmet = document.getElementById('f-hizmet');
     if (hizmet && d.hizmet) {
       hizmet.value = d.hizmet;
@@ -1226,13 +1224,162 @@ function setupKontrol() {
     }
     const mesaj = document.getElementById('f-mesaj');
     if (mesaj) {
-      const kalan = mesaj.value.split('\n').filter((l) => !l.startsWith(d.mesaj)).join('\n').replace(/^\n+/, '');
-      mesaj.value = `${d.mesaj} https://${adres}\n${kalan ? `\n${kalan}` : '\n'}`;
+      const kalan = mesaj.value.split('\n').filter((l) => l && !l.startsWith(d.mesaj) && !(S.puan_mesaj && l.startsWith(S.puan_mesaj))).join('\n');
+      mesaj.value = `${d.mesaj} https://${adres}${ek ? `\n${ek}` : ''}\n${kalan ? `\n${kalan}` : '\n'}`;
       mesaj.dispatchEvent(new Event('input', { bubbles: true }));
     }
     const hedef = document.querySelector(form.getAttribute('action'));
-    if (hedef) hedef.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (hedef) hedef.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
     const ad = document.getElementById('f-ad');
     if (ad) setTimeout(() => ad.focus({ preventScroll: true }), 700);
+  };
+
+  const dlg = document.querySelector('[data-sonuc]');
+  let S = {};
+  try { S = JSON.parse(dlg?.dataset.s || '{}'); } catch (_) {}
+  const dugme = form.querySelector('.kontrol__dugme');
+  const dugmeYazi = dugme.querySelector('span');
+  const ilkYazi = dugmeYazi.textContent;
+  const yedek = form.querySelector('[data-kontrol-yedek]');
+  let sonAdres = '';
+  let sonOzet = '';
+
+  const bekliyor = (acik) => {
+    dugme.disabled = acik;
+    dugme.classList.toggle('is-bekliyor', acik);
+    dugme.setAttribute('aria-busy', String(acik));
+    dugmeYazi.textContent = acik ? dugme.dataset.bekle : ilkYazi;
+  };
+  const renk = (p) => (p >= 90 ? 'iyi' : p >= 50 ? 'orta' : 'kotu');
+  const KATLAR = ['hiz', 'mobil', 'seo', 'guven'];
+  const el = (etiket, sinif, yazi) => {
+    const x = document.createElement(etiket);
+    if (sinif) x.className = sinif;
+    if (yazi != null) x.textContent = yazi;
+    return x;
+  };
+  const bulguYazi = (k) => {
+    const t = S.b?.[k.id]?.[k.durum];
+    return t ? t.replace('{d}', k.deger ?? '') : null;
+  };
+
+  const goster = (v) => {
+    const genel = v.puanlar.genel;
+    dlg.querySelector('[data-sonuc-adres]').textContent = v.adres;
+    const halka = dlg.querySelector('[data-sonuc-halka]');
+    halka.className = `sonuc__halka is-${renk(genel)}`;
+    dlg.querySelector('[data-sonuc-yorum]').textContent = S[`yorum_${renk(genel)}`] || '';
+
+    const katlar = dlg.querySelector('[data-sonuc-katlar]');
+    katlar.replaceChildren(...KATLAR.map((kat) => {
+      const p = v.puanlar[kat];
+      const li = el('li', `sonuc__kat is-${renk(p)}`);
+      const ust = el('span', 'sonuc__kat-ust');
+      ust.append(el('span', 'sonuc__kat-ad', S[`kat_${kat}`]), el('b', '', String(p)));
+      const cubuk = el('span', 'sonuc__cubuk');
+      const ic = el('i');
+      ic.style.setProperty('--p', p / 100);
+      cubuk.append(ic);
+      li.append(ust, cubuk);
+      return li;
+    }));
+
+    // Bulgular: önce düzeltilmesi gerekenler (kötü → orta), sonra iyi olanlar (kapalı)
+    const sira = { kotu: 0, orta: 1 };
+    const sorunlar = v.kontroller.filter((k) => k.durum !== 'iyi' && bulguYazi(k)).sort((a, b) => sira[a.durum] - sira[b.durum]);
+    const iyiler = v.kontroller.filter((k) => k.durum === 'iyi' && bulguYazi(k));
+    const liste = (dizi) => {
+      const ul = el('ul', 'sonuc__liste');
+      dizi.forEach((k) => {
+        const li = el('li', `is-${k.durum}`);
+        li.append(el('span', 'sonuc__kat-etiket', S[`kat_${k.kat}`]), el('span', 'sonuc__bulgu', bulguYazi(k)));
+        ul.append(li);
+      });
+      return ul;
+    };
+    const bulgular = dlg.querySelector('[data-sonuc-bulgular]');
+    const b1 = el('h4', 'sonuc__ara', `${S.gelistir} (${sorunlar.length})`);
+    const kisim = [b1, sorunlar.length ? liste(sorunlar) : el('p', 'sonuc__bos', S.sorun_yok)];
+    if (iyiler.length) {
+      const det = el('details', 'sonuc__iyiler');
+      det.append(el('summary', 'sonuc__ara', `${S.iyi} (${iyiler.length})`), liste(iyiler));
+      kisim.push(det);
+    }
+    bulgular.replaceChildren(...kisim);
+
+    sonAdres = v.adres;
+    sonOzet = `${S.puan_mesaj} ${genel}/100 (${KATLAR.map((k) => `${S[`kat_${k}`]} ${v.puanlar[k]}`).join(', ')})`;
+
+    document.documentElement.classList.add('is-sonuc-acik');
+    dlg.showModal();
+    dlg.querySelector('.sonuc__kutu').scrollTop = 0;
+    // Halka, sayı ve çubuklar dolarak gelir (hareket azaltılmışsa doğrudan)
+    const sayi = dlg.querySelector('[data-sonuc-genel]');
+    halka.style.setProperty('--p', 0);
+    dlg.classList.remove('is-dolu');
+    if (prefersReducedMotion()) {
+      sayi.textContent = genel;
+      halka.style.setProperty('--p', genel);
+      dlg.classList.add('is-dolu');
+      return;
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      halka.style.setProperty('--p', genel);
+      dlg.classList.add('is-dolu');
+    }));
+    const bas = performance.now();
+    const adim = (an) => {
+      const t = Math.min(1, (an - bas) / 1100);
+      sayi.textContent = Math.round(genel * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(adim);
+    };
+    requestAnimationFrame(adim);
+  };
+
+  if (dlg) {
+    const kapat = () => dlg.close();
+    dlg.addEventListener('close', () => document.documentElement.classList.remove('is-sonuc-acik'));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) kapat(); });
+    dlg.querySelector('[data-sonuc-kapat]').addEventListener('click', kapat);
+    dlg.querySelector('[data-sonuc-yeni]').addEventListener('click', () => {
+      kapat();
+      girdi.value = '';
+      girdi.focus({ preventScroll: true });
+    });
+    dlg.querySelector('[data-sonuc-teklif]').addEventListener('click', () => {
+      kapat();
+      formaGit(sonAdres, sonOzet);
+    });
+  }
+  yedek?.addEventListener('click', () => {
+    const adres = temizle(girdi.value);
+    if (adres) formaGit(adres);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (dugme.disabled) return;
+    const adres = temizle(girdi.value);
+    if (yedek) yedek.hidden = true;
+    if (!adres) { hataGoster(d.bos); girdi.focus(); return; }
+    if (!gecerli(adres)) { hataGoster(d.hatali); girdi.focus(); return; }
+    hataGoster('');
+    // Sonuç penceresi yoksa eski davranış: doğrudan teklif formuna git
+    if (!dlg || typeof dlg.showModal !== 'function') { formaGit(adres); return; }
+
+    bekliyor(true);
+    let veri = null;
+    try {
+      const yanit = await fetch(`/api/site-kontrol?url=${encodeURIComponent(adres)}`, { headers: { Accept: 'application/json' } });
+      veri = await yanit.json().catch(() => null);
+    } catch (_) { veri = null; }
+    bekliyor(false);
+
+    if (veri && veri.puanlar) { goster(veri); return; }
+    const kod = veri && veri.hata;
+    hataGoster(S[`hata_${kod}`] || S.hata_genel || d.hatali);
+    // Siteye ulaşılamadıysa ya da kontrol çalışmadıysa formdan istemek için yol göster
+    if (yedek && kod !== 'gecersiz' && kod !== 'bulunamadi' && kod !== 'html_degil') yedek.hidden = false;
+    if (kod === 'gecersiz' || kod === 'bulunamadi') girdi.focus();
   });
 }

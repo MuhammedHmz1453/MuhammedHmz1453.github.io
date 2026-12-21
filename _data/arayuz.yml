@@ -107,17 +107,64 @@ tr:
   hiz_kendin: Kendin ölç
   hiz_kendin_not: Sonuç, bağlantıya göre birkaç puan değişebilir.
   kontrol_baslik: Siten var mı? Ücretsiz kontrol edelim
-  kontrol_alt: Mevcut sitenin adresini yaz; hızına, telefonda nasıl göründüğüne ve kullanımına bakıp kısa bir değerlendirme gönderelim.
-  kontrol_m1: Hız ölçümü
+  kontrol_alt: Sitenin adresini yaz; hızını, telefona uyumunu, Google'daki görünürlüğünü ve güvenliğini hemen ölçelim.
+  kontrol_m1: Hız
   kontrol_m2: Telefona uyum
-  kontrol_m3: Görünüm ve kullanım önerileri
+  kontrol_m3: Google ve güvenlik
   kontrol_etiket: Sitenin adresi
   kontrol_ornek: ornekisletme.com
-  kontrol_dugme: Ücretsiz kontrol iste
+  kontrol_dugme: Siteni kontrol et
   kontrol_bos: Sitenin adresini yaz.
   kontrol_hatali: "Adresi kontrol et: ornekisletme.com gibi olmalı."
-  kontrol_not: Ücretsizdir ve seni hiçbir şeye bağlamaz. Sonraki adımda adını ve e-postanı yazacaksın.
+  kontrol_not: Ücretsizdir ve birkaç saniye sürer. Sonucu görünce istersen detaylı inceleme için teklif alabilirsin.
   kontrol_mesaj: "Mevcut sitemin ücretsiz kontrolünü istiyorum (hız, telefona uyum, görünüm). Sitemin adresi:"
+  kontrol_s:
+    ust: Ücretsiz ön kontrol
+    genel: Genel puan
+    bekle: Kontrol ediliyor…
+    yorum_iyi: Siten çok iyi durumda. Küçük dokunuşlarla daha da iyi olabilir.
+    yorum_orta: Siten fena değil ama müşteri kaçırabilecek birkaç eksik var.
+    yorum_kotu: Sitende müşteri kaybettiren önemli eksikler var.
+    kat_hiz: Hız
+    kat_mobil: Telefona uyum
+    kat_seo: Google görünürlüğü
+    kat_guven: Güvenlik
+    gelistir: İyileştirilebilir
+    iyi: İyi olanlar
+    sorun_yok: Önemli bir eksik bulunamadı.
+    teklif: Bu sonuçla ücretsiz teklif al
+    yeni: Başka site dene
+    kapat: Kapat
+    not: Bu, sitenin ana sayfasına bakan hızlı bir ön kontroldür. Detaylı inceleme için teklif formundan yazman yeterli.
+    puan_mesaj: "Ön kontrol puanı:"
+    yedek: Formdan ücretsiz kontrol iste
+    hata_gecersiz: Bu adres kontrol edilemiyor. ornekisletme.com gibi bir adres yaz.
+    hata_bulunamadi: Bu adreste bir site bulunamadı. Adresi kontrol et.
+    hata_ulasilamadi: Siteye şu an ulaşılamadı. Adresi kontrol et ya da formdan iste.
+    hata_zaman_asimi: Site çok geç yanıt verdi. Birazdan tekrar dene ya da formdan iste.
+    hata_html_degil: Bu adres bir web sayfası değil. Sitenin ana adresini yaz.
+    hata_genel: Kontrol şu an yapılamadı. Formdan isteyebilirsin.
+    b:
+      yanit: { iyi: "Sunucu hızlı yanıt veriyor ({d} ms).", orta: "Sunucu biraz yavaş yanıt veriyor ({d} ms).", kotu: "Sunucu çok yavaş yanıt veriyor ({d} ms); ziyaretçi beklerken çıkabilir." }
+      boyut: { iyi: "Sayfa kodu hafif ({d} KB).", orta: "Sayfa kodu biraz ağır ({d} KB).", kotu: "Sayfa kodu çok ağır ({d} KB); telefonda geç açılır." }
+      sikistirma: { iyi: "Sayfa sıkıştırılarak gönderiliyor.", orta: "Sayfa sıkıştırılmadan gönderiliyor.", kotu: "Sayfa sıkıştırılmadan gönderiliyor; açılış yavaşlıyor." }
+      gorsel_format: { iyi: "Görseller modern ve hafif biçimde (WebP/AVIF).", orta: "Görsellerin çoğu eski biçimde; WebP ile çok daha hafif olur.", kotu: "Görseller eski biçimde (JPG/PNG); WebP ile çok daha hafif olur." }
+      tembel: { iyi: "Görseller gerektiğinde yükleniyor.", orta: "Bütün görseller baştan yükleniyor; ilk açılış yavaşlıyor.", kotu: "Bütün görseller baştan yükleniyor; ilk açılış yavaşlıyor." }
+      viewport: { iyi: "Sayfa telefon ekranına göre ayarlanıyor.", orta: "Sayfa telefon ekranına tam uymuyor.", kotu: "Sayfa telefona uyumlu değil; telefonda küçük ve zor okunur görünür." }
+      yakinlastirma: { iyi: "Telefonda yakınlaştırma açık.", orta: "Telefonda yakınlaştırma kapatılmış; görme zorluğu olanlar için sorun.", kotu: "Telefonda yakınlaştırma kapatılmış." }
+      uygulama_simgesi: { iyi: "Telefonun ana ekranına eklenince sitenin simgesi görünüyor.", orta: "Telefonun ana ekranına eklenince görünecek bir simge yok.", kotu: "Telefonun ana ekranına eklenince görünecek bir simge yok." }
+      baslik: { iyi: "Sayfa başlığı uygun uzunlukta.", orta: "Sayfa başlığı çok kısa ya da çok uzun ({d} karakter).", kotu: "Sayfa başlığı yok; Google'da düzgün görünmez." }
+      aciklama: { iyi: "Google'da görünecek açıklama yazısı var.", orta: "Google açıklaması çok kısa ya da çok uzun ({d} karakter).", kotu: "Google'da görünecek açıklama yazısı yok." }
+      h1: { iyi: "Sayfanın bir ana başlığı var.", orta: "Sayfada birden fazla ana başlık (H1) var ({d}).", kotu: "Sayfada ana başlık (H1) yok; Google konuyu anlamakta zorlanır." }
+      dil: { iyi: "Sayfanın dili belirtilmiş.", orta: "Sayfanın dili belirtilmemiş.", kotu: "Sayfanın dili belirtilmemiş." }
+      dizin: { iyi: "Sayfa Google aramalarına açık.", orta: "Sayfa Google aramalarına kısmen kapalı.", kotu: "Sayfa Google'dan gizlenmiş (noindex); aramalarda çıkmaz!" }
+      paylasim: { iyi: "WhatsApp ve sosyal medyada paylaşınca görsel çıkıyor.", orta: "Paylaşınca önizleme görseli çıkmıyor (WhatsApp, sosyal medya).", kotu: "Paylaşınca önizleme görseli çıkmıyor." }
+      simge: { iyi: "Tarayıcı sekmesinde sitenin simgesi (favicon) var.", orta: "Tarayıcı sekmesinde görünecek simge (favicon) yok.", kotu: "Tarayıcı sekmesinde görünecek simge (favicon) yok." }
+      alt: { iyi: "Görsellerin açıklama yazıları (alt) var.", orta: "Bazı görsellerin açıklama yazısı eksik ({d}).", kotu: "Görsellerin çoğunun açıklama yazısı yok ({d}); Google görselleri anlayamaz." }
+      https: { iyi: "Site güvenli bağlantı (HTTPS) kullanıyor.", orta: "Güvenli bağlantı tam değil.", kotu: "Site güvenli bağlantı kullanmıyor; tarayıcı \"Güvenli değil\" uyarısı gösterir." }
+      yonlendirme: { iyi: "http:// ile girenler güvenli adrese yönleniyor.", orta: "http:// ile girenlerin yönlendirmesi doğrulanamadı.", kotu: "http:// ile girenler güvenli adrese yönlenmiyor." }
+      hsts: { iyi: "Tarayıcıya hep güvenli bağlantı kullanması söyleniyor (HSTS).", orta: "Ek güvenlik ayarı (HSTS) yok.", kotu: "Ek güvenlik ayarı (HSTS) yok." }
+      karisik: { iyi: "Sayfadaki içerikler güvenli bağlantıyla geliyor.", orta: "Bazı içerikler güvensiz (http) bağlantıyla geliyor.", kotu: "Bazı içerikler güvensiz (http) bağlantıyla geliyor." }
   telefon_baslik: Telefonda nasıl görünüyor?
   telefon_alt: Projelerimizin telefondaki gerçek görüntüsü. Ekranı kaydırarak gezebilirsin.
   telefon_secim: Proje seç
@@ -283,17 +330,64 @@ en:
   hiz_kendin: Measure it yourself
   hiz_kendin_not: Results may vary by a few points depending on the connection.
   kontrol_baslik: Already have a site? Let us check it for free
-  kontrol_alt: Enter your current site's address; we'll look at its speed, how it looks on phones and how easy it is to use, and send you a short review.
-  kontrol_m1: Speed test
+  kontrol_alt: Enter your site's address and we'll instantly check its speed, mobile-friendliness, Google visibility and security.
+  kontrol_m1: Speed
   kontrol_m2: Mobile-friendliness
-  kontrol_m3: Design and usability tips
+  kontrol_m3: Google and security
   kontrol_etiket: Your site's address
   kontrol_ornek: yourbusiness.com
-  kontrol_dugme: Request a free check
+  kontrol_dugme: Check your site
   kontrol_bos: Enter your site's address.
   kontrol_hatali: "Check the address: it should look like yourbusiness.com."
-  kontrol_not: It's free and you're under no obligation. In the next step you'll enter your name and email.
+  kontrol_not: It's free and takes a few seconds. After seeing the result you can ask for a detailed review.
   kontrol_mesaj: "I'd like a free check of my current site (speed, mobile-friendliness, design). My site's address:"
+  kontrol_s:
+    ust: Free quick check
+    genel: Overall score
+    bekle: Checking…
+    yorum_iyi: Your site is in great shape. A few small touches could make it even better.
+    yorum_orta: Your site is not bad, but a few gaps may be costing you customers.
+    yorum_kotu: Your site has important gaps that are costing you customers.
+    kat_hiz: Speed
+    kat_mobil: Mobile
+    kat_seo: Google visibility
+    kat_guven: Security
+    gelistir: Could be improved
+    iyi: What's good
+    sorun_yok: No major issues found.
+    teklif: Get a free quote with this result
+    yeni: Check another site
+    kapat: Close
+    not: This is a quick check of your site's home page. For a detailed review, just write to us through the quote form.
+    puan_mesaj: "Quick check score:"
+    yedek: Request a free check via the form
+    hata_gecersiz: This address can't be checked. Enter an address like yourbusiness.com.
+    hata_bulunamadi: No site was found at this address. Please check it.
+    hata_ulasilamadi: The site can't be reached right now. Check the address or request it via the form.
+    hata_zaman_asimi: The site took too long to respond. Try again shortly or request it via the form.
+    hata_html_degil: This address is not a web page. Enter your site's main address.
+    hata_genel: The check couldn't be done right now. You can request it via the form.
+    b:
+      yanit: { iyi: "The server responds quickly ({d} ms).", orta: "The server is a bit slow to respond ({d} ms).", kotu: "The server is very slow to respond ({d} ms); visitors may leave while waiting." }
+      boyut: { iyi: "The page code is light ({d} KB).", orta: "The page code is a bit heavy ({d} KB).", kotu: "The page code is very heavy ({d} KB); it loads slowly on phones." }
+      sikistirma: { iyi: "The page is sent compressed.", orta: "The page is sent uncompressed.", kotu: "The page is sent uncompressed, which slows loading." }
+      gorsel_format: { iyi: "Images use modern, light formats (WebP/AVIF).", orta: "Most images use older formats; WebP would make them much lighter.", kotu: "Images use older formats (JPG/PNG); WebP would make them much lighter." }
+      tembel: { iyi: "Images load only when needed.", orta: "All images load up front, slowing the first load.", kotu: "All images load up front, slowing the first load." }
+      viewport: { iyi: "The page adapts to phone screens.", orta: "The page doesn't fully fit phone screens.", kotu: "The page isn't mobile-friendly; it looks tiny and hard to read on phones." }
+      yakinlastirma: { iyi: "Zooming is allowed on phones.", orta: "Zooming is disabled on phones, a problem for people with low vision.", kotu: "Zooming is disabled on phones." }
+      uygulama_simgesi: { iyi: "The site shows its own icon when added to a phone's home screen.", orta: "There's no icon for when the site is added to a phone's home screen.", kotu: "There's no icon for when the site is added to a phone's home screen." }
+      baslik: { iyi: "The page title has a good length.", orta: "The page title is too short or too long ({d} characters).", kotu: "There's no page title, so it won't show properly on Google." }
+      aciklama: { iyi: "There's a description for Google results.", orta: "The Google description is too short or too long ({d} characters).", kotu: "There's no description for Google results." }
+      h1: { iyi: "The page has one main heading.", orta: "The page has more than one main heading (H1) ({d}).", kotu: "The page has no main heading (H1), so Google struggles to understand it." }
+      dil: { iyi: "The page language is set.", orta: "The page language isn't set.", kotu: "The page language isn't set." }
+      dizin: { iyi: "The page is open to Google search.", orta: "The page is partly hidden from Google search.", kotu: "The page is hidden from Google (noindex) and won't show in searches!" }
+      paylasim: { iyi: "An image shows when the page is shared on WhatsApp or social media.", orta: "No preview image shows when the page is shared (WhatsApp, social media).", kotu: "No preview image shows when the page is shared." }
+      simge: { iyi: "The site has its own browser tab icon (favicon).", orta: "There's no browser tab icon (favicon).", kotu: "There's no browser tab icon (favicon)." }
+      alt: { iyi: "Images have descriptions (alt text).", orta: "Some images are missing descriptions ({d}).", kotu: "Most images have no descriptions ({d}), so Google can't understand them." }
+      https: { iyi: "The site uses a secure connection (HTTPS).", orta: "The secure connection isn't complete.", kotu: "The site doesn't use a secure connection; browsers show a \"Not secure\" warning." }
+      yonlendirme: { iyi: "Visitors typing http:// are sent to the secure address.", orta: "The redirect from http:// couldn't be verified.", kotu: "Visitors typing http:// aren't sent to the secure address." }
+      hsts: { iyi: "Browsers are told to always use a secure connection (HSTS).", orta: "The extra security setting (HSTS) is missing.", kotu: "The extra security setting (HSTS) is missing." }
+      karisik: { iyi: "All page content loads over a secure connection.", orta: "Some content loads over an insecure (http) connection.", kotu: "Some content loads over an insecure (http) connection." }
   telefon_baslik: How does it look on a phone?
   telefon_alt: The real mobile view of our projects. Scroll the screen to look around.
   telefon_secim: Choose a project

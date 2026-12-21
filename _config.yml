@@ -7,6 +7,7 @@ web3forms_anahtar: "75de47ba-80f6-44c4-a614-9b939d062474"
 
 exclude:
   - README.md
+  - api
   - vercel.json
   - Gemfile
   - Gemfile.lock
