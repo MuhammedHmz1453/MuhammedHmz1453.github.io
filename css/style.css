@@ -5109,3 +5109,87 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
   font-size: .8438rem; font-weight: 600; box-shadow: none;
 }
 .lg-btn.blog__ust-cta:hover { border-color: var(--bej); background: var(--bej); color: #1a1408; box-shadow: none; transform: none; }
+
+/* ==========================================================
+   PREMIUM ÜST MENÜ: yüzen kapsül. Koyu cam görünümlü (bulanıklık yok, akıcı),
+   üst kenarda ince bej ışık, seçili bölüm yumuşak hap, dolu şampanya "Teklif al".
+   ========================================================== */
+:root { --header-h: 72px; --kapsul-h: 56px; }
+@media (max-width: 1023px) { :root { --header-h: 64px; --kapsul-h: 52px; } }
+.site-header, .site-header.is-scrolled, .site-header.is-open, .site-header.is-scrolled:not(.is-open) {
+  background: transparent !important; box-shadow: none !important; padding-top: calc(var(--header-h) - var(--kapsul-h)); pointer-events: none;
+}
+.site-header .topbar {
+  pointer-events: auto;
+  position: relative;
+  height: var(--kapsul-h);
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1160px;
+  margin-inline: auto;
+  padding: 0 8px 0 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(24, 24, 27, .97), rgba(11, 11, 13, .97));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 40px -14px rgba(0, 0, 0, .9);
+  transition: box-shadow .3s ease, background-color .3s ease;
+}
+.site-header .topbar::before {
+  content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 1px; border-radius: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(214, 198, 165, .55), transparent);
+}
+.site-header.is-scrolled .topbar { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .06), 0 18px 50px -12px rgba(0, 0, 0, .95); }
+
+.site-header .nav__brand { gap: 10px; padding-right: 6px; }
+.site-header .nav__mark { width: 36px; height: 36px; box-shadow: 0 0 0 1.5px rgba(214, 198, 165, .45), 0 0 0 4px rgba(214, 198, 165, .08); }
+.site-header .nav__brand span { font-size: .9688rem; font-weight: 650; letter-spacing: -0.015em; }
+
+@media (min-width: 1024px) {
+  .mnav { gap: 2px; }
+  .mnav__link { padding: 8px 13px; border-radius: 999px; color: #9b9ba3; font: 500 .875rem/1.25rem var(--font-body); transition: color .2s ease, background-color .2s ease; }
+  .mnav__link:hover { color: #fff; background: rgba(255, 255, 255, .05); }
+  .mnav__link.is-active { color: #fff; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .mnav__link::after { display: none; }
+  .topbar__end { gap: 4px; }
+  .topbar__end::before { content: ""; width: 1px; height: 20px; margin-right: 6px; background: rgba(255, 255, 255, .1); }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .mnav__link { padding: 8px 9px; font-size: .8438rem; }
+}
+
+.lang__btn, .lang__btn:hover { height: 38px; padding: 0 12px; border-radius: 999px; }
+
+.site-header .topbar__cta {
+  height: 40px; margin-left: 4px; padding: 0 18px; gap: 6px;
+  border: 0; border-radius: 999px;
+  background: linear-gradient(180deg, #f3ead6 0%, #d6c6a5 58%, #c2ae86 100%);
+  color: #1a1408; font-size: .875rem; font-weight: 650;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 6px 18px -8px rgba(214, 198, 165, .55);
+}
+.site-header .topbar__cta:hover, .site-header .topbar__cta.is-active {
+  border: 0; background: linear-gradient(180deg, #f8f1e2 0%, #e0d1b2 58%, #cbb892 100%); color: #1a1408;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 10px 24px -8px rgba(214, 198, 165, .7);
+  transform: translateY(-1px);
+}
+.site-header .topbar__cta:focus-visible { outline: 2px solid var(--bej); outline-offset: 3px; }
+
+/* Telefon: kapsül + altında yuvarlak köşeli menü kartı */
+@media (max-width: 1023px) {
+  .site-header .topbar { padding: 0 6px 0 8px; }
+  .site-header .nav__mark { width: 34px; height: 34px; }
+  .menu-btn { width: 40px; height: 40px; border-radius: 999px; }
+  .site-header .mnav {
+    pointer-events: auto;
+    top: calc(100% + 8px); left: 0; right: 0;
+    padding: 8px 18px 18px; border: 0; border-radius: 24px;
+    background: linear-gradient(180deg, #141417, #0b0b0d);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px -20px rgba(0, 0, 0, .95);
+  }
+  .site-header .mnav__link:last-of-type { border-bottom: 0; }
+  .site-header .mnav__link--cta { background: linear-gradient(180deg, #f3ead6 0%, #d6c6a5 58%, #c2ae86 100%); color: #1a1408; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7); }
+}
+@media (prefers-reduced-motion: reduce) { .site-header .topbar__cta:hover { transform: none; } }
+.site-header .lg-btn.blog__ust-cta {
+  height: 40px; padding: 0 18px; border: 0;
+  background: linear-gradient(180deg, #f3ead6 0%, #d6c6a5 58%, #c2ae86 100%); color: #1a1408; font-size: .875rem; font-weight: 650;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 6px 18px -8px rgba(214, 198, 165, .55);
+}
+.site-header .lg-btn.blog__ust-cta:hover { background: linear-gradient(180deg, #f8f1e2 0%, #e0d1b2 58%, #cbb892 100%); color: #1a1408; }
