@@ -4857,7 +4857,7 @@ body { background: #000; color: var(--ink); }
 a { text-decoration-color: rgba(255, 255, 255, .3); }
 
 /* Kartlar */
-.service, .plan, .plans .plan, .faq, .faq__item, .why__item, .project, .about__card, .plans__note, .blog__link, .surec__adim, .review {
+.service, .plan, .plans .plan, .faq, .faq__item, .why__item, .project, .plans__note, .blog__link, .review {
   background: var(--k-kart);
   border-color: var(--k-cizgi);
 }
