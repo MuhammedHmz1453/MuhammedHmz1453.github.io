@@ -5193,3 +5193,39 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 6px 18px -8px rgba(214, 198, 165, .55);
 }
 .site-header .lg-btn.blog__ust-cta:hover { background: linear-gradient(180deg, #f8f1e2 0%, #e0d1b2 58%, #cbb892 100%); color: #1a1408; }
+
+/* 1) Giriş: Lighthouse kartı yeşil yerine şampanya bej */
+.kanit__halka circle:first-child { stroke: rgba(214, 198, 165, .18); }
+.kanit__halka circle:last-child { stroke: var(--bej); }
+.kanit__halka b { color: var(--bej-acik); }
+
+/* 2) Giriş görseli: hafif 3B eğim, öne çıkan telefon, derin gölge, yavaş süzülme */
+.hv__sahne {
+  transform-style: preserve-3d;
+  transform: perspective(1600px) rotateY(-5deg) rotateX(3deg);
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+@media (min-width: 1024px) {
+  .hv__sahne { transform: perspective(1600px) rotateY(-10deg) rotateX(4deg); }
+  .hv:hover .hv__sahne { transform: perspective(1600px) rotateY(-4deg) rotateX(2deg); }
+}
+.hv__telefon { transform: translateZ(60px); }
+/* zeminde yumuşak gölge ve arkada bej ışıltı */
+.hv__sahne::before {
+  content: ""; position: absolute; z-index: -1; left: 6%; right: 2%; bottom: -14%; height: 26%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .85), rgba(0, 0, 0, 0)); filter: blur(6px); transform: translateZ(-40px);
+  pointer-events: none;
+}
+.hv__sahne::after {
+  content: ""; position: absolute; z-index: -2; inset: -12% -8% -4% 8%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(214, 198, 165, .11), rgba(214, 198, 165, 0));
+  transform: translateZ(-80px); pointer-events: none;
+}
+.hv__tarayici { box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 60px 110px -40px rgba(0, 0, 0, 1), 0 30px 60px -30px rgba(0, 0, 0, .9), 0 0 90px -30px rgba(214, 198, 165, .16); }
+.hv__tarayici:hover { transform: none; box-shadow: 0 0 0 1px rgba(214, 198, 165, .28), 0 60px 110px -40px rgba(0, 0, 0, 1), 0 30px 60px -30px rgba(0, 0, 0, .9), 0 0 100px -30px rgba(214, 198, 165, .24); }
+@media (prefers-reduced-motion: no-preference) {
+  .hv__sahne { animation: hv-havada 9s ease-in-out infinite alternate; }
+  @keyframes hv-havada { from { translate: 0 0; } to { translate: 0 -10px; } }
+}
+.spot.is-durdu .hv__sahne, .hv.is-bekle .hv__sahne { animation-play-state: paused; }
+@media (max-width: 1023px) { .hv__telefon { transform: translateZ(22px); } }
