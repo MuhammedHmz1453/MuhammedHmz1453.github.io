@@ -5229,3 +5229,14 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 }
 .spot.is-durdu .hv__sahne, .hv.is-bekle .hv__sahne { animation-play-state: paused; }
 @media (max-width: 1023px) { .hv__telefon { transform: translateZ(22px); } }
+
+/* Keskinlik düzeltmesi: 3B katman ve sahne süzülmesi görselleri bulanıklaştırıyordu.
+   Telefonda eğim yok (tam keskin); masaüstünde hafif eğim tek katman olarak kalır. */
+.hv__sahne { transform-style: flat; animation: none !important; translate: none; }
+.hv__telefon { transform: none; }
+@media (max-width: 1023px) { .hv__sahne, .hv:hover .hv__sahne { transform: none; } }
+@media (min-width: 1024px) {
+  .hv__sahne { transform: perspective(1800px) rotateY(-8deg) rotateX(3deg); }
+  .hv:hover .hv__sahne { transform: none; }
+}
+.hv__sahne::before, .hv__sahne::after { transform: none; }
