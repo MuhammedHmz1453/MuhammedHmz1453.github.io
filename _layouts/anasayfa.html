@@ -95,7 +95,7 @@
        Telefonda ve dar ekranda bağlantılar ☰ düğmesiyle açılan panelde durur. -->
   <header class="site-header" data-menu>
     <div class="topbar container">
-      <a class="nav__brand" href="{{ t.ana_url | relative_url }}" aria-label="{{ g0.logo_yazi | default: g0.site_adi | escape }} · {{ t.sayfayi_yenile }}" data-reload>
+      <a class="nav__brand" href="{{ t.ana_url | relative_url }}" aria-label="{{ g0.logo_yazi | default: g0.site_adi | escape }} · {{ t.sayfa_basina }}" data-basa>
         <img class="nav__mark" src="{{ '/assets/logo-168.png' | relative_url }}" alt="" width="52" height="52" fetchpriority="high">
         <span>{% if g0.logo_yazi and g0.logo_yazi != "" %}{{ g0.logo_yazi | escape }}{% else %}{{ g0.site_adi | default: tam_ad | downcase | replace: " ", "" | escape }}{% endif %}</span>
       </a>

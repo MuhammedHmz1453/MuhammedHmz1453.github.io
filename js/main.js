@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupHeaderShadow();
   setupHeroGlow();
   setupToTop();
-  setupReload();
+  setupBasaDon();
   setupAutoUpdate();
   setupLangSwitch();
   setupSelects();
@@ -674,15 +674,17 @@ function setupToTop() {
   }).observe(hero);
 }
 
-// ---------- Site adına basınca sayfayı yenile (F5 gibi) ----------
-// Adresteki #bölüm silinir ki yenilenince bir bölüme atlamasın, sayfa baştan açılsın.
-function setupReload() {
-  document.querySelectorAll('[data-reload]').forEach((link) => {
+// ---------- Site adına (logo ve yazı) basınca en üste, giriş bölümüne kayar ----------
+// Açık telefon menüsü kapanır, adresteki #bölüm silinir. JavaScript yoksa bağlantı ana sayfayı açar.
+function setupBasaDon() {
+  document.querySelectorAll('[data-basa]').forEach((link) => {
     link.addEventListener('click', (e) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      const header = document.querySelector('[data-menu]');
+      if (header && header.classList.contains('is-open')) document.querySelector('[data-menu-btn]')?.click();
       if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-      location.reload();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     });
   });
 }
