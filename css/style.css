@@ -5236,3 +5236,5 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 .hv__telefon { transform: none; animation: none; translate: none; }
 @media (min-width: 1200px) { .hv__telefon { width: 30%; } }
 .hv__sahne::before, .hv__sahne::after { transform: none; }
+/* Işıltı taşınca giriş bölümü odak/kaydırma ile yana kaymasın */
+@supports (overflow: clip) { .spot { overflow: clip; } }
