@@ -3,7 +3,7 @@
 {%- assign t = site.data.arayuz.tr -%}
 {%- assign g = site.data.genel -%}
 {%- capture yapisal -%}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.aciklama | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.guncelleme | default: page.date | date_to_xmlschema }}","inLanguage":"tr","url":"{{ page.url | absolute_url }}","image":"{{ '/assets/og.png' | absolute_url }}","author":{"@type":"Organization","name":{{ g.site_adi | default: "Karaca Design" | jsonify }},"url":"{{ '/' | absolute_url }}"},"publisher":{"@type":"Organization","name":{{ g.site_adi | default: "Karaca Design" | jsonify }},"logo":{"@type":"ImageObject","url":"{{ '/assets/logo.png' | absolute_url }}"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.aciklama | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.guncelleme | default: page.date | date_to_xmlschema }}","inLanguage":"tr","url":"{{ page.url | absolute_url }}","image":"{{ '/assets/og.jpg' | absolute_url }}","author":{"@type":"Organization","name":{{ g.site_adi | default: "Karaca Design" | jsonify }},"url":"{{ '/' | absolute_url }}"},"publisher":{"@type":"Organization","name":{{ g.site_adi | default: "Karaca Design" | jsonify }},"logo":{"@type":"ImageObject","url":"{{ '/assets/logo.png' | absolute_url }}"}}}</script>
 {%- endcapture -%}
 {%- include blog-bas.html baslik=page.title aciklama=page.aciklama tur="article" ek=yapisal -%}
   <main class="legal yazi container" id="icerik">
