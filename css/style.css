@@ -5001,3 +5001,29 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 .mnav__link::after { background: var(--bej); }
 .plan__badge, .plans .plan__badge { background: var(--bej-gecis); color: #1a1408; }
 .plans .plan--featured { box-shadow: inset 0 0 0 1px rgba(214, 198, 165, .45), 0 30px 70px -30px rgba(214, 198, 165, .18); }
+
+/* Şampanya bej: ikinci tur (ikonlar, tikler, seçili durumlar) */
+.checklist li::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1408' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat,
+    var(--bej);
+}
+.plans .plan .checklist li::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c6a5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+.service__icon, .why__icon, .dd__icon, .test__ikon, .kontrol .test__ikon, .kiyas__ikon {
+  color: var(--bej) !important; background: rgba(214, 198, 165, .08) !important; box-shadow: inset 0 0 0 1px rgba(214, 198, 165, .2);
+}
+.plans .plan--featured .plan__price b { color: var(--bej-acik); }
+.surec__no { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 6px rgba(214, 198, 165, .14), 0 10px 22px -12px rgba(214, 198, 165, .35); }
+.deste__nokta { background: rgba(255, 255, 255, .22); }
+.deste__nokta:hover { background: rgba(255, 255, 255, .4); }
+.deste__nokta[aria-current="true"] { background: var(--bej); }
+.hv__nokta[aria-pressed="true"]::after { background: var(--bej); }
+.footer__nav a::after { background: var(--bej); }
+.faq__item[open] .faq__icon { background: var(--bej) !important; }
+.faq__item[open] .faq__icon svg { stroke: #1a1408; }
+.hesap input:checked + .hesap__secenek { box-shadow: inset 0 0 0 1.5px var(--bej); }
+.hesap input:checked + .hesap__secenek .hesap__radyo { box-shadow: inset 0 0 0 5.5px var(--bej); }
+.hesap input:checked + .hesap__secenek .hesap__tik { background: var(--bej); }
+.hesap__toplam b { color: var(--bej-acik); }
