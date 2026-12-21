@@ -140,6 +140,7 @@
       <div class="spot" data-hero>
         <!-- arka plan: yumuşak renk ışıkları ve silik ızgara (yalnızca süs) -->
         <div class="spot__fon" aria-hidden="true"><i class="spot__isik spot__isik--1"></i><i class="spot__isik spot__isik--2"></i><i class="spot__isik spot__isik--3"></i><i class="spot__izgara"></i></div>
+        <div class="spot__govde">
         <div class="spot__inner">
           {%- assign rozet = g.slogan | default: t.hero_rozet %}
           {%- if rozet and rozet != "" %}
@@ -212,6 +213,52 @@
 
         </div>
 
+
+        <!-- Sağda projelerimiz: tarayıcı ve telefon görünümü, birkaç saniyede bir sıradaki projeye geçer -->
+        {%- assign hv_sayi = 0 -%}
+        {%- for p in TR.projeler.liste limit: 3 %}{% if p.gorsel and p.gorsel != "" and p.gorsel_mobil and p.gorsel_mobil != "" %}{% assign hv_sayi = hv_sayi | plus: 1 %}{% endif %}{% endfor -%}
+        {%- if hv_sayi > 0 %}
+        <div class="spot__gorsel" data-hv>
+          <div class="hv">
+            {%- assign hv0 = TR.projeler.liste[0] %}
+            <div class="hv__sahne">
+            <a class="hv__tarayici" href="#{{ t.id.projeler }}" data-proje-git="0" data-hv-link>
+              <span class="hv__cubuk" aria-hidden="true"><i></i><i></i><i></i><span class="hv__adres"><svg viewBox="0 0 16 16"><path d="M4.5 7V5.5a3.5 3.5 0 0 1 7 0V7M3.5 7h9v6.5h-9z"/></svg><span data-hv-adres>{{ hv0.demo | remove: "https://" | remove: "http://" | split: "/" | first }}</span></span></span>
+              <span class="hv__ekran">
+                {%- for p in pr.liste limit: 3 %}{% assign p0 = TR.projeler.liste[forloop.index0] %}
+                {%- if p0.gorsel and p0.gorsel != "" and p0.gorsel_mobil and p0.gorsel_mobil != "" %}
+                {%- assign hv_k = p0.gorsel | replace: '.jpg', '-960.webp' %}{% assign hv_kvar = site.static_files | where: 'path', hv_k | first %}{% unless hv_kvar %}{% assign hv_k = p0.gorsel %}{% endunless %}
+                <img class="hv__resim{% if forloop.first %} is-aktif{% endif %}" {% if forloop.first %}src{% else %}data-src{% endif %}="{{ hv_k | relative_url }}" alt="{{ p.ad | escape }} {{ t.gorseli }}" width="960" height="600" decoding="async"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+                {%- endif %}
+                {%- endfor %}
+              </span>
+            </a>
+            <div class="hv__telefon" aria-hidden="true">
+              <span class="hv__ada"></span>
+              <span class="hv__tel-ekran">
+                {%- for p in pr.liste limit: 3 %}{% assign p0 = TR.projeler.liste[forloop.index0] %}
+                {%- if p0.gorsel and p0.gorsel != "" and p0.gorsel_mobil and p0.gorsel_mobil != "" %}
+                <img class="hv__tel-resim{% if forloop.first %} is-aktif{% endif %}" {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p0.gorsel_mobil | relative_url }}" alt="" width="660" height="3723" decoding="async">
+                {%- endif %}
+                {%- endfor %}
+              </span>
+            </div>
+            </div>
+            {%- if hv_sayi > 1 %}
+            <div class="hv__alt">
+              <div class="hv__noktalar" role="group" aria-label="{{ t.vitrin }}">
+                {%- for p in pr.liste limit: 3 %}{% assign p0 = TR.projeler.liste[forloop.index0] %}
+                {%- if p0.gorsel and p0.gorsel != "" and p0.gorsel_mobil and p0.gorsel_mobil != "" %}
+                <button class="hv__nokta" type="button" data-hv-nokta="{{ forloop.index0 }}" data-adres="{{ p0.demo | remove: "https://" | remove: "http://" | split: "/" | first }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span>{{ p.ad | escape }}</span></button>
+                {%- endif %}
+                {%- endfor %}
+              </div>
+            </div>
+            {%- endif %}
+          </div>
+        </div>
+        {%- endif %}
+        </div>
         {%- if teknolojiler.size > 0 %}
         <div class="spot__band">
           <p class="spot__caption"><span>{{ t.teknolojiler }}</span></p>
@@ -234,24 +281,6 @@
         {%- endif %}
       </div>
     </section>
-
-    <!-- ============ VİTRİN ============
-         Girişin altında ilk üç projenin ekran görüntüleri; tıklayınca Projeler bölümüne gider. -->
-    {%- assign vitrin_sayi = 0 -%}
-    {%- for p in TR.projeler.liste limit: 3 %}{% if p.gorsel and p.gorsel != "" %}{% assign vitrin_sayi = vitrin_sayi | plus: 1 %}{% endif %}{% endfor -%}
-    {%- if vitrin_sayi == 3 %}
-    <div class="showcase container" role="region" aria-label="{{ t.vitrin }}">
-      <div class="showcase__stage" data-reveal>
-        {%- for p in pr.liste limit: 3 %}
-        {%- assign p0 = TR.projeler.liste[forloop.index0] %}
-        <a class="showcase__item showcase__item--{{ forloop.index }}" href="#{{ t.id.projeler }}" data-proje-git="{{ forloop.index0 }}">
-          {%- assign r_alt = p.ad | append: " " | append: t.gorseli %}
-          {% include resim.html src=p0.gorsel alt=r_alt sizes="(min-width: 860px) 720px, 64vw" %}
-        </a>
-        {%- endfor %}
-      </div>
-    </div>
-    {%- endif %}
 
     <!-- ============ HİZMETLER ============
          Yazılar panelden (Hizmetler) gelir. -->
