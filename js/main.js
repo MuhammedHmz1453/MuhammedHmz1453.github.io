@@ -921,6 +921,7 @@ function setupAltCubuk() {
   if (!cubuk || !hero || !('IntersectionObserver' in window)) return;
   cubuk.hidden = false;
   const gorunen = new Set();
+  let olculdu = false; // gözlemcinin ilk ölçümünden önce çubuk görünmesin (açılışta anlık belirme olmasın)
   const dar = window.matchMedia('(max-width: 1023px)');
   // Telefonda bir kutuya yazı yazılırken (klavye açıkken) çubuk kutunun üstünü kapatmasın
   let yaziyor = false;
@@ -928,7 +929,7 @@ function setupAltCubuk() {
   document.addEventListener('focusin', (e) => { if (yaziAlani(e.target)) { yaziyor = true; guncelle(); } });
   document.addEventListener('focusout', (e) => { if (yaziAlani(e.target)) { yaziyor = false; setTimeout(guncelle, 150); } });
   const guncelle = () => {
-    const goster = dar.matches && !gorunen.has(hero) && !gorunen.has(iletisim) && !gorunen.has(altBilgi)
+    const goster = olculdu && dar.matches && !gorunen.has(hero) && !gorunen.has(iletisim) && !gorunen.has(altBilgi)
       && !(baslik && baslik.classList.contains('is-open')) && !yaziyor;
     cubuk.classList.toggle('is-gorunur', goster);
     cubuk.inert = !goster;
@@ -936,6 +937,7 @@ function setupAltCubuk() {
   };
   const io = new IntersectionObserver((girdiler) => {
     girdiler.forEach((g) => (g.isIntersecting ? gorunen.add(g.target) : gorunen.delete(g.target)));
+    olculdu = true;
     guncelle();
   });
   [hero, iletisim, altBilgi].forEach((el) => el && io.observe(el));
