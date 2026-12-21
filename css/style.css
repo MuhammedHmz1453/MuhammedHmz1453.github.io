@@ -4816,8 +4816,8 @@ body { background: #000; color: var(--ink); }
 }
 
 /* Üst şerit, menü, dil seçici */
-.site-header.is-scrolled, .site-header.is-open, .site-header.is-scrolled:not(.is-open) { background: rgba(0, 0, 0, .92) !important; box-shadow: 0 1px 0 var(--k-cizgi) !important; }
-.mnav { background: #050505; border-color: var(--k-cizgi); }
+.site-header.is-scrolled, .site-header.is-open, .site-header.is-scrolled:not(.is-open) { background: #000 !important; box-shadow: 0 1px 0 var(--k-cizgi) !important; }
+@media (max-width: 1023px) { .mnav { background: #050505; border-color: var(--k-cizgi); } }
 .lang__btn, .lang__btn:hover { background: rgba(255, 255, 255, .06); color: #f4f4f5; box-shadow: inset 0 0 0 1px var(--k-cizgi); }
 .lang__btn:hover { background: rgba(255, 255, 255, .1); }
 .lang__opt.is-current, .lang__opt.is-current * { color: #0a0a0b; }
