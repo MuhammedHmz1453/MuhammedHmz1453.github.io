@@ -1412,6 +1412,7 @@ function setupHeroVitrin() {
 
   // İlk görsel hemen; diğerleri sayfa yüklendikten sonra
   const yukle = () => [...resimler, ...teller].forEach((img) => {
+    if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); }
     if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
   });
   if (document.readyState === 'complete') setTimeout(yukle, 300); else window.addEventListener('load', () => setTimeout(yukle, 300));
