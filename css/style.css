@@ -4988,3 +4988,16 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 .hesap input:checked + .hesap__secenek .hesap__radyo { background: #000; box-shadow: inset 0 0 0 5.5px #e4e4e7; }
 /* Gümüş daire içindeki numaralar siyah */
 .surec__no, .hesap__no { color: #0a0a0b; }
+
+/* Şampanya bej vurgular (#D6C6A5): az ve seçili yerlerde */
+:root { --bej: #d6c6a5; --bej-acik: #efe4cc; --bej-koyu: #b4a07a; --bej-gecis: linear-gradient(100deg, #f3ead6 0%, #d6c6a5 40%, #efe4cc 62%, #b4a07a 100%); }
+.spot__title--cumle .spot__line--serif {
+  background: linear-gradient(100deg, #f6efdf 0%, #d6c6a5 32%, #efe4cc 56%, #b4a07a 82%, #e6d8bb 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+.spot__rozet svg { fill: var(--bej); }
+.spot__isik--2 { background: radial-gradient(closest-side, rgba(214, 198, 165, .09), rgba(214, 198, 165, 0)); }
+.anchor, .section__head .anchor { color: var(--bej); }
+.mnav__link::after { background: var(--bej); }
+.plan__badge, .plans .plan__badge { background: var(--bej-gecis); color: #1a1408; }
+.plans .plan--featured { box-shadow: inset 0 0 0 1px rgba(214, 198, 165, .45), 0 30px 70px -30px rgba(214, 198, 165, .18); }
