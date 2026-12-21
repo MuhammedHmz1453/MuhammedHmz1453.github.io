@@ -4558,3 +4558,11 @@ html.is-sonuc-acik { overflow: hidden; }
   .sonuc[open], .sonuc[open]::backdrop { animation: none; }
   .sonuc__dolu, .sonuc__cubuk i { transition: none; }
 }
+
+/* Site kontrolü adres kutusu: "https://" ile yazılan adres aynı çizgide, aynı boyda;
+   tarayıcının öneri/otomatik doldurma rengi yalnızca yazı kısmını boyamasın */
+.kontrol__on { font-size: 1rem; font-weight: 500; color: #6e6e76; }
+.kontrol__satir input:-webkit-autofill,
+.kontrol__satir input:-webkit-autofill:hover,
+.kontrol__satir input:-webkit-autofill:focus { -webkit-text-fill-color: var(--strong); caret-color: var(--strong); box-shadow: 0 0 0 100px #fff inset; transition: background-color 9999s ease 0s; }
+.kontrol__satir input:autofill { background: transparent; }

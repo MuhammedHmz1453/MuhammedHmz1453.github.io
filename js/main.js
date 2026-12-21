@@ -922,9 +922,14 @@ function setupAltCubuk() {
   cubuk.hidden = false;
   const gorunen = new Set();
   const dar = window.matchMedia('(max-width: 1023px)');
+  // Telefonda bir kutuya yazı yazılırken (klavye açıkken) çubuk kutunun üstünü kapatmasın
+  let yaziyor = false;
+  const yaziAlani = (el) => el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]), textarea, select');
+  document.addEventListener('focusin', (e) => { if (yaziAlani(e.target)) { yaziyor = true; guncelle(); } });
+  document.addEventListener('focusout', (e) => { if (yaziAlani(e.target)) { yaziyor = false; setTimeout(guncelle, 150); } });
   const guncelle = () => {
     const goster = dar.matches && !gorunen.has(hero) && !gorunen.has(iletisim) && !gorunen.has(altBilgi)
-      && !(baslik && baslik.classList.contains('is-open'));
+      && !(baslik && baslik.classList.contains('is-open')) && !yaziyor;
     cubuk.classList.toggle('is-gorunur', goster);
     cubuk.inert = !goster;
     document.documentElement.classList.toggle('alt-cubuk-acik', goster);
