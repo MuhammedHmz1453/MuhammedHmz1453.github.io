@@ -1,18 +1,18 @@
 # Bu dosya yönetim panelinden (/admin) düzenlenir.
 baslik: SSS
-aciklama: Aklındaki soru burada yoksa bize yazman yeterli.
+aciklama: Aklınızdaki soru burada yoksa bize yazmanız yeterli.
 sorular:
   - soru: Bir site ne kadar sürede hazır olur?
-    cevap: Sitenin büyüklüğüne ve içeriklerin hazır olmasına göre değişir. Tanışma görüşmesinden sonra sana tahmini bir süre söyleriz.
+    cevap: Sitenin büyüklüğüne ve içeriklerin hazır olmasına göre değişir. Tanışma görüşmesinden sonra size tahmini bir süre söyleriz.
   - soru: Fiyat neye göre belirleniyor?
-    cevap: Sayfa sayısına, istediğin özelliklere ve tasarımın kapsamına göre. Ne istediğini anlattıktan sonra sana özel bir teklif hazırlarız.
+    cevap: Sayfa sayısına, istediğiniz özelliklere ve tasarımın kapsamına göre. Ne istediğinizi anlattıktan sonra size özel bir teklif hazırlarız.
   - soru: Site telefonda düzgün görünür mü?
     cevap: Evet. Her siteyi telefon, tablet ve bilgisayarda ayrı ayrı deniyoruz.
   - soru: Alan adı (.com) ve barındırma ne olacak?
-    cevap: Hangi seçeneklerin sana uygun olduğunu birlikte konuşuruz; alan adı ve barındırmanın kurulumunda yardımcı oluruz.
+    cevap: Hangi seçeneklerin size uygun olduğunu birlikte konuşuruz; alan adı ve barındırmanın kurulumunda yardımcı oluruz.
   - soru: Site yayına alındıktan sonra destek veriyor musunuz?
-    cevap: Evet, aylık bakım hizmeti veriyoruz. İçerik güncelleme, hata düzeltme, hız ve güvenlik kontrolleri bu hizmete dahildir. Bakım paket fiyatına dahil değildir; aylık ücretini ihtiyacına göre birlikte belirleriz.
+    cevap: Evet, aylık bakım hizmeti veriyoruz. İçerik güncelleme, hata düzeltme, hız ve güvenlik kontrolleri bu hizmete dahildir. Bakım paket fiyatına dahil değildir; aylık ücretini ihtiyacınıza göre birlikte belirleriz.
   - soru: Paket fiyatları aylık mı, tek seferlik mi?
-    cevap: Tek seferlik. Paket ücretini bir kez ödersin; yalnızca yayından sonra bakım istersen aylık ücret alınır.
+    cevap: Tek seferlik. Paket ücretini bir kez ödersiniz; yalnızca yayından sonra bakım isterseniz aylık ücret alınır.
   - soru: E-ticaret sitesinde kartla online ödeme olacak mı?
-    cevap: Hayır. Paketlerde kartla online ödeme altyapısı yoktur. Müşterilerin ürünleri sitende inceleyip siparişlerini WhatsApp üzerinden iletir, ödemeyi havale/EFT ile yapar.
+    cevap: Hayır. Paketlerde kartla online ödeme altyapısı yoktur. Müşterileriniz ürünleri sitenizde inceleyip siparişlerini WhatsApp üzerinden iletir, ödemeyi havale/EFT ile yapar.

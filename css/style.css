@@ -5269,3 +5269,5 @@ body:not(:has(.spot[data-hero])) .spot__isik { animation: none; }
 @media print { .site-fon { display: none; } }
 /* 404: "Ana sayfaya dön" yazısı beyaz düğmede okunur kalsın */
 .hero__actions .lg-btn--primary, .hero__actions .lg-btn--primary:hover { color: #0a0a0b !important; }
+/* Hatalı kutu odaktayken de koyu kalsın (beyaz zeminde beyaz yazı görünmüyordu) */
+.contact .field :is(input, textarea)[aria-invalid="true"]:focus { background: #1a1012; }

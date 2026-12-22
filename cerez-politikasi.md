@@ -47,4 +47,4 @@ Tema tercihinizi silmek için tarayıcınızın ayarlarından bu sitenin veriler
 
 ## İletişim
 
-Bu politikayla ilgili sorularınız için <a class="legal__mail" href="mailto:{{ eposta }}" data-copy-email title="Kopyalamak için tıkla">{{ eposta }}</a> adresine yazabilirsiniz. Kişisel verilerinizin nasıl işlendiğini [KVKK Aydınlatma Metni]({{ '/kvkk-aydinlatma-metni/' | relative_url }}) ve [Gizlilik Politikası]({{ '/gizlilik-politikasi/' | relative_url }}) sayfalarında bulabilirsiniz.
+Bu politikayla ilgili sorularınız için <a class="legal__mail" href="mailto:{{ eposta }}" data-copy-email title="Kopyalamak için tıklayın">{{ eposta }}</a> adresine yazabilirsiniz. Kişisel verilerinizin nasıl işlendiğini [KVKK Aydınlatma Metni]({{ '/kvkk-aydinlatma-metni/' | relative_url }}) ve [Gizlilik Politikası]({{ '/gizlilik-politikasi/' | relative_url }}) sayfalarında bulabilirsiniz.

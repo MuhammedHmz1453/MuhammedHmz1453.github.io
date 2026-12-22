@@ -215,7 +215,7 @@ collections:
                   - { label: "Kalkan (güven)", value: guven }
                   - { label: "Etiket (fiyat)", value: fiyat }
                   - { label: "İngiliz anahtarı (destek)", value: destek }
-              - { name: baslik, label: Başlık, widget: string, hint: "Kısa olsun. Örnek: Sana özel tasarım" }
+              - { name: baslik, label: Başlık, widget: string, hint: "Kısa olsun. Örnek: Size özel tasarım" }
               - { name: aciklama, label: Açıklama, widget: text, hint: "1–2 cümle." }
 
       # ---------- Nasıl çalışıyoruz? ----------

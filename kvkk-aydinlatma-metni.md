@@ -22,7 +22,7 @@ Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("K
 
 Kişisel verileriniz, veri sorumlusu sıfatıyla **{{ tam_ad }}** tarafından işlenmektedir.
 
-İletişim: <a class="legal__mail" href="mailto:{{ eposta }}" data-copy-email title="Kopyalamak için tıkla">{{ eposta }}</a>
+İletişim: <a class="legal__mail" href="mailto:{{ eposta }}" data-copy-email title="Kopyalamak için tıklayın">{{ eposta }}</a>
 
 ## 2. İşlenen kişisel veriler
 
@@ -69,7 +69,7 @@ Kişisel verileriniz satılmaz, kiralanmaz ve reklam amacıyla kimseyle paylaş�
 | WhatsApp (Meta Platforms) | WhatsApp üzerinden bana yazmayı seçtiğinizde mesajlaşma | Telefon numarası, adınız, mesajlarınız |{% endif %}
 | Yetkili kamu kurum ve kuruluşları | Kanunen zorunlu hâllerde | Talep edilen veriler |
 
-**Yurt dışına aktarım:** Yukarıdaki hizmet sağlayıcıların sunucuları Türkiye dışında, ağırlıklı olarak Amerika Birleşik Devletleri'nde bulunmaktadır. Bu nedenle verileriniz KVKK'nın 9. maddesinde öngörülen şartlar çerçevesinde yurt dışına aktarılır. İletişim formu üzerinden gönderdiğiniz veriler, formdaki onay kutusuyla verdiğiniz **açık rızaya** dayanılarak aktarılır. Açık rıza vermek istemezseniz formu kullanmak zorunda değilsiniz; bana doğrudan <a class="legal__mail" href="mailto:{{ eposta }}" data-copy-email title="Kopyalamak için tıkla">{{ eposta }}</a> adresinden de ulaşabilirsiniz. Bu adres de Gmail altyapısını kullanır.
+**Yurt dışına aktarım:** Yukarıdaki hizmet sağlayıcıların sunucuları Türkiye dışında, ağırlıklı olarak Amerika Birleşik Devletleri'nde bulunmaktadır. Bu nedenle verileriniz KVKK'nın 9. maddesinde öngörülen şartlar çerçevesinde yurt dışına aktarılır. İletişim formu üzerinden gönderdiğiniz veriler, formdaki onay kutusuyla verdiğiniz **açık rızaya** dayanılarak aktarılır. Açık rıza vermek istemezseniz formu kullanmak zorunda değilsiniz; bana doğrudan <a class="legal__mail" href="mailto:{{ eposta }}" data-copy-email title="Kopyalamak için tıklayın">{{ eposta }}</a> adresinden de ulaşabilirsiniz. Bu adres de Gmail altyapısını kullanır.
 
 ## 6. Saklama süresi
 
@@ -98,7 +98,7 @@ haklarına sahipsiniz. Açık rızanızı dilediğiniz zaman geri alabilirsiniz;
 
 Haklarınıza ilişkin taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ'e uygun olarak;
 
-- Daha önce benimle yazıştığınız ve kayıtlı olan e-posta adresinizden <a class="legal__mail" href="mailto:{{ eposta }}" data-copy-email title="Kopyalamak için tıkla">{{ eposta }}</a> adresine,
+- Daha önce benimle yazıştığınız ve kayıtlı olan e-posta adresinizden <a class="legal__mail" href="mailto:{{ eposta }}" data-copy-email title="Kopyalamak için tıklayın">{{ eposta }}</a> adresine,
 - Kayıtlı elektronik posta (KEP) adresi, güvenli elektronik imza veya mobil imza kullanarak aynı adrese
 
 iletebilirsiniz. Başvurunuzda adınız, soyadınız, Türk vatandaşıysanız T.C. kimlik numaranız (yabancıysanız uyruğunuz ve pasaport numaranız), tebligata esas adresiniz veya e-posta adresiniz ve talep konunuz yer almalıdır.

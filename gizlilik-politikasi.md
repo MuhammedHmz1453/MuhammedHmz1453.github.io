@@ -77,4 +77,4 @@ Bu politika, sitede yapılan değişikliklere ve mevzuata göre güncellenebilir
 
 ## 9. İletişim
 
-Gizlilikle ilgili her türlü soru ve talebiniz için: <a class="legal__mail" href="mailto:{{ eposta }}" data-copy-email title="Kopyalamak için tıkla">{{ eposta }}</a>
+Gizlilikle ilgili her türlü soru ve talebiniz için: <a class="legal__mail" href="mailto:{{ eposta }}" data-copy-email title="Kopyalamak için tıklayın">{{ eposta }}</a>

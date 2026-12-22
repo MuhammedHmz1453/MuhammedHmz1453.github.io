@@ -1,4 +1,4 @@
-aciklama: Hepsi canlı ve çalışıyor. Tıkla, dene.
+aciklama: Hepsi canlı ve çalışıyor. Tıklayın, deneyin.
 liste:
   - ad: Lazer Bahçesi
     aciklama: Ahşap dekoratif kutu, saat ve isme özel hediye ürünleri sattığımız şirketin online mağazası.
@@ -36,7 +36,7 @@ liste:
     cizim: duz
     kod: ''
   - ad: Karaca Design
-    aciklama: Şu an baktığın site. Web sitesi hizmetlerimizi, paketlerimizi ve projelerimizi tanıttığımız sitemiz.
+    aciklama: Şu an baktığınız site. Web sitesi hizmetlerimizi, paketlerimizi ve projelerimizi tanıttığımız sitemiz.
     ozellikler:
       - Hizmetler, paketler ve ücretsiz teklif formu
       - Teklif talepleri doğrudan e-postamıza geliyor

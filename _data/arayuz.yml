@@ -43,7 +43,7 @@ tr:
   hero_lh_ust: Lighthouse performansı
   hero_lh_alt: Bu sitenin Google puanı
   hero_proje_ust: canlı proje
-  hero_proje_alt: Hepsi yayında, tıkla dene
+  hero_proje_alt: Hepsi yayında, deneyin
   neler_dahil: Neler dahil
   vitrin: Yaptığımız sitelerden örnekler
   teknolojiler: Kullandığımız teknolojiler
@@ -60,76 +60,76 @@ tr:
   fiyatlar_baslik: Paketlerimiz
   onerilen: Önerilen
   teklife_gore: Teklife göre
-  teklife_gore_not: İhtiyacına göre fiyatlandırılır
+  teklife_gore_not: İhtiyacınıza göre fiyatlandırılır
   teklif_al: Teklif al
   test_baslik: Hangi paket bana uygun?
-  test_alt: Birkaç kısa soruyu yanıtla, sana uygun paketi önerelim.
+  test_alt: Birkaç kısa soruyu yanıtlayın, size uygun paketi önerelim.
   test_soru: Soru
   test_geri: Geri
-  test_s1: Sitende ürün satmak istiyor musun?
+  test_s1: Sitenizde ürün satmak istiyor musunuz?
   test_s1_evet: Evet, ürün satacağım
   test_s1_hayir: Hayır, işimi tanıtacağım
-  test_s2: Siten kaç sayfadan oluşsun?
+  test_s2: Siteniz kaç sayfadan oluşsun?
   test_s2_tek: Tek sayfa yeter
   test_s2_cok: Birden çok sayfa (Hakkımızda, Hizmetler…)
-  test_s3: Sitedeki yazıları sonradan kendin değiştirmek ister misin?
+  test_s3: Sitedeki yazıları sonradan kendiniz değiştirmek ister misiniz?
   test_s3_evet: Evet, kendim güncellemek isterim
   test_s3_hayir: Hayır, gerek yok
-  test_sonuc: Sana önerdiğimiz paket
-  test_neden_satis: Ürün satmak istediğin için ürün ve kategori sayfaları olan paket.
-  test_neden_cok: Birden çok sayfa istediğin için çok sayfalı, sana özel tasarımlı paket.
-  test_neden_panel: Yazıları kendin değiştirmek istediğin için içerik düzenleme paneli olan paket.
-  test_neden_tek: Tek sayfalık bir tanıtım sitesi senin için yeterli.
+  test_sonuc: Size önerdiğimiz paket
+  test_neden_satis: Ürün satmak istediğiniz için ürün ve kategori sayfaları olan paket.
+  test_neden_cok: Birden çok sayfa istediğiniz için çok sayfalı, size özel tasarımlı paket.
+  test_neden_panel: Yazıları kendiniz değiştirmek istediğiniz için içerik düzenleme paneli olan paket.
+  test_neden_tek: Tek sayfalık bir tanıtım sitesi sizin için yeterli.
   test_teklif: Bu paketle teklif al
   test_tekrar: Testi yeniden başlat
-  test_not: Bu yalnızca bir öneri; formda istediğin paketi seçebilirsin.
+  test_not: Bu yalnızca bir öneri; formda istediğiniz paketi seçebilirsiniz.
   kiyas_ac: Paketleri yan yana karşılaştır
   kiyas_ozellik: Özellik
   kiyas_var: Var
   kiyas_yok: Yok
   kiyas_fiyat: Fiyat
-  hesap_baslik: Fiyatını hesapla
-  hesap_alt: Paketini ve eklemek istediklerini seç, tahmini fiyatı hemen gör.
+  hesap_baslik: Fiyatınızı hesaplayın
+  hesap_alt: Paketinizi ve eklemek istediklerinizi seçin, tahmini fiyatı hemen görün.
   hesap_paket: Site türü
-  hesap_ek: Eklemek istediklerin
+  hesap_ek: Eklemek istedikleriniz
   hesap_ek_not: İsteğe bağlı
   hesap_toplam: Tahmini toplam
   hesap_tek: tek seferlik
   hesap_ay: ay
   hesap_ayrica: Ayrıca
   hesap_teklife: Teklife göre
-  hesap_not: Tahmini fiyattır. Kesin fiyat, ihtiyaçlarını konuştuktan sonra ücretsiz teklifte netleşir.
+  hesap_not: Tahmini fiyattır. Kesin fiyat, ihtiyaçlarınızı konuştuktan sonra ücretsiz teklifte netleşir.
   hesap_teklif: Bu seçimle teklif al
   hesap_mesaj: "Fiyat hesaplayıcıdaki seçimim:"
   hesap_tahmini: Tahmini
   hiz_baslik: Bu site ne kadar hızlı?
-  hiz_alt: Google Lighthouse ile telefon görünümünde ölçüldü. Senin siten de aynı özenle hazırlanır.
+  hiz_alt: Google Lighthouse ile telefon görünümünde ölçüldü. Sizin siteniz de aynı özenle hazırlanır.
   hiz_performans: Performans
   hiz_erisilebilirlik: Erişilebilirlik
   hiz_en_iyi: En iyi uygulamalar
   hiz_seo: SEO
   hiz_olcum: Ölçüm
-  hiz_kendin: Kendin ölç
+  hiz_kendin: Kendiniz ölçün
   hiz_kendin_not: Sonuç, bağlantıya göre birkaç puan değişebilir.
-  kontrol_baslik: Siten var mı? Ücretsiz kontrol edelim
-  kontrol_alt: Sitenin adresini yaz; hızını, telefona uyumunu, Google'daki görünürlüğünü ve güvenliğini hemen ölçelim.
+  kontrol_baslik: Siteniz var mı? Ücretsiz kontrol edelim
+  kontrol_alt: Sitenizin adresini yazın; hızını, telefona uyumunu, Google'daki görünürlüğünü ve güvenliğini hemen ölçelim.
   kontrol_m1: Hız
   kontrol_m2: Telefona uyum
   kontrol_m3: Google ve güvenlik
-  kontrol_etiket: Sitenin adresi
+  kontrol_etiket: Sitenizin adresi
   kontrol_ornek: ornekisletme.com
-  kontrol_dugme: Siteni kontrol et
-  kontrol_bos: Sitenin adresini yaz.
-  kontrol_hatali: "Adresi kontrol et: ornekisletme.com gibi olmalı."
-  kontrol_not: Ücretsizdir ve birkaç saniye sürer. Sonucu görünce istersen detaylı inceleme için teklif alabilirsin.
+  kontrol_dugme: Siteyi kontrol et
+  kontrol_bos: Sitenizin adresini yazın.
+  kontrol_hatali: "Adresi kontrol edin: ornekisletme.com gibi olmalı."
+  kontrol_not: Ücretsizdir ve birkaç saniye sürer. Sonucu görünce isterseniz detaylı inceleme için teklif alabilirsiniz.
   kontrol_mesaj: "Mevcut sitemin ücretsiz kontrolünü istiyorum (hız, telefona uyum, görünüm). Sitemin adresi:"
   kontrol_s:
     ust: Ücretsiz ön kontrol
     genel: Genel puan
     bekle: Kontrol ediliyor…
-    yorum_iyi: Siten çok iyi durumda. Küçük dokunuşlarla daha da iyi olabilir.
-    yorum_orta: Siten fena değil ama müşteri kaçırabilecek birkaç eksik var.
-    yorum_kotu: Sitende müşteri kaybettiren önemli eksikler var.
+    yorum_iyi: Siteniz çok iyi durumda. Küçük dokunuşlarla daha da iyi olabilir.
+    yorum_orta: Siteniz fena değil ama müşteri kaçırabilecek birkaç eksik var.
+    yorum_kotu: Sitenizde müşteri kaybettiren önemli eksikler var.
     kat_hiz: Hız
     kat_mobil: Telefona uyum
     kat_seo: Google görünürlüğü
@@ -140,15 +140,15 @@ tr:
     teklif: Bu sonuçla ücretsiz teklif al
     yeni: Başka site dene
     kapat: Kapat
-    not: Bu, sitenin ana sayfasına bakan hızlı bir ön kontroldür. Detaylı inceleme için teklif formundan yazman yeterli.
+    not: Bu, sitenizin ana sayfasına bakan hızlı bir ön kontroldür. Detaylı inceleme için teklif formundan yazmanız yeterli.
     puan_mesaj: "Ön kontrol puanı:"
     yedek: Formdan ücretsiz kontrol iste
-    hata_gecersiz: Bu adres kontrol edilemiyor. ornekisletme.com gibi bir adres yaz.
-    hata_bulunamadi: Bu adreste bir site bulunamadı. Adresi kontrol et.
-    hata_ulasilamadi: Siteye şu an ulaşılamadı. Adresi kontrol et ya da formdan iste.
-    hata_zaman_asimi: Site çok geç yanıt verdi. Birazdan tekrar dene ya da formdan iste.
-    hata_html_degil: Bu adres bir web sayfası değil. Sitenin ana adresini yaz.
-    hata_genel: Kontrol şu an yapılamadı. Formdan isteyebilirsin.
+    hata_gecersiz: Bu adres kontrol edilemiyor. ornekisletme.com gibi bir adres yazın.
+    hata_bulunamadi: Bu adreste bir site bulunamadı. Adresi kontrol edin.
+    hata_ulasilamadi: Siteye şu an ulaşılamadı. Adresi kontrol edin ya da formdan isteyin.
+    hata_zaman_asimi: Site çok geç yanıt verdi. Birazdan tekrar deneyin ya da formdan isteyin.
+    hata_html_degil: Bu adres bir web sayfası değil. Sitenin ana adresini yazın.
+    hata_genel: Kontrol şu an yapılamadı. Formdan isteyebilirsiniz.
     b:
       yanit: { iyi: "Sunucu hızlı yanıt veriyor ({d} ms).", orta: "Sunucu biraz yavaş yanıt veriyor ({d} ms).", kotu: "Sunucu çok yavaş yanıt veriyor ({d} ms); ziyaretçi beklerken çıkabilir." }
       boyut: { iyi: "Sayfa kodu hafif ({d} KB).", orta: "Sayfa kodu biraz ağır ({d} KB).", kotu: "Sayfa kodu çok ağır ({d} KB); telefonda geç açılır." }
@@ -171,7 +171,7 @@ tr:
       hsts: { iyi: "Tarayıcıya hep güvenli bağlantı kullanması söyleniyor (HSTS).", orta: "Ek güvenlik ayarı (HSTS) yok.", kotu: "Ek güvenlik ayarı (HSTS) yok." }
       karisik: { iyi: "Sayfadaki içerikler güvenli bağlantıyla geliyor.", orta: "Bazı içerikler güvensiz (http) bağlantıyla geliyor.", kotu: "Bazı içerikler güvensiz (http) bağlantıyla geliyor." }
   telefon_baslik: Telefonda nasıl görünüyor?
-  telefon_alt: Projelerimizin telefondaki gerçek görüntüsü. Ekranı kaydırarak gezebilirsin.
+  telefon_alt: Projelerimizin telefondaki gerçek görüntüsü. Ekranı kaydırarak gezebilirsiniz.
   telefon_secim: Proje seç
   telefon_canli: Canlı siteyi aç
   telefon_kaydir: Kaydır
@@ -184,32 +184,32 @@ tr:
   blog_dakika: dk okuma
   blog_geri: Tüm yazılar
   blog_diger: Diğer yazılar
-  blog_cta_baslik: Senin işin için de bir site yapalım mı?
-  blog_cta_alt: İhtiyacını anlat, sana özel ücretsiz teklif hazırlayalım.
+  blog_cta_baslik: Sizin işiniz için de bir site yapalım mı?
+  blog_cta_alt: İhtiyacınızı anlatın, size özel ücretsiz teklif hazırlayalım.
   blog_bos: Henüz yazı yok.
   aylar: Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık
   alt_cubuk: Hızlı iletişim
   sss_baslik: SSS
-  kopyalamak_icin: Kopyalamak için tıkla
+  kopyalamak_icin: Kopyalamak için tıklayın
   whatsapp_yaz: WhatsApp'tan yaz
   eposta_kanal: E-posta
   whatsapp_mesaj: Merhaba, sitenizden ulaşıyorum.
   form_konu: Siteden yeni teklif talebi
-  form_baslik: Projeni anlat
-  form_alt: Formu doldur, sana özel teklifimizi e-postayla gönderelim.
+  form_baslik: Projenizi anlatın
+  form_alt: Formu doldurun, size özel teklifimizi e-postayla gönderelim.
   istege_bagli: İsteğe bağlı
-  ad: Adın
-  eposta: E-posta adresin
+  ad: Adınız
+  eposta: E-posta adresiniz
   hizmet: Hangi hizmet?
   paket: Paket
   sec: Seç
-  ihtiyaclar: İhtiyaçların
-  ihtiyaclar_ipucu: Nasıl bir site istiyorsun? İşin ne, kaç sayfa olmalı, beğendiğin örnek siteler, ne zamana lazım...
+  ihtiyaclar: İhtiyaçlarınız
+  ihtiyaclar_ipucu: Nasıl bir site istiyorsunuz? İşiniz ne, kaç sayfa olmalı, beğendiğiniz örnek siteler, ne zamana lazım...
   onay_on: ""
   onay_baglanti: KVKK Aydınlatma Metni
   onay_metni: "’ni okudum. Talebimin yanıtlanabilmesi için verilerimin yurt dışındaki hizmet sağlayıcılara (Web3Forms, Google) aktarılmasına açık rıza veriyorum."
   gonder: Ücretsiz teklif iste
-  form_not: Talebin doğrudan bize ulaşır, sayfadan ayrılman gerekmez. Teklif ücretsizdir ve seni hiçbir şeye bağlamaz.
+  form_not: Talebiniz doğrudan bize ulaşır, sayfadan ayrılmanız gerekmez. Teklif ücretsizdir ve sizi hiçbir şeye bağlamaz.
   basa_don: Başa dön
   sayfa_basina: Sayfanın başına dön
   sosyal: Sosyal medya

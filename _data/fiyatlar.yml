@@ -1,7 +1,7 @@
 # Bu dosya yönetim panelinden (/admin) düzenlenir.
 # "fiyat" boş bırakılırsa kartta "Teklife göre" yazar.
 baslik: Paketlerimiz
-aciklama: Sana uyan paketi seç, ihtiyacını yaz; sana özel ücretsiz teklif hazırlayalım.
+aciklama: Size uyan paketi seçin, ihtiyacınızı yazın; size özel ücretsiz teklif hazırlayalım.
 not: "Paket fiyatları tek seferliktir. Yayından sonraki bakım (içerik güncelleme, hata düzeltme, hız ve güvenlik kontrolleri) paketlere dahil değildir; isteyenlere aylık ücretle ayrıca verilir. E-ticaret sitelerinde kartla online ödeme altyapısı yoktur; siparişler WhatsApp ya da havale/EFT ile alınır."
 paketler:
   - ad: Başlangıç
@@ -17,11 +17,11 @@ paketler:
   - ad: Profesyonel
     fiyat: 3.500 TL
     fiyat_notu: Tek seferlik
-    aciklama: Kurumsal ya da işletme sitesi isteyenler için çok sayfalı, sana özel site.
+    aciklama: Kurumsal ya da işletme sitesi isteyenler için çok sayfalı, size özel site.
     one_cikan: true
     maddeler:
       - Başlangıç paketindeki her şey
-      - Çok sayfalı, sana özel tasarım
+      - Çok sayfalı, size özel tasarım
       - İçerik düzenleme paneli
       - Arama motorları için temel ayarlar
   - ad: Premium
@@ -41,7 +41,7 @@ karsilastirma:
   - ozellik: Sayfa sayısı
     degerler: [Tek sayfa, Çok sayfalı, Çok sayfalı]
   - ozellik: Tasarım
-    degerler: [Modern, Sana özel, Sana özel]
+    degerler: [Modern, Size özel, Size özel]
   - ozellik: Telefona uyumlu
     degerler: [evet, evet, evet]
   - ozellik: İletişim formu
@@ -63,11 +63,11 @@ karsilastirma:
 # "aylik: true" olanlar tek seferlik toplama eklenmez, ayrıca "/ ay" olarak gösterilir.
 eklentiler:
   - ad: İkinci dil (İngilizce sürüm)
-    aciklama: Sitenin İngilizce sürümü ve dil değiştirme düğmesi.
+    aciklama: Sitenizin İngilizce sürümü ve dil değiştirme düğmesi.
     fiyat: 750
     aylik: false
   - ad: Logo tasarımı
-    aciklama: İşletmene özel logo.
+    aciklama: İşletmenize özel logo.
     fiyat: 1000
     aylik: false
   - ad: Aylık bakım
