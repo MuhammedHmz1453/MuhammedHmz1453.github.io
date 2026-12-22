@@ -220,7 +220,7 @@
         <div class="spot__gorsel" data-hv>
           <div class="hv">
             {%- assign hv0 = TR.projeler.liste[0] %}
-            <div class="hv__sahne">
+            <div class="hv__kutu"><div class="hv__sahne">
             <a class="hv__tarayici" href="#{{ t.id.projeler }}" data-proje-git="0" data-hv-link>
               <span class="hv__cubuk" aria-hidden="true"><i></i><i></i><i></i><span class="hv__adres"><svg viewBox="0 0 16 16"><path d="M4.5 7V5.5a3.5 3.5 0 0 1 7 0V7M3.5 7h9v6.5h-9z"/></svg><span data-hv-adres>{{ hv0.demo | remove: "https://" | remove: "http://" | split: "/" | first }}</span></span></span>
               <span class="hv__ekran">
@@ -244,7 +244,7 @@
                 {%- endfor %}
               </span>
             </div>
-            </div>
+            </div></div>
             {%- if hv_sayi > 1 %}
             <div class="hv__alt">
               <div class="hv__noktalar" role="group" aria-label="{{ t.vitrin }}">

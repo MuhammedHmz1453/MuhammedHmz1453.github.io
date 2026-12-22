@@ -5216,43 +5216,8 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 .kanit__halka circle:last-child { stroke: var(--bej); }
 .kanit__halka b { color: var(--bej-acik); }
 
-/* 2) Giriş görseli: hafif 3B eğim, öne çıkan telefon, derin gölge, yavaş süzülme */
-.hv__sahne {
-  transform-style: preserve-3d;
-  transform: perspective(1600px) rotateY(-5deg) rotateX(3deg);
-  transition: transform .8s cubic-bezier(.2, .8, .2, 1);
-}
-@media (min-width: 1024px) {
-  .hv__sahne { transform: perspective(1600px) rotateY(-10deg) rotateX(4deg); }
-  .hv:hover .hv__sahne { transform: perspective(1600px) rotateY(-4deg) rotateX(2deg); }
-}
-.hv__telefon { transform: translateZ(60px); }
-/* zeminde yumuşak gölge ve arkada bej ışıltı */
-.hv__sahne::before {
-  content: ""; position: absolute; z-index: -1; left: 6%; right: 2%; bottom: -14%; height: 26%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, .85), rgba(0, 0, 0, 0)); filter: blur(6px); transform: translateZ(-40px);
-  pointer-events: none;
-}
-.hv__sahne::after {
-  content: ""; position: absolute; z-index: -2; inset: -12% -8% -4% 8%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(214, 198, 165, .11), rgba(214, 198, 165, 0));
-  transform: translateZ(-80px); pointer-events: none;
-}
-.hv__tarayici { box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 60px 110px -40px rgba(0, 0, 0, 1), 0 30px 60px -30px rgba(0, 0, 0, .9), 0 0 90px -30px rgba(214, 198, 165, .16); }
-.hv__tarayici:hover { transform: none; box-shadow: 0 0 0 1px rgba(214, 198, 165, .28), 0 60px 110px -40px rgba(0, 0, 0, 1), 0 30px 60px -30px rgba(0, 0, 0, .9), 0 0 100px -30px rgba(214, 198, 165, .24); }
-@media (prefers-reduced-motion: no-preference) {
-  .hv__sahne { animation: hv-havada 9s ease-in-out infinite alternate; }
-  @keyframes hv-havada { from { translate: 0 0; } to { translate: 0 -10px; } }
-}
-.spot.is-durdu .hv__sahne, .hv.is-bekle .hv__sahne { animation-play-state: paused; }
-@media (max-width: 1023px) { .hv__telefon { transform: translateZ(22px); } }
-
-/* Keskinlik: eğim (perspective) ve sürekli süzülme, küçük ekran görüntülerini bulanıklaştırıyor
-   (en çok 1x bilgisayar ekranında). Görseller düz durur; derinliği gölge ve ışıltı verir. */
-.hv__sahne, .hv:hover .hv__sahne { transform: none; transform-style: flat; animation: none; translate: none; }
-.hv__telefon { transform: none; animation: none; translate: none; }
+/* 2) Giriş görseli: 3B duruş ve gölgeler dosyanın sonunda */
 @media (min-width: 1200px) { .hv__telefon { width: 30%; } }
-.hv__sahne::before, .hv__sahne::after { transform: none; }
 /* Işıltı taşınca giriş bölümü odak/kaydırma ile yana kaymasın */
 @supports (overflow: clip) { .spot { overflow: clip; } }
 
@@ -5271,3 +5236,31 @@ body:not(:has(.spot[data-hero])) .spot__isik { animation: none; }
 .hero__actions .lg-btn--primary, .hero__actions .lg-btn--primary:hover { color: #0a0a0b !important; }
 /* Hatalı kutu odaktayken de koyu kalsın (beyaz zeminde beyaz yazı görünmüyordu) */
 .contact .field :is(input, textarea)[aria-invalid="true"]:focus { background: #1a1012; }
+
+/* ==========================================================
+   GİRİŞ GÖRSELİ, 3B DURUŞ (net ve akıcı)
+   - Netlik: eğilen katman 1x ekranda bulanıklaşmasın diye sahne iki kat büyük çizilir (zoom: 2), yarıya küçültülür.
+   - Akıcılık: ışıltı eğilen sahnenin dışında; içeride büyük bulanık gölge, filter ya da preserve-3d yok
+     (her karede yeniden çiziliyor, bilgisayarda kare süresini üçe katlıyordu).
+   ========================================================== */
+.hv { container-type: inline-size; }
+.hv::before {
+  content: ""; position: absolute; z-index: -1; inset: -12% -14% -10% -16%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(214, 198, 165, .16), rgba(214, 198, 165, 0));
+}
+.hv__kutu { position: relative; transform: perspective(1200px) rotateY(-9deg) rotateX(4deg); transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.hv__tarayici { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); transition: box-shadow .5s ease; }
+.hv__tarayici:hover { transform: none; box-shadow: 0 0 0 1px rgba(214, 198, 165, .4); }
+.hv__telefon { animation: none; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .2); transform: scale(1.05); }
+/* görünmez pay: katman tarayıcının kenarında bitmesin, eğik kenarlar basamaklı görünmesin */
+.hv__sahne::after { content: ""; position: absolute; z-index: -1; inset: -12px; pointer-events: none; background: rgba(0, 0, 0, .01); }
+/* telefonun tarayıcıya düşen gölgesi */
+.hv__sahne::before { content: ""; position: absolute; z-index: 1; left: -12%; bottom: -16%; width: 50%; height: 100%; pointer-events: none; background: radial-gradient(closest-side, rgba(0, 0, 0, .8) 35%, rgba(0, 0, 0, 0)); }
+@media (min-width: 1024px) {
+  .hv__kutu { transform: perspective(1400px) rotateY(-15deg) rotateX(5deg); }
+  .hv:hover .hv__kutu { transform: perspective(1400px) rotateY(-5deg) rotateX(2deg); }
+  @supports (zoom: 2) and (width: 1cqw) {
+    .hv__kutu { height: calc(38px + 62.5cqw); }
+    .hv__sahne { position: absolute; left: 0; top: 0; width: 200%; zoom: 2; transform: scale(.5); transform-origin: 0 0; will-change: transform; }
+  }
+}
