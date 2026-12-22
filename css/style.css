@@ -5112,8 +5112,8 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 
 /* ==========================================================
    KÖŞELİ ÜST MENÜ: ekranı boydan boya kaplayan düz çubuk, ince ayraç çizgileri,
-   seçili bölümde çubuğun alt kenarına oturan bej çizgi, tam boy "Teklif al" bloğu.
-   Hiçbir köşe yuvarlak değildir (yalnızca logo yuvarlak).
+   seçili bölümde çubuğun alt kenarına oturan bej çizgi. Çubuk ve paneller köşeli;
+   dil düğmesi ve "Teklif al" yuvarlak hap biçiminde.
    ========================================================== */
 :root { --header-h: 72px; --cubuk-cizgi: rgba(255, 255, 255, .1); }
 @media (max-width: 1023px) { :root { --header-h: 62px; } }
@@ -5133,24 +5133,25 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 .site-header .topbar > .lang, .site-header .topbar__end { align-items: stretch; gap: 0; }
 .site-header .lang { display: flex; align-items: stretch; margin: 0; padding: 0; border-radius: 0; }
 
-.site-header .lang__btn, .site-header .lang__btn:hover {
-  height: auto; padding: 0 20px; border-radius: 0; border-left: 1px solid var(--cubuk-cizgi); box-shadow: none; background: none;
+/* Dil düğmesi ve "Teklif al": yuvarlak hap biçimi */
+.site-header .topbar__end { align-items: center; gap: 4px; }
+.site-header .lang, .site-header .topbar > .lang { align-items: center; align-self: center; }
+.site-header .lang__btn, .site-header .lang__btn:hover { height: 38px; padding: 0 12px; border-radius: 999px; }
+.site-header .topbar__cta, .site-header .lg-btn.blog__ust-cta {
+  height: 40px; min-height: 0; margin-left: 4px; padding: 0 18px; gap: 6px; display: inline-flex; align-items: center; align-self: center;
+  border: 0; border-radius: 999px;
+  background: linear-gradient(180deg, #f3ead6 0%, #d6c6a5 58%, #c2ae86 100%);
+  color: #1a1408; font-size: .875rem; font-weight: 650;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 6px 18px -8px rgba(214, 198, 165, .55);
 }
-.site-header .lang__btn:hover { background: rgba(255, 255, 255, .05); }
-
-/* Tam boy şampanya blok */
-.site-header .topbar__cta, .site-header .topbar__cta:hover, .site-header .topbar__cta.is-active,
-.site-header .lg-btn.blog__ust-cta, .site-header .lg-btn.blog__ust-cta:hover {
-  height: auto; min-height: 0; margin: 0; padding: 0 28px; display: inline-flex; align-items: center;
-  border: 0; border-radius: 0; background: var(--bej); color: #1a1408;
-  font-size: .9063rem; font-weight: 650; box-shadow: none; transform: none; transition: background-color .2s ease;
+.site-header .topbar__cta:hover, .site-header .topbar__cta.is-active, .site-header .lg-btn.blog__ust-cta:hover {
+  border: 0; background: linear-gradient(180deg, #f8f1e2 0%, #e0d1b2 58%, #cbb892 100%); color: #1a1408;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 10px 24px -8px rgba(214, 198, 165, .7);
+  transform: translateY(-1px);
 }
-.site-header .topbar__cta:hover, .site-header .topbar__cta.is-active, .site-header .lg-btn.blog__ust-cta:hover { background: var(--bej-acik); }
-.site-header .topbar__cta::before, .site-header .topbar__cta::after,
-.site-header .blog__ust-cta::before, .site-header .blog__ust-cta::after { border-radius: 0; }
 
 .site-header .topbar :focus-visible { border-radius: 0; outline: 2px solid var(--bej); outline-offset: -3px; }
-.site-header .topbar__cta:focus-visible, .site-header .blog__ust-cta:focus-visible { outline-color: #1a1408; }
+.site-header .topbar .lang__btn:focus-visible, .site-header .topbar .topbar__cta:focus-visible, .site-header .topbar .blog__ust-cta:focus-visible { border-radius: 999px; outline-offset: 3px; }
 
 @media (min-width: 1024px) {
   .site-header .mnav { align-items: stretch; gap: 0; }
@@ -5159,6 +5160,7 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
     color: #a1a1a9; font: 500 .9063rem/1.25rem var(--font-body); transition: color .2s ease;
   }
   .site-header .mnav__link--cta { display: none; }
+  .topbar__end::before { content: ""; width: 1px; height: 20px; margin-right: 6px; background: rgba(255, 255, 255, .1); }
   .site-header .mnav__link:hover, .site-header .mnav__link.is-active { color: #fff; background: none; box-shadow: none; }
   .site-header .mnav__link::after {
     display: block; left: 15px; right: 15px; bottom: 0; width: auto; height: 2px; margin: 0; border-radius: 0;
@@ -5172,8 +5174,6 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
   .site-header .mnav__link { padding: 0 10px; font-size: .8438rem; }
   .site-header .mnav__link::after { left: 10px; right: 10px; }
   .site-header .mnav__link--blog { display: none; }
-  .site-header .lang__btn, .site-header .lang__btn:hover { padding: 0 14px; }
-  .site-header .topbar__cta, .site-header .topbar__cta:hover, .site-header .topbar__cta.is-active { padding: 0 20px; }
 }
 
 /* Telefon: tam genişlik çubuk, kare menü düğmesi, altında köşeli panel */
@@ -5182,13 +5182,12 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
   .site-header .nav__mark { width: 36px; height: 36px; }
   .site-header .nav__brand span { font-size: 1rem; }
   .site-header .topbar__cta, .site-header .topbar__cta:hover, .site-header .topbar__cta.is-active { display: none; }
-  .site-header .lang__btn, .site-header .lang__btn:hover { padding: 0 16px; }
+  .site-header .topbar__end { align-items: stretch; gap: 8px; }
   .site-header .menu-btn {
     width: var(--header-h); height: auto; border-radius: 0; margin-right: calc(-1 * var(--gutter));
     border-left: 1px solid var(--cubuk-cizgi); align-content: center;
   }
   .site-header .menu-btn span { width: 20px; border-radius: 0; }
-  .site-header .lg-btn.blog__ust-cta, .site-header .lg-btn.blog__ust-cta:hover { margin-right: calc(-1 * var(--gutter)); padding: 0 22px; }
   .site-header .mnav { max-height: calc(100vh - var(--header-h)); overflow-y: auto; }
   .site-header .mnav {
     top: 100%; left: 0; right: 0; padding: 0; border: 0; border-radius: 0;
@@ -5202,15 +5201,16 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
   .site-header .mnav__link.is-active { color: #fff; background: rgba(214, 198, 165, .07); }
   .site-header .mnav__link.is-active::after { transform: scaleY(1); }
   .site-header .mnav__link--cta, .site-header .mnav__link--cta:hover, .site-header .mnav__link--cta.is-active {
-    margin: 0; padding: 18px var(--gutter); border: 0; border-radius: 0; background: var(--bej); color: #1a1408; box-shadow: none; text-align: center;
+    margin: 16px var(--gutter); padding: 14px 18px; border: 0; border-radius: 999px; text-align: center;
+    background: linear-gradient(180deg, #f3ead6 0%, #d6c6a5 58%, #c2ae86 100%); color: #1a1408; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
   }
   .site-header .mnav__link--cta::after { display: none; }
 }
 @media (max-width: 380px) {
   .site-header .nav__brand span { font-size: .9063rem; }
-  .site-header .lang__btn, .site-header .lang__btn:hover { padding: 0 11px; }
+  .site-header .lang__btn, .site-header .lang__btn:hover { padding: 0 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .site-header .mnav__link::after, .site-header .topbar__cta { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .site-header .mnav__link::after { transition: none; } .site-header .topbar__cta:hover, .site-header .blog__ust-cta:hover { transform: none; } }
 
 /* 1) Giriş: Lighthouse kartı yeşil yerine şampanya bej */
 .kanit__halka circle:first-child { stroke: rgba(214, 198, 165, .18); }
