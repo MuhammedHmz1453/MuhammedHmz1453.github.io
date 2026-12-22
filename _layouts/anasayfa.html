@@ -89,6 +89,7 @@
   <script src="{{ '/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
 <body>
+  {% include site-fon.html %}
   <a class="skip-link" href="#icerik">{{ t.icerige_atla }}</a>
 
   <!-- Üst menü: solda logo, ortada bölüm bağlantıları, sağda dil ve "Teklif al".
@@ -138,8 +139,6 @@
     {%- assign teknolojiler = y.kok_saldi | concat: y.buyuyor | concat: y.filizleniyor -%}
     <section class="hero hero--full" aria-labelledby="hero-baslik">
       <div class="spot" data-hero>
-        <!-- arka plan: yumuşak renk ışıkları ve silik ızgara (yalnızca süs) -->
-        <div class="spot__fon" aria-hidden="true"><i class="spot__isik spot__isik--1"></i><i class="spot__isik spot__isik--2"></i><i class="spot__isik spot__isik--3"></i><i class="spot__izgara"></i></div>
         <div class="spot__govde">
         <div class="spot__inner">
           {%- assign rozet = g.slogan | default: t.hero_rozet %}
