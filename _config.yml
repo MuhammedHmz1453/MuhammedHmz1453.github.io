@@ -12,6 +12,8 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - araclar
+  - CLAUDE.md
 
 # Blog yazıları (_posts klasörü): adresleri /blog/yazinin-adi/ olur
 permalink: /blog/:title/
