@@ -5187,10 +5187,6 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 }
 @media (prefers-reduced-motion: reduce) { .site-header .mnav__link::after { transition: none; } .site-header .topbar__cta:hover, .site-header .blog__ust-cta:hover { transform: none; } }
 
-/* 1) Giriş: Lighthouse kartı yeşil yerine şampanya bej */
-.kanit__halka circle:first-child { stroke: rgba(214, 198, 165, .18); }
-.kanit__halka circle:last-child { stroke: var(--bej); }
-.kanit__halka b { color: var(--bej-acik); }
 
 /* 2) Giriş görseli: 3B duruş ve gölgeler dosyanın sonunda */
 @media (min-width: 1200px) { .hv__telefon { width: 30%; } }
