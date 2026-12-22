@@ -4569,28 +4569,9 @@ html.is-sonuc-acik { overflow: hidden; }
 
 /* =====================================================================
    GİRİŞ (HERO) — premium görünüm
-   Yumuşak renk ışıkları + silik ızgara zemini, parlayan rozet, renk geçişli
+   Parlayan rozet, renk geçişli
    vurgu satırı ve gerçek bilgilerle iki küçük kart.
    ===================================================================== */
-.spot__isik { position: absolute; display: block; border-radius: 50%; will-change: transform; }
-.spot__isik--1 { width: 62vmax; height: 62vmax; left: -22vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(200, 200, 206, .30), rgba(200, 200, 206, 0)); }
-.spot__isik--2 { width: 56vmax; height: 56vmax; right: -20vmax; top: -18vmax; background: radial-gradient(closest-side, rgba(56, 189, 248, .22), rgba(56, 189, 248, 0)); }
-.spot__isik--3 { width: 48vmax; height: 48vmax; left: 30%; bottom: -30vmax; background: radial-gradient(closest-side, rgba(168, 85, 247, .16), rgba(168, 85, 247, 0)); }
-.spot__izgara {
-  position: absolute; inset: 0; display: block;
-  background-image: linear-gradient(rgba(200, 200, 206, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(200, 200, 206, .07) 1px, transparent 1px);
-  background-size: 56px 56px; background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 38%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 38%, #000 20%, transparent 75%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .spot__isik--1 { animation: spot-suz-1 22s ease-in-out infinite alternate; }
-  .spot__isik--2 { animation: spot-suz-2 26s ease-in-out infinite alternate; }
-  .spot__isik--3 { animation: spot-suz-3 30s ease-in-out infinite alternate; }
-  @keyframes spot-suz-1 { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.08); } }
-  @keyframes spot-suz-2 { to { transform: translate3d(-7vmax, 8vmax, 0) scale(.94); } }
-  @keyframes spot-suz-3 { to { transform: translate3d(-10vmax, -6vmax, 0) scale(1.1); } }
-}
 .spot.is-durdu .kanit, .spot.is-durdu .spot__rozet::after { animation-play-state: paused; }
 
 /* Rozet: beyaz cam hap, renk geçişli ince kenar ve üzerinden geçen parıltı */
@@ -4943,10 +4924,6 @@ a { text-decoration-color: rgba(255, 255, 255, .3); }
 .sonuc__ust { color: var(--gumus); }
 
 /* Giriş bölümü: renkli ışıklar yerine soluk gümüş ışıltı, vurgu satırı gümüş */
-.spot__isik--1 { background: radial-gradient(closest-side, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0)); }
-.spot__isik--2 { background: radial-gradient(closest-side, rgba(200, 200, 210, .07), rgba(200, 200, 210, 0)); }
-.spot__isik--3 { background: radial-gradient(closest-side, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0)); }
-.spot__izgara { background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px); }
 .spot__title--cumle .spot__line--serif {
   background: linear-gradient(100deg, #ffffff 0%, #b8b8bf 30%, #f2f2f4 55%, #8e8e96 80%, #e6e6ea 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
@@ -4995,7 +4972,6 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
 }
 .spot__rozet svg { fill: var(--bej); }
-.spot__isik--2 { background: radial-gradient(closest-side, rgba(214, 198, 165, .09), rgba(214, 198, 165, 0)); }
 .anchor, .section__head .anchor { color: var(--bej); }
 .mnav__link::after { background: var(--bej); }
 .plan__badge, .plans .plan__badge { background: var(--bej-gecis); color: #1a1408; }
@@ -5117,7 +5093,7 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 :root { --header-h: 72px; --cubuk-cizgi: rgba(255, 255, 255, .1); }
 @media (max-width: 1023px) { :root { --header-h: 62px; } }
 .site-header, .site-header.is-scrolled:not(.is-open) {
-  background: rgba(0, 0, 0, .35) !important; box-shadow: inset 0 -1px 0 var(--cubuk-cizgi) !important;
+  background: rgba(3, 3, 4, .84) !important; box-shadow: inset 0 -1px 0 var(--cubuk-cizgi) !important;
   transition: background-color .3s ease;
 }
 .site-header.is-scrolled, .site-header.is-open, .site-header.is-scrolled:not(.is-open) {
@@ -5222,14 +5198,19 @@ a.kanit:hover { box-shadow: inset 0 0 0 1px var(--k-cizgi-2), 0 22px 44px -22px 
 @supports (overflow: clip) { .spot { overflow: clip; } }
 
 /* ==========================================================
-   SİTE ZEMİNİ: girişteki ışıklar ve ızgara bütün sayfanın arkasında, ekrana sabit durur
-   (_includes/site-fon.html). Işıklar yalnızca giriş ekrandayken süzülür; aşağıda durur, kaydırma akıcı kalır.
+   SİTE ZEMİNİ: siyah üstünde ipek gibi akan ince çizgiler (şampanya beji -> gümüş), ekrana sabit durur
+   (_includes/site-fon.html, assets/zemin.svg; telefonda assets/zemin-tel.svg). Girişte belirgindir,
+   sayfa kayınca hafifler ki yazılar rahat okunsun. Hareket yok: tek sefer çizilir, kaydırma akıcı kalır.
    ========================================================== */
 body { background: transparent; }
 body::before { content: none; }
-.site-fon { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
-body:has(.spot.is-durdu) .spot__isik { animation-play-state: paused; }
-body:not(:has(.spot[data-hero])) .spot__isik { animation: none; }
+.site-fon { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; background: linear-gradient(180deg, #0a0a0b, #000); }
+.site-fon__cizgi { position: absolute; inset: 0; background: url("../assets/zemin.svg") center / cover no-repeat; opacity: .38; transition: opacity .6s ease; will-change: opacity; }
+body:has(.spot[data-hero]):not(:has(.site-header.is-scrolled)) .site-fon__cizgi { opacity: 1; }
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 600px) {
+  .site-fon__cizgi { background-image: url("../assets/zemin-tel.svg"); opacity: .3; }
+  body:has(.spot[data-hero]):not(:has(.site-header.is-scrolled)) .site-fon__cizgi { opacity: .75; }
+}
 .site-footer, .legal-footer { background: transparent !important; }
 @media print { .site-fon { display: none; } }
 /* 404: "Ana sayfaya dön" yazısı beyaz düğmede okunur kalsın */
@@ -5240,14 +5221,10 @@ body:not(:has(.spot[data-hero])) .spot__isik { animation: none; }
 /* ==========================================================
    GİRİŞ GÖRSELİ, 3B DURUŞ (net ve akıcı)
    - Netlik: eğilen katman 1x ekranda bulanıklaşmasın diye sahne iki kat büyük çizilir (zoom: 2), yarıya küçültülür.
-   - Akıcılık: ışıltı eğilen sahnenin dışında; içeride büyük bulanık gölge, filter ya da preserve-3d yok
+   - Akıcılık: eğilen sahnede büyük bulanık gölge, filter ya da preserve-3d yok
      (her karede yeniden çiziliyor, bilgisayarda kare süresini üçe katlıyordu).
    ========================================================== */
 .hv { container-type: inline-size; }
-.hv::before {
-  content: ""; position: absolute; z-index: -1; inset: -12% -14% -10% -16%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(214, 198, 165, .16), rgba(214, 198, 165, 0));
-}
 .hv__kutu { position: relative; transform: perspective(1200px) rotateY(-9deg) rotateX(4deg); transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
 .hv__tarayici { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); transition: box-shadow .5s ease; }
 .hv__tarayici:hover { transform: none; box-shadow: 0 0 0 1px rgba(214, 198, 165, .4); }
