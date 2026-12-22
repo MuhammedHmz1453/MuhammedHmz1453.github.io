@@ -9,9 +9,9 @@ liste:
       - Üyelik, favoriler ve ürün arama
       - WhatsApp ile hızlı iletişim
     etiketler:
-      - JavaScript
-      - Canvas API
-      - Animasyon
+      - Online mağaza
+      - Üyelik
+      - WhatsApp
     demo: https://www.lazerbahcesi.com
     gorsel: /assets/uploads/lazer-bahcesi-2.jpg
     gorsel_mobil: /assets/uploads/lazer-bahcesi-mobil.webp
@@ -26,10 +26,9 @@ liste:
       - Her gün öne çıkan yeni bir oyun
       - Telefonda ve bilgisayarda oynanabilir
     etiketler:
-      - JavaScript
-      - Canvas API
-      - Supabase
-      - Web Audio
+      - Oyun sitesi
+      - Üyelik
+      - Puan sistemi
     demo: https://oyunhane.vercel.app
     gorsel: /assets/uploads/oyunhane-2.jpg
     gorsel_mobil: /assets/uploads/oyunhane-mobil.webp
@@ -44,10 +43,9 @@ liste:
       - Açık, sade ve telefona uyumlu tasarım
       - KVKK, çerez ve gizlilik metinleri
     etiketler:
-      - HTML
-      - CSS Grid
-      - JavaScript
-      - GitHub Pages
+      - Tanıtım sitesi
+      - İki dil
+      - Yönetim paneli
     demo: https://karacadesign.vercel.app/
     gorsel: /assets/uploads/karaca-design-8.jpg
     gorsel_mobil: /assets/uploads/karaca-design-mobil.webp

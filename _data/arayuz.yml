@@ -26,6 +26,17 @@ tr:
     fiyatlar: fiyatlar
     sss: sss
     iletisim: iletisim
+  # Bölüm başlıklarının üstündeki küçük yazılar
+  ust:
+    hizmetler: Ne yapıyoruz
+    projeler: Örnek işler
+    neden: Farkımız
+    surec: Süreç
+    fiyatlar: Fiyatlar
+    yorumlar: Müşteri yorumları
+    hakkimda: Biz kimiz
+    sss: SSS
+    iletisim: İletişim
   menu:
     ana: Ana sayfa
     hakkimda: Hakkımızda
@@ -40,8 +51,8 @@ tr:
   ucretsiz_teklif_al: Ücretsiz teklif al
   projeleri_gor: Projelerimizi gör
   hero_rozet: Kurumsal site · E-ticaret · Site yenileme
-  hero_lh_ust: Lighthouse performansı
-  hero_lh_alt: Bu sitenin Google puanı
+  hero_lh_ust: Google hız puanı
+  hero_lh_alt: Bu sitenin telefon ölçümü
   hero_proje_ust: canlı proje
   hero_proje_alt: Hepsi yayında, deneyin
   neler_dahil: Neler dahil
@@ -49,6 +60,7 @@ tr:
   hareket_durdur: Hareketleri durdur
   hareket_baslat: Hareketleri başlat
   teknolojiler: Kullandığımız teknolojiler
+  proje_etiketleri: Proje etiketleri
   hakkimda_baslik: Hakkımızda
   portresi: portresi
   hizmetler_baslik: Hizmetlerimiz
@@ -86,6 +98,7 @@ tr:
   test_tekrar: Testi yeniden başlat
   test_not: Bu yalnızca bir öneri; formda istediğiniz paketi seçebilirsiniz.
   kiyas_ac: Paketleri yan yana karşılaştır
+  kiyas_alt: Hangi pakette ne var, tek tabloda görün.
   kiyas_ozellik: Özellik
   kiyas_var: Var
   kiyas_yok: Yok
@@ -105,7 +118,7 @@ tr:
   hesap_mesaj: "Fiyat hesaplayıcıdaki seçimim:"
   hesap_tahmini: Tahmini
   hiz_baslik: Bu site ne kadar hızlı?
-  hiz_alt: Google Lighthouse ile telefon görünümünde ölçüldü. Sizin siteniz de aynı özenle hazırlanır.
+  hiz_alt: Google'ın ücretsiz ölçüm aracıyla, telefon görünümünde ölçüldü. Sizin siteniz de aynı özenle hazırlanır.
   hiz_performans: Performans
   hiz_erisilebilirlik: Erişilebilirlik
   hiz_en_iyi: En iyi uygulamalar
@@ -256,6 +269,17 @@ en:
     fiyatlar: packages
     sss: faq
     iletisim: contact
+  # Bölüm başlıklarının üstündeki küçük yazılar
+  ust:
+    hizmetler: What we do
+    projeler: Our work
+    neden: The difference
+    surec: How it works
+    fiyatlar: Pricing
+    yorumlar: Reviews
+    hakkimda: Who we are
+    sss: FAQ
+    iletisim: Contact
   menu:
     ana: Home
     hakkimda: About
@@ -270,8 +294,8 @@ en:
   ucretsiz_teklif_al: Get a free quote
   projeleri_gor: See our work
   hero_rozet: Business sites · E-commerce · Redesigns
-  hero_lh_ust: Lighthouse performance
-  hero_lh_alt: This site's Google score
+  hero_lh_ust: Google speed score
+  hero_lh_alt: This site, measured on mobile
   hero_proje_ust: live projects
   hero_proje_alt: All online, try them
   neler_dahil: What's included
@@ -279,6 +303,7 @@ en:
   hareket_durdur: Pause animations
   hareket_baslat: Play animations
   teknolojiler: Technologies we use
+  proje_etiketleri: Project tags
   hakkimda_baslik: About us
   portresi: portrait
   hizmetler_baslik: Our services
@@ -316,6 +341,7 @@ en:
   test_tekrar: Start the quiz again
   test_not: This is only a suggestion; you can pick any package in the form.
   kiyas_ac: Compare packages side by side
+  kiyas_alt: See what each package includes in one table.
   kiyas_ozellik: Feature
   kiyas_var: Included
   kiyas_yok: Not included
@@ -335,7 +361,7 @@ en:
   hesap_mesaj: "My selection in the price calculator:"
   hesap_tahmini: Estimate
   hiz_baslik: How fast is this site?
-  hiz_alt: Measured with Google Lighthouse in mobile view. Your site gets the same care.
+  hiz_alt: Measured in mobile view with Google's free testing tool. Your site gets the same care.
   hiz_performans: Performance
   hiz_erisilebilirlik: Accessibility
   hiz_en_iyi: Best practices

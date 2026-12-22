@@ -863,7 +863,7 @@ function setupPlanCta() {
 function setupTest() {
   const kutu = document.querySelector('[data-test]');
   if (!kutu) return;
-  kutu.hidden = false;
+  kutu.closest('[data-arac]').hidden = false;
   const adimlar = [...kutu.querySelectorAll('[data-adim]')];
   const sonuc = kutu.querySelector('[data-test-sonuc]');
   const paketler = [...kutu.querySelectorAll('[data-sonuc-paket]')];
@@ -1031,7 +1031,7 @@ function setupLangSwitch() {
 function setupHesap() {
   const kutu = document.querySelector('[data-hesap]');
   if (!kutu) return;
-  kutu.hidden = false;
+  kutu.closest('[data-arac]').hidden = false;
 
   const d = kutu.dataset;
   const paketler = [...kutu.querySelectorAll('input[name="hesap-paket"]')];
@@ -1198,7 +1198,7 @@ function setupTelefon() {
 // ============ Ekran dışındaki sürekli animasyonlar durur ============
 // Kayan şerit ve "Kaydır" ipucu görünürken aynen oynar; ekrandan çıkınca boşuna çizim yapmasın diye durur.
 function setupEkranDisiDurdur() {
-  const ogeler = document.querySelectorAll('.marquee, [data-telefon], [data-hero]');
+  const ogeler = document.querySelectorAll('[data-telefon], [data-hero]');
   if (!ogeler.length || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver((girdiler) => {
     girdiler.forEach((g) => g.target.classList.toggle('is-durdu', !g.isIntersecting));

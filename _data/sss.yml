@@ -1,5 +1,5 @@
 # Bu dosya yönetim panelinden (/admin) düzenlenir.
-baslik: SSS
+baslik: Sık sorulan sorular
 aciklama: Aklınızdaki soru burada yoksa bize yazmanız yeterli.
 sorular:
   - soru: Bir site ne kadar sürede hazır olur?

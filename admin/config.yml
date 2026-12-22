@@ -130,7 +130,7 @@ collections:
               - { name: ad, label: Proje adı, widget: string }
               - { name: aciklama, label: Açıklama, widget: text, hint: "Proje ne yapıyor? 1–2 cümle yeter." }
               - { name: ozellikler, label: Öne çıkan özellikler, label_singular: Özellik, widget: list, required: false, hint: "Kartta tik işaretiyle görünür. Örnek: Google ile giriş ve puan sistemi" }
-              - { name: etiketler, label: Kullanılan teknolojiler, label_singular: Teknoloji, widget: list, required: false, hint: "Her teknolojiyi ayrı ekle. Örnek: HTML, CSS, JavaScript" }
+              - { name: etiketler, label: Proje etiketleri, label_singular: Etiket, widget: list, required: false, hint: "Müşterinin anlayacağı kısa etiketler, ilk 3 tanesi görünür. Örnek: Online mağaza, Üyelik" }
               - name: demo
                 label: Canlı link
                 widget: string
@@ -159,7 +159,7 @@ collections:
         label: Yetenekler
         file: _data/yetenekler.yml
         fields:
-          - { name: aciklama, label: Bölüm açıklaması, widget: text, required: false, hint: "Buradaki tüm yetenekler giriş bölümündeki kayan “Kullandığım teknolojiler” şeridinde de görünür. HTML, CSS, JavaScript, React gibi bilinen teknolojiler logosuyla çıkar." }
+          - { name: aciklama, label: Bölüm açıklaması, widget: text, required: false, hint: "Buradaki tüm yetenekler Hakkımızda bölümündeki “Kullandığımız teknolojiler” listesinde görünür. HTML, CSS, JavaScript, React gibi bilinen teknolojiler logosuyla çıkar." }
           - name: kok_saldi
             label: "Kök saldı (rahatça kullandıkların)"
             label_singular: Yetenek

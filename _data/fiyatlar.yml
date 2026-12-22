@@ -2,7 +2,9 @@
 # "fiyat" boş bırakılırsa kartta "Teklife göre" yazar.
 baslik: Paketlerimiz
 aciklama: Size uyan paketi seçin, ihtiyacınızı yazın; size özel ücretsiz teklif hazırlayalım.
-not: "Paket fiyatları tek seferliktir. Yayından sonraki bakım (içerik güncelleme, hata düzeltme, hız ve güvenlik kontrolleri) paketlere dahil değildir; isteyenlere aylık ücretle ayrıca verilir. E-ticaret sitelerinde kartla online ödeme altyapısı yoktur; siparişler WhatsApp ya da havale/EFT ile alınır."
+not: |-
+  Fiyatlar tek seferliktir. Yayından sonraki bakım dahil değildir; isterseniz aylık ücretle eklenir.
+  E-ticarette kartla online ödeme yoktur; siparişler WhatsApp ya da havale/EFT ile alınır.
 paketler:
   - ad: Başlangıç
     fiyat: 1.500 TL

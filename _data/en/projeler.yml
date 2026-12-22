@@ -3,6 +3,10 @@ aciklama: All of them are live and working. Click and try.
 liste:
   - ad: Lazer Bahçesi
     aciklama: The online store of our company selling decorative wooden boxes, clocks and personalized gifts.
+    etiketler:
+      - Online store
+      - Accounts
+      - WhatsApp
     ozellikler:
       - Categories, best sellers and products on sale
       - Name, date and note fields for personalized gifts
@@ -11,6 +15,10 @@ liste:
       - Quick contact via WhatsApp
   - ad: Oyunhane
     aciklama: "A browser game arcade with no downloads: from Okey, Chess and Mangala to steering a ferry across the Bosphorus."
+    etiketler:
+      - Game site
+      - Accounts
+      - Points system
     ozellikler:
       - 12 games, right in the browser with no download
       - Google sign-in and a points system
@@ -19,6 +27,10 @@ liste:
       - Playable on phones and computers
   - ad: Karaca Design
     aciklama: The site you're looking at. Our website where we present our web design services, packages and projects.
+    etiketler:
+      - Business site
+      - Two languages
+      - Content panel
     ozellikler:
       - Services, packages and a free quote form
       - Quote requests land straight in our inbox
