@@ -90,11 +90,20 @@ function setupMenu() {
   const header = document.querySelector('[data-menu]');
   const btn = document.querySelector('[data-menu-btn]');
   if (!header || !btn) return;
+  // Menü açıkken arkadaki sayfa devre dışı kalır: klavye odağı menünün altına kaçmaz
+  let arka = [];
   const set = (open) => {
+    if (open === header.classList.contains('is-open')) return;
     header.classList.toggle('is-open', open);
     btn.setAttribute('aria-expanded', String(open));
+    if (open) arka = [...document.body.children].filter((el) => el !== header && !el.inert && !['SCRIPT', 'STYLE', 'TEMPLATE'].includes(el.tagName));
+    arka.forEach((el) => { el.inert = open; });
   };
-  btn.addEventListener('click', () => set(!header.classList.contains('is-open')));
+  btn.addEventListener('click', () => {
+    const open = !header.classList.contains('is-open');
+    set(open);
+    if (open) header.querySelector('.mnav__link')?.focus({ preventScroll: true });
+  });
   header.querySelectorAll('.mnav__link').forEach((a) => a.addEventListener('click', () => set(false)));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && header.classList.contains('is-open')) { set(false); btn.focus(); }
@@ -1418,7 +1427,11 @@ function setupHeroVitrin() {
   if (document.readyState === 'complete') setTimeout(yukle, 300); else window.addEventListener('load', () => setTimeout(yukle, 300));
 
   let aktif = 0, zaman = null, kalan = SURE, basla = 0;
-  const bekliyor = () => hv.classList.contains('is-bekle') || (spot && spot.classList.contains('is-durdu')) || document.hidden;
+  // Ziyaretçi bir proje seçince otomatik geçiş biter; duraklat düğmesi girişteki bütün hareketleri durdurur
+  let secildi = false;
+  const hareketBtn = kok.querySelector('[data-hareket]');
+  const elleDurdu = () => !!spot && spot.classList.contains('is-elle-durdu');
+  const bekliyor = () => secildi || elleDurdu() || hv.classList.contains('is-bekle') || (spot && spot.classList.contains('is-durdu')) || document.hidden;
   const goster = (i) => {
     aktif = (i + n) % n;
     resimler.forEach((r, k) => { r.classList.toggle('is-aktif', k === aktif); r.toggleAttribute('aria-hidden', k !== aktif); });
@@ -1438,7 +1451,7 @@ function setupHeroVitrin() {
   // Çizginin animasyonunu baştan başlat
   const yenidenBasla = () => {
     hv.classList.remove('is-oto'); void hv.offsetWidth;
-    if (!prefersReducedMotion()) hv.classList.add('is-oto');
+    if (!prefersReducedMotion() && !secildi) hv.classList.add('is-oto');
     if (!bekliyor()) kur(SURE); else kalan = SURE;
   };
   const beklet = (acik) => {
@@ -1451,7 +1464,18 @@ function setupHeroVitrin() {
     else if (!zaman) kur(kalan);
   };
 
-  noktalar.forEach((d, i) => d.addEventListener('click', () => { goster(i); yenidenBasla(); }));
+  noktalar.forEach((d, i) => d.addEventListener('click', () => { secildi = true; goster(i); yenidenBasla(); }));
+  if (hareketBtn && spot) {
+    hareketBtn.hidden = false;
+    hareketBtn.addEventListener('click', () => {
+      const dur = !elleDurdu();
+      spot.classList.toggle('is-elle-durdu', dur);
+      const ad = dur ? hareketBtn.dataset.baslat : hareketBtn.dataset.durdur;
+      hareketBtn.setAttribute('aria-label', ad);
+      hareketBtn.title = ad;
+      if (!dur) { secildi = false; yenidenBasla(); }
+    });
+  }
   kok.addEventListener('pointerenter', () => beklet(true));
   kok.addEventListener('pointerleave', () => beklet(false));
   kok.addEventListener('focusin', () => beklet(true));

@@ -46,6 +46,8 @@ tr:
   hero_proje_alt: Hepsi yayında, deneyin
   neler_dahil: Neler dahil
   vitrin: Yaptığımız sitelerden örnekler
+  hareket_durdur: Hareketleri durdur
+  hareket_baslat: Hareketleri başlat
   teknolojiler: Kullandığımız teknolojiler
   hakkimda_baslik: Hakkımızda
   portresi: portresi
@@ -274,6 +276,8 @@ en:
   hero_proje_alt: All online, try them
   neler_dahil: What's included
   vitrin: Examples of sites we've built
+  hareket_durdur: Pause animations
+  hareket_baslat: Play animations
   teknolojiler: Technologies we use
   hakkimda_baslik: About us
   portresi: portrait
