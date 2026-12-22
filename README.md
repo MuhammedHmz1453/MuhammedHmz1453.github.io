@@ -65,7 +65,7 @@ GitHub Pages siteyi **Jekyll** ile oluşturur: `_data/` klasöründeki içerik, 
 
 Site **Vercel**'de yayında: **https://karacadesign.vercel.app**
 
-Vercel projesi (`muhammedhamzakaraca`) bu GitHub deposuna bağlı. Eski adresler https://mhkaraca.vercel.app, https://hamzakaraca.vercel.app ve https://muhammedhamzakaraca.vercel.app yeni adrese yönlendirilir. Depoya her kayıt (panelden yapılan değişiklikler dahil) 1–2 dakika içinde siteye yansır. Vercel siteyi `Gemfile` ve `vercel.json` dosyalarındaki ayarlarla Jekyll kullanarak derler.
+Vercel projesi (`karacadesign`) bu GitHub deposuna bağlı. Eski adresler https://mhkaraca.vercel.app, https://hamzakaraca.vercel.app ve https://muhammedhamzakaraca.vercel.app yeni adrese yönlendirilir. Depoya her kayıt (panelden yapılan değişiklikler dahil) 1–2 dakika içinde siteye yansır. Vercel siteyi `Gemfile` ve `vercel.json` dosyalarındaki ayarlarla Jekyll kullanarak derler.
 
 Sitenin adresi değişirse `_config.yml` dosyasındaki `url:` satırını da güncelle; paylaşım önizlemesi bu adresi kullanır.
 
