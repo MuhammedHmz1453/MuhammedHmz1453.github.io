@@ -1198,7 +1198,7 @@ function setupTelefon() {
 // ============ Ekran dışındaki sürekli animasyonlar durur ============
 // Kayan şerit ve "Kaydır" ipucu görünürken aynen oynar; ekrandan çıkınca boşuna çizim yapmasın diye durur.
 function setupEkranDisiDurdur() {
-  const ogeler = document.querySelectorAll('[data-telefon], [data-hero]');
+  const ogeler = document.querySelectorAll('.marquee, [data-telefon], [data-hero]');
   if (!ogeler.length || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver((girdiler) => {
     girdiler.forEach((g) => g.target.classList.toggle('is-durdu', !g.isIntersecting));

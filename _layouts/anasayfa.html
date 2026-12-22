@@ -130,10 +130,13 @@
   <main id="icerik">
 
     <!-- ============ GİRİŞ (HERO) ============
-         Yazılar panelden (Giriş ve genel bilgiler) gelir. -->
+         Yazılar panelden (Giriş ve genel bilgiler) gelir.
+         Kayan şeritteki teknolojiler Yetenekler listesinden gelir;
+         logoları _data/teknoloji_ikonlari.yml dosyasında. -->
     {%- assign durum_parca = g.durum | split: " · " -%}
     {%- assign durum_ust = durum_parca[0] -%}
     {%- assign durum_alt = g.durum | remove_first: durum_ust | remove_first: " · " -%}
+    {%- assign teknolojiler = y.kok_saldi | concat: y.buyuyor | concat: y.filizleniyor -%}
     <section class="hero hero--full" aria-labelledby="hero-baslik">
       <div class="spot" data-hero>
         <div class="spot__govde">
@@ -261,6 +264,26 @@
         </div>
         {%- endif %}
         </div>
+        {%- if teknolojiler.size > 0 %}
+        <div class="spot__band">
+          <p class="spot__caption"><span>{{ t.teknolojiler }}</span></p>
+          {%- if teknolojiler.size < 4 %}{% assign kopyalar = 1 %}{% else %}{% assign kopyalar = 4 %}{% endif %}
+          <div class="marquee{% if kopyalar == 1 %} marquee--static{% endif %}">
+            <ul class="marquee__track">
+              {%- for kopya in (1..kopyalar) %}
+              {%- for t in teknolojiler %}
+              {%- assign anahtar = t.ad | downcase | strip -%}
+              {%- assign ikon = site.data.teknoloji_ikonlari[anahtar] %}
+              <li{% if kopya > 1 %} aria-hidden="true"{% endif %}>
+                {%- if ikon %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ikon }}"/></svg>{% else %}<i class="marquee__dot" aria-hidden="true"></i>{% endif -%}
+                <span>{{ t.ad | escape }}</span>
+              </li>
+              {%- endfor %}
+              {%- endfor %}
+            </ul>
+          </div>
+        </div>
+        {%- endif %}
       </div>
     </section>
 
@@ -964,21 +987,6 @@
           {%- endif %}
         </div>
       </div>
-
-      <!-- Kullandığımız teknolojiler: Yetenekler listesinden gelir, logoları _data/teknoloji_ikonlari.yml dosyasında -->
-      {%- assign teknolojiler = y.kok_saldi | concat: y.buyuyor | concat: y.filizleniyor %}
-      {%- if teknolojiler.size > 0 %}
-      <div class="teknoloji" data-reveal>
-        <p class="teknoloji__baslik" id="teknoloji-baslik">{{ t.teknolojiler }}</p>
-        <ul class="teknoloji__liste" aria-labelledby="teknoloji-baslik">
-          {%- for tk in teknolojiler %}
-          {%- assign anahtar = tk.ad | downcase | strip %}
-          {%- assign ikon = site.data.teknoloji_ikonlari[anahtar] %}
-          <li>{% if ikon %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ ikon }}"/></svg>{% endif %}<span>{{ tk.ad | escape }}</span></li>
-          {%- endfor %}
-        </ul>
-      </div>
-      {%- endif %}
     </section>
 
     <!-- ============ SSS ============

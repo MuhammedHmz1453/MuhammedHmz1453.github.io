@@ -687,6 +687,63 @@ body::before {
 .trust__text b { display: block; font-weight: 600; font-size: .9375rem; color: var(--spot-ink); }
 .trust__text small { display: block; margin-top: 2px; font-size: .875rem; color: var(--spot-muted); }
 
+/* Alt şerit: çizgiler arasında başlık + kayan teknoloji logoları */
+.spot__band { margin-top: clamp(56px, 8vw, 96px); }
+.spot__caption {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 760px;
+  margin-inline: auto;
+  font-size: .875rem;
+  color: var(--spot-muted);
+}
+.spot__caption::before,
+.spot__caption::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--spot-ink) 20%, transparent));
+}
+.spot__caption::after { background: linear-gradient(270deg, transparent, color-mix(in srgb, var(--spot-ink) 20%, transparent)); }
+
+.marquee {
+  margin-top: 26px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+}
+.marquee__track li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: clamp(36px, 5vw, 56px);
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: color-mix(in srgb, var(--spot-ink) 70%, transparent);
+}
+.marquee__track svg { width: 24px; height: 24px; fill: currentColor; }
+.marquee__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee__track { animation: marquee 48s linear infinite; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { flex-wrap: wrap; justify-content: center; width: auto; row-gap: 14px; }
+  .marquee__track li[aria-hidden="true"] { display: none; }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+/* Az teknoloji varsa şerit kaymaz, ortada durur */
+.marquee--static { -webkit-mask-image: none; mask-image: none; }
+.marquee--static .marquee__track { width: auto; justify-content: center; flex-wrap: wrap; row-gap: 14px; animation: none; }
+.marquee--static .marquee__track li:last-child { padding-right: 0; }
 
 /* ---------- Bölümler ---------- */
 .section { padding-block: clamp(72px, 11vw, 140px) 0; }
@@ -1415,7 +1472,8 @@ body::before {
   .js .spot__line,
   .js .spot__lede,
   .js .spot__tags,
-  .js .spot__cta { opacity: 0; }
+  .js .spot__cta,
+  .js .spot__band { opacity: 0; }
   .js.is-ready .spot__line {
     animation: blur-rise .66s cubic-bezier(.2, .7, .1, 1) both;
     animation-delay: calc(.06s + var(--i, 0) * .1s);
@@ -1424,6 +1482,7 @@ body::before {
   .js.is-ready .spot__lede { animation: rise .54s cubic-bezier(.2, .7, .2, 1) .27s both; }
   .js.is-ready .spot__tags { animation: rise .54s cubic-bezier(.2, .7, .2, 1) .32s both; }
   .js.is-ready .spot__cta { animation: rise .54s cubic-bezier(.2, .7, .2, 1) .36s both; }
+  .js.is-ready .spot__band { animation: fade .84s ease .51s both; }
 
   /* Soyadındaki içi boş harflerden periyodik geçen lazer ışığı */
   .hero__surname {
@@ -2679,6 +2738,7 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
   .js.is-ready .spot__lede { animation: rise .34s cubic-bezier(.2, .8, .2, 1) .06s both; }
   .js.is-ready .spot__tags { animation: rise .34s cubic-bezier(.2, .8, .2, 1) .08s both; }
   .js.is-ready .spot__cta { animation: rise .34s cubic-bezier(.2, .8, .2, 1) .1s both; }
+  .js.is-ready .spot__band { animation: fade .4s ease .12s both; }
 }
 /* <picture> sarmalayıcısı yerleşimi değiştirmesin */
 .showcase__item picture, .project__media picture { display: contents; }
@@ -4382,6 +4442,7 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 /* Onay kutusunun kenar ışıkları yalnızca işaretliyken oynar (önceden görünmezken de dönüyordu). */
 .neon-checkbox__borders span:nth-child(n) { animation-play-state: paused; }
 /* Ekran dışındaki sürekli animasyonlar durur (bkz. setupEkranDisiDurdur) */
+.marquee.is-durdu .marquee__track,
 [data-telefon].is-durdu .telefon__ipucu svg { animation-play-state: paused; }
 /* Üst menü (kaydırınca): arka plan bulanıklığı en büyük yüktü (masaüstünde çizimin ~%40'ı).
    Aynı lavanta tonunda dolu zemin; arkadan yazı sızmaz, kaydırma akıcı. */
@@ -4609,6 +4670,7 @@ a.kanit:focus-visible { outline: 2px solid #c0c0c6; outline-offset: 3px; }
   .spot__govde .spot__lede { max-width: 40ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
   .spot__govde .spot__cta, .spot__govde .spot__kanit { justify-content: flex-start; }
   .spot__gorsel { margin-right: 0; }
+  .hero--full .spot__band { margin-top: clamp(36px, 4vw, 56px); }
 }
 /* Dar ekran: yazılar ortada, projeler altta */
 @media (max-width: 1023px) {
@@ -5172,7 +5234,7 @@ body:has(.spot[data-hero]):not(:has(.site-header.is-scrolled)) .site-fon__cizgi 
 @media (max-width: 520px) { .hv__alt { flex-wrap: wrap; } .hv__noktalar { display: contents; } .hv__alt { gap: 4px; } .hv__nokta { padding-inline: 10px; font-size: .75rem; } .hv__hareket { width: 28px; height: 28px; } .hv__hareket::after { inset: -8px -4px; } }
 @media (max-width: 374px) { .hv__alt { gap: 3px; } .hv__nokta { padding-inline: 7px; font-size: .71875rem; } }
 @media (prefers-reduced-motion: reduce) { .hv__hareket { display: none; } }
-.spot.is-elle-durdu .hv__tel-resim.is-aktif, .spot.is-elle-durdu .spot__rozet::after, .spot.is-elle-durdu .hv .hv__nokta[aria-pressed="true"]::after { animation-play-state: paused; }
+.spot.is-elle-durdu .hv__tel-resim.is-aktif, .spot.is-elle-durdu .marquee .marquee__track, .spot.is-elle-durdu .spot__rozet::after, .spot.is-elle-durdu .hv .hv__nokta[aria-pressed="true"]::after { animation-play-state: paused; }
 /* Fiyat hesaplayıcının boş seçim kutuları da aynı belirginlikte */
 .hesap input:not(:checked) + .hesap__secenek :is(.hesap__radyo, .hesap__tik) { box-shadow: inset 0 0 0 1.5px var(--k-alan-kenar); }
 
@@ -5199,13 +5261,6 @@ body:has(.spot[data-hero]):not(:has(.site-header.is-scrolled)) .site-fon__cizgi 
   .araclar .arac > .kiyas__kutu { padding: 0 6px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .arac__ok { transition: none; } }
-
-/* Hakkımızda: kullandığımız teknolojiler (durağan liste) */
-.teknoloji { margin-top: clamp(40px, 5vw, 56px); padding-top: 24px; border-top: 1px solid var(--k-cizgi); }
-.teknoloji__baslik { font-size: .875rem; color: var(--muted); }
-.teknoloji__liste { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 14px 0 0; padding: 0; list-style: none; }
-.teknoloji__liste li { display: flex; align-items: center; gap: 8px; font-size: .9375rem; font-weight: 600; color: #a1a1aa; }
-.teknoloji__liste svg { width: 18px; height: 18px; fill: currentColor; }
 
 /* Girişteki bilgi kutuları: geniş ekranda düğmelerin, dar ekranda proje görselinin altında */
 .spot__kanit { margin: 0; }
