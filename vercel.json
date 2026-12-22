@@ -5,36 +5,36 @@
   "outputDirectory": "_site",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "hamzakaraca.vercel.app"
         }
       ],
-      "destination": "https://karacadesign.vercel.app/:path*",
+      "destination": "https://karacadesign.vercel.app/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "muhammedhamzakaraca.vercel.app"
         }
       ],
-      "destination": "https://karacadesign.vercel.app/:path*",
+      "destination": "https://karacadesign.vercel.app/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "mhkaraca.vercel.app"
         }
       ],
-      "destination": "https://karacadesign.vercel.app/:path*",
+      "destination": "https://karacadesign.vercel.app/$1",
       "permanent": true
     }
   ],
