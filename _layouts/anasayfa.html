@@ -198,8 +198,10 @@
           <div class="hv">
             {%- assign hv0 = TR.projeler.liste[0] %}
             <div class="hv__kutu"><div class="hv__sahne">
-            <a class="hv__tarayici" href="#{{ t.id.projeler }}" data-proje-git="0" data-hv-link>
-              <span class="hv__cubuk" aria-hidden="true"><i></i><i></i><i></i><span class="hv__adres"><svg viewBox="0 0 16 16"><path d="M4.5 7V5.5a3.5 3.5 0 0 1 7 0V7M3.5 7h9v6.5h-9z"/></svg><span data-hv-adres>{{ hv0.demo | remove: "https://" | remove: "http://" | split: "/" | first }}</span></span></span>
+            {%- comment %} Adres çubuğunda ne yazıyorsa oraya gider: projenin canlı sitesi yeni sekmede açılır.
+                 Sıradaki proje bu sitenin kendisiyse Projeler bölümündeki kartına iner. {% endcomment %}
+            <a class="hv__tarayici" href="{{ hv0.demo | escape }}" target="_blank" rel="noopener" aria-label="{{ pr.liste[0].ad | escape }}: {{ t.vitrin_ac }}" data-bolum="#{{ t.id.projeler }}" data-hv-link>
+              <span class="hv__cubuk" aria-hidden="true"><i></i><i></i><i></i><span class="hv__adres"><svg viewBox="0 0 16 16"><path d="M4.5 7V5.5a3.5 3.5 0 0 1 7 0V7M3.5 7h9v6.5h-9z"/></svg><span data-hv-adres>{{ hv0.demo | remove: "https://" | remove: "http://" | split: "/" | first }}</span><svg class="hv__dis" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></span>
               <span class="hv__ekran">
                 {%- for p in pr.liste limit: 3 %}{% assign p0 = TR.projeler.liste[forloop.index0] %}
                 {%- if p0.gorsel and p0.gorsel != "" and p0.gorsel_mobil and p0.gorsel_mobil != "" %}
@@ -227,7 +229,7 @@
               <div class="hv__noktalar" role="group" aria-label="{{ t.vitrin }}">
                 {%- for p in pr.liste limit: 3 %}{% assign p0 = TR.projeler.liste[forloop.index0] %}
                 {%- if p0.gorsel and p0.gorsel != "" and p0.gorsel_mobil and p0.gorsel_mobil != "" %}
-                <button class="hv__nokta" type="button" data-hv-nokta="{{ forloop.index0 }}" data-adres="{{ p0.demo | remove: "https://" | remove: "http://" | split: "/" | first }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span>{{ p.ad | escape }}</span></button>
+                <button class="hv__nokta" type="button" data-hv-nokta="{{ forloop.index0 }}" data-adres="{{ p0.demo | remove: "https://" | remove: "http://" | split: "/" | first }}" data-etiket="{{ p.ad | escape }}: {% if p0.demo contains site.url %}{{ t.vitrin_git }}{% else %}{{ t.vitrin_ac }}{% endif %}"{% unless p0.demo contains site.url %} data-demo="{{ p0.demo | escape }}"{% endunless %} aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span>{{ p.ad | escape }}</span></button>
                 {%- endif %}
                 {%- endfor %}
               </div>

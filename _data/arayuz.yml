@@ -57,6 +57,8 @@ tr:
   hero_proje_alt: Hepsi yayında, deneyin
   neler_dahil: Neler dahil
   vitrin: Yaptığımız sitelerden örnekler
+  vitrin_ac: Canlı siteyi aç (yeni sekmede açılır)
+  vitrin_git: Proje kartına git
   hareket_durdur: Hareketleri durdur
   hareket_baslat: Hareketleri başlat
   teknolojiler: Kullandığımız teknolojiler
@@ -300,6 +302,8 @@ en:
   hero_proje_alt: All online, try them
   neler_dahil: What's included
   vitrin: Examples of sites we've built
+  vitrin_ac: Open the live site (opens in a new tab)
+  vitrin_git: Go to the project card
   hareket_durdur: Pause animations
   hareket_baslat: Play animations
   teknolojiler: Technologies we use

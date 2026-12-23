@@ -300,7 +300,9 @@ function setupContactForm() {
     const results = fields.map(check);
     const firstBad = fields[results.indexOf(false)];
     if (firstBad) {
-      firstBad.focus();
+      // Alanın başlığı ve hata yazısı da görünsün: üst menünün altında kalmasın
+      firstBad.focus({ preventScroll: true });
+      (firstBad.closest('.field') || firstBad).scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       return;
     }
     // Tuzak alan doluysa ve form birkaç saniyede gönderildiyse bu bir bottur.
@@ -573,8 +575,9 @@ function setupDeste() {
   noktalar.forEach((d, i) => d.addEventListener('click', () => git(i)));
 
   // Girişteki vitrin görsellerine basınca o proje ortaya gelir
-  document.querySelectorAll('[data-proje-git]').forEach((a) => {
+  document.querySelectorAll('[data-proje-git], [data-hv-link]').forEach((a) => {
     a.addEventListener('click', () => {
+      if (a.dataset.projeGit === undefined) return; // canlı siteyi yeni sekmede açıyor
       const i = Number(a.dataset.projeGit);
       if (i >= 0 && i < n) git(i);
     });
@@ -1439,7 +1442,14 @@ function setupHeroVitrin() {
     noktalar.forEach((d, k) => d.setAttribute('aria-pressed', String(k === aktif)));
     const d = noktalar[aktif];
     if (adres && d) adres.textContent = d.dataset.adres;
-    if (link && d) link.dataset.projeGit = d.dataset.hvNokta;
+    if (link && d) {
+      // Görsel, adres çubuğunda yazan siteyi açar; bu sitenin kendisiyse Projeler'deki kartına iner
+      const demo = d.dataset.demo;
+      link.href = demo || link.dataset.bolum;
+      link.setAttribute('aria-label', d.dataset.etiket);
+      if (demo) { link.target = '_blank'; link.rel = 'noopener'; delete link.dataset.projeGit; }
+      else { link.removeAttribute('target'); link.removeAttribute('rel'); link.dataset.projeGit = d.dataset.hvNokta; }
+    }
   };
   const durdur = () => { clearTimeout(zaman); zaman = null; };
   const kur = (ms) => {
