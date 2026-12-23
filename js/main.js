@@ -261,6 +261,27 @@ function setupContactForm() {
   const btnText = btnLabel.textContent;
   let sending = false;
 
+  // Yarım kalan yazı: sayfa yenilenirse silinmesin. Yalnızca bu sekmede durur, gönderilince ya da
+  // sekme kapanınca silinir; ad ve e-posta saklanmaz.
+  const TASLAK = 'teklif-taslak';
+  const taslakAlanlari = [form.mesaj, form.hizmet, form.paket].filter(Boolean);
+  const taslakSil = () => { try { sessionStorage.removeItem(TASLAK); } catch (e) { /* gizli sekme */ } };
+  const taslakYaz = () => {
+    if (!taslakAlanlari.some((a) => a.value.trim())) { taslakSil(); return; }
+    try { sessionStorage.setItem(TASLAK, JSON.stringify(Object.fromEntries(taslakAlanlari.map((a) => [a.name, a.value])))); } catch (e) { /* gizli sekme */ }
+  };
+  try {
+    const t = JSON.parse(sessionStorage.getItem(TASLAK) || '{}');
+    taslakAlanlari.forEach((a) => {
+      const v = t[a.name];
+      if (typeof v !== 'string' || !v || a.value) return;
+      if (a.options && ![...a.options].some((o) => o.value === v)) return; // öteki dildeki seçenek
+      a.value = v;
+    });
+  } catch (e) { /* gizli sekme ya da bozuk kayıt */ }
+  form.addEventListener('input', taslakYaz);
+  form.addEventListener('change', taslakYaz);
+
   const waLink = document.querySelector('.kanal--wa');
   const acilis = Date.now();
 
@@ -369,6 +390,7 @@ function setupContactForm() {
         form.reset();
         if (form.onay) form.onay.removeAttribute('aria-invalid');
         form.querySelectorAll('select').forEach((s) => s.dispatchEvent(new Event('change', { bubbles: true })));
+        taslakSil();
         showStatus('ok', YAZI.tesekkurler(name, email));
       } else if (/activ/i.test(data.message || '')) {
         // FormSubmit'te ilk mesajdan sonra site sahibinin onaylaması gerekir
@@ -658,7 +680,10 @@ function setupToTop() {
   // Tıklayınca: ok yukarı fırlar, etrafa halka yayılır (her tıkta baştan oynar).
   // Sayfa çok hızlı yukarı çıksa da düğme animasyon bitene kadar görünür kalır.
   let gorunsun = true;
-  const uygula = () => btn.classList.toggle('is-visible', gorunsun || btn.classList.contains('is-firlat'));
+  // Telefonda teklif formu ekrandayken gizlenir: yazıların ve alanların üstünü kapatmasın
+  let formda = false;
+  const dar = window.matchMedia('(max-width: 1023px)');
+  const uygula = () => btn.classList.toggle('is-visible', (gorunsun && !(formda && dar.matches)) || btn.classList.contains('is-firlat'));
   let zaman = 0;
   const bitir = () => {
     clearTimeout(zaman);
@@ -684,6 +709,14 @@ function setupToTop() {
     gorunsun = !entry.isIntersecting;
     uygula();
   }).observe(hero);
+  const form = document.querySelector('[data-contact-form]');
+  if (form) {
+    new IntersectionObserver(([entry]) => {
+      formda = entry.isIntersecting;
+      uygula();
+    }, { rootMargin: '0px 0px -72px 0px' }).observe(form);
+    dar.addEventListener?.('change', uygula);
+  }
 }
 
 // ---------- Site adına (logo ve yazı) basınca en üste, giriş bölümüne kayar ----------

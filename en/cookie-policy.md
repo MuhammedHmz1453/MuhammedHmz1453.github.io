@@ -6,7 +6,7 @@ title: Cookie Policy
 kisa_ad: Cookie Policy
 sira: 2
 permalink: /en/cookie-policy/
-guncelleme: 20 December 2026
+guncelleme: 23 December 2026
 aciklama: How cookies and similar browser storage technologies are used on this website.
 ---
 {%- assign eposta = site.data.iletisim.eposta -%}
@@ -17,7 +17,7 @@ This policy explains how cookies and similar browser storage technologies are us
 
 - The Site **does not use cookies**.
 - There is no advertising, visitor analytics, social media plugin or any tool that tracks you across websites.
-- Only your choice of light or dark theme is stored in your browser, and **only when you press the theme button**.
+- Your choice of light or dark theme is stored in your browser **only when you press the theme button**. An unfinished message in the quote form is also kept in your own browser while the tab is open.
 - That is why no cookie consent banner is shown on the Site.
 
 ## What is a cookie?
@@ -33,6 +33,8 @@ Cookies are small text files that the websites you visit store in your browser. 
 This entry stays only in your browser, is not sent to me or anyone else, and does not contain any information that identifies you. It is not created if you never press the theme button. As this functional entry is created entirely at your request, no separate consent is asked for it.
 
 The Site also briefly stores a version number in your browser's session storage (sessionStorage) to load the latest version of the page automatically; when you switch languages, an entry for the transition animation is kept for less than a second. These entries contain no personal data and are deleted when you close the tab.
+
+When you start writing in the quote form, your message and the service and package you chose are kept in session storage (`teklif-taslak`) so that you do not lose them if the page reloads. Your name and email address are not written to this entry. It stays only in your browser and is deleted when you send the form or close the tab.
 
 ## Third parties
 

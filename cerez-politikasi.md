@@ -6,7 +6,7 @@ title: Çerez Politikası
 kisa_ad: Çerez Politikası
 sira: 2
 permalink: /cerez-politikasi/
-guncelleme: 20 Aralık 2026
+guncelleme: 23 Aralık 2026
 aciklama: Bu sitede çerez ve benzeri tarayıcı depolama teknolojilerinin nasıl kullanıldığına dair bilgiler.
 ---
 {%- assign eposta = site.data.iletisim.eposta -%}
@@ -17,7 +17,7 @@ Bu politika, **{{ site.url | remove: "https://" }}** adresindeki sitede ("Site")
 
 - Site **çerez kullanmaz**.
 - Reklam, ziyaretçi analizi (analytics), sosyal medya eklentisi ya da sizi siteler arasında takip eden hiçbir araç yoktur.
-- Yalnızca açık veya koyu tema seçiminiz, **siz tema düğmesine bastığınızda** tarayıcınızda saklanır.
+- Açık veya koyu tema seçiminiz, **siz tema düğmesine bastığınızda** tarayıcınızda saklanır. Teklif formunda yarım kalan yazınız da sekme açık kaldığı sürece kendi tarayıcınızda durur.
 - Bu yüzden sitede çerez onay penceresi gösterilmez.
 
 ## Çerez nedir?
@@ -33,6 +33,8 @@ Bu politika, **{{ site.url | remove: "https://" }}** adresindeki sitede ("Site")
 Bu kayıt yalnızca sizin tarayıcınızda durur, bana ya da başka birine gönderilmez ve kimliğinizi belirleyen bir bilgi içermez. Tema düğmesine hiç basmazsanız oluşturulmaz. Tamamen sizin isteğinizle oluşan bu işlevsel kayıt için ayrıca onay istenmez.
 
 Site ayrıca sayfanın en güncel sürümünü kendiliğinden yükleyebilmek için tarayıcınızın oturum depolamasına (sessionStorage) kısa süreliğine bir sürüm numarası yazar; dil değiştirdiğinizde de geçiş animasyonu için bir saniyeden kısa süreliğine bir kayıt tutulur. Bu kayıtlar kişisel veri içermez ve sekmeyi kapattığınızda silinir.
+
+Teklif formuna yazmaya başladığınızda, sayfa yenilenirse yazdıklarınız kaybolmasın diye mesajınız ile seçtiğiniz hizmet ve paket oturum depolamasında (`teklif-taslak`) tutulur. Adınız ve e-posta adresiniz bu kayda yazılmaz. Kayıt yalnızca sizin tarayıcınızda durur; formu gönderdiğinizde ya da sekmeyi kapattığınızda silinir.
 
 ## Üçüncü taraflar
 
