@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { execFileSync } = require('child_process');
 const KOK = path.join(__dirname, '..'), SITE = path.join(KOK, '_site');
-const ORNEKLER = ['kivrim'];
+const ORNEKLER = ['kivrim', 'tutam'];
 const TUR = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const CEVIR = `
 import sys

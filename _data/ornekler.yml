@@ -13,3 +13,15 @@ liste:
     renk: '#2f4a12'
     gorsel: /assets/uploads/ornek-kivrim.webp
     gorsel_mobil: /assets/uploads/ornek-kivrim-mobil.webp
+  - ad: Tutam
+    tur: Kuaför
+    aciklama: Harflerden sarkan saçın boyunu, şeklini ve rengini ziyaretçi seçer. Makas keser, boya akar, fiyat ve süre hemen çıkar.
+    ozellikler:
+      - Canlı saç denemesi
+      - Seçime göre fiyat ve süre
+      - Gün ve saat seçmeli randevu
+      - Sekiz renkli saç kartelası
+    link: /ornekler/tutam/
+    renk: '#0d232d'
+    gorsel: /assets/uploads/ornek-tutam.webp
+    gorsel_mobil: /assets/uploads/ornek-tutam-mobil.webp

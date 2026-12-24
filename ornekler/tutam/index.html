@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <base href="/ornekler/tutam/"> <!-- adres sonda / olmadan yazılsa da dosyalar bulunur -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutam Kuaför · Örnek tasarım</title>
+  <meta name="description" content="Karaca Design'ın hazırladığı örnek kuaför sitesi. Tutam hayali bir işletmedir.">
+  <!-- Hayali işletme: arama sonuçlarında gerçek bir kuaför gibi çıkmasın -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#cbdde8">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="preload" href="yazi/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tutam.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="tutam.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe atla</a>
+
+  <aside class="serit" aria-label="Örnek tasarım bilgisi">
+    <p><b>Örnek tasarım.</b> Tutam hayali bir işletmedir.</p>
+    <a href="/#ornekler">Karaca Design'a dön</a>
+  </aside>
+
+  <main id="icerik" tabindex="-1">
+    <!-- Giriş: harfler saç tellerinden çizilir, teller aşağı sarkar (tutam.js) -->
+    <section class="giris" aria-labelledby="ad" data-giris>
+      <header class="ust">
+        <p class="ust__tur">Kuaför<span>, Örnek Mahallesi</span></p>
+        <nav class="ust__menu" aria-label="Sayfa bölümleri">
+          <a href="#hizmetler">Hizmetler</a>
+          <a href="#kartela">Kartela</a>
+          <a class="ust__randevu" href="#randevu">Randevu</a>
+        </nav>
+      </header>
+      <h1 class="ad" id="ad">Tutam<span class="gizli"> Kuaför</span></h1>
+      <canvas class="sac" data-sac aria-hidden="true"></canvas>
+      <canvas class="harf" data-harf aria-hidden="true"></canvas>
+      <p class="ipucu" data-ipucu>Saça dokunun, oradan keselim</p>
+
+      <form class="ayar" data-ayar aria-label="Saçınızı deneyin" onsubmit="return false">
+        <fieldset class="secim">
+          <legend>Boy</legend>
+          <div class="secim__sira">
+            <label><input type="radio" name="boy" value="kut"><span>Küt</span></label>
+            <label><input type="radio" name="boy" value="omuz"><span>Omuz</span></label>
+            <label><input type="radio" name="boy" value="uzun" checked><span>Uzun</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="secim">
+          <legend>Şekil</legend>
+          <div class="secim__sira">
+            <label><input type="radio" name="sekil" value="duz" checked><span>Düz</span></label>
+            <label><input type="radio" name="sekil" value="dalga"><span>Dalgalı</span></label>
+            <label><input type="radio" name="sekil" value="bukle"><span>Bukleli</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="secim secim--renk">
+          <legend>Renk <span data-renk-ad>7.4 Bakır</span></legend>
+          <div class="secim__sira" data-renkler></div>
+        </fieldset>
+        <div class="hesap">
+          <p class="hesap__is"><b data-toplam>2.450 TL</b><span data-is>Uç alma, boya, fön<br>2 sa</span></p>
+          <a class="dugme" href="#randevu">Bu saça randevu al</a>
+        </div>
+      </form>
+    </section>
+
+    <section class="hizmetler" id="hizmetler" aria-labelledby="hizmet-baslik">
+      <h2 id="hizmet-baslik">Koltukta neler yapıyoruz</h2>
+      <ul class="aski" data-aski>
+        <li><img src="gorsel/h-kesim.webp" alt="Düz, küt uçlu koyu kestane saç tutamı" width="520" height="833" loading="lazy"><h3>Kesim</h3><p>Yıkama ve fön içinde. Uç alma 450 TL.</p><p class="fiyat"><b>850 TL</b> 45 dk</p></li>
+        <li><img src="gorsel/h-boya.webp" alt="Bakır rengine boyanmış dalgalı saç tutamı" width="520" height="833" loading="lazy"><h3>Boya</h3><p>Dip boya 1.200 TL. Önce kol içinde deneriz.</p><p class="fiyat"><b>2.000 TL</b> 90 dk</p></li>
+        <li><img src="gorsel/h-bukle.webp" alt="Sık bukleli kahverengi saç tutamı" width="520" height="833" loading="lazy"><h3>Bukle</h3><p>Maşa ya da doğal bukle bakımı.</p><p class="fiyat"><b>700 TL</b> 40 dk</p></li>
+        <li><img src="gorsel/h-orgu.webp" alt="Bal rengi üç kollu örgü" width="520" height="833" loading="lazy"><h3>Örgü ve topuz</h3><p>Gelin provası ayrıca 1.000 TL.</p><p class="fiyat"><b>1.500 TL</b> 60 dk</p></li>
+      </ul>
+    </section>
+
+    <section class="kartela" id="kartela" aria-labelledby="kartela-baslik">
+      <div class="kartela__ust">
+        <h2 id="kartela-baslik">Renk kartelası</h2>
+        <p>Bir rengi seçin, yukarıdaki saç o renge boyansın.</p>
+      </div>
+      <ul class="tutamlar" data-kartela></ul>
+    </section>
+
+    <section class="randevu" id="randevu" aria-labelledby="randevu-baslik">
+      <div class="randevu__sol">
+        <h2 id="randevu-baslik">Saatinizi seçin</h2>
+        <dl class="fis">
+          <div><dt>Saçınız</dt><dd data-fis-sac></dd></div>
+          <div><dt>İşlem</dt><dd data-fis-is></dd></div>
+          <div><dt>Süre</dt><dd data-fis-sure></dd></div>
+          <div class="fis__toplam"><dt>Toplam</dt><dd data-fis-toplam></dd></div>
+        </dl>
+        <p class="randevu__yer">Örnek Mahallesi, Makas Sokak No: 12. Pazartesi kapalıyız, diğer günler 10.00 – 19.00.</p>
+      </div>
+      <form class="takvim" data-takvim onsubmit="return false">
+        <fieldset><legend>Gün</legend><div class="gunler" data-gunler></div></fieldset>
+        <fieldset><legend>Saat</legend><div class="saatler" data-saatler></div></fieldset>
+        <button class="dugme dugme--genis" type="submit" data-onayla>Randevuyu onayla</button>
+        <p class="takvim__not" role="status" data-not></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <h2>İşletmenize özel böyle bir site ister misiniz?</h2>
+    <p>Bu sayfa Karaca Design'ın örnek çalışmasıdır. Renkleri, hizmetleri ve fiyatları size göre baştan hazırlarız.</p>
+    <a class="dugme" href="/#iletisim">Ücretsiz teklif alın</a>
+  </footer>
+  <p class="gizli" role="status" aria-live="polite" data-duyuru></p>
+</body>
+</html>

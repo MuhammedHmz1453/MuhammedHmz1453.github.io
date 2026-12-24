@@ -5337,3 +5337,5 @@ body:has(.spot[data-hero]):not(:has(.site-header.is-scrolled)) .site-fon__cizgi 
 /* Menüde "Örnek Tasarımlar": dar bilgisayar ekranında kısa adı görünür */
 .mnav__kisa { display: none; }
 @media (min-width: 1024px) and (max-width: 1279px) { .mnav__uzun { display: none; } .mnav__kisa { display: inline; } }
+/* Örnekler bir sağda bir solda dursun */
+@media (min-width: 900px) { .ornek:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .ornek:nth-child(even) .ornek__gorsel { order: -1; } }
