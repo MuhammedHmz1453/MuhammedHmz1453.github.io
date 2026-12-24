@@ -92,13 +92,14 @@
   // Perdah örneğindeki köpüğün hafif hâli: kabartı bir kez hesaplanıp resme çevrilir, ustura yalnızca bir bandı açar.
   class Kopuk {
     constructor(tuval) { this.t = tuval; this.c = tuval.getContext('2d'); this.yer = 0; this.hedef = .47; this.anahtar = ''; }
-    hazirla(metin, dik, ufak) {
+    hazirla(metin, dik, ufak, tek) { // tek: yanda telefon yok, ad ortalanır
       const W = this.t.clientWidth, H = this.t.clientHeight; if (!W || !H) return;
       if (!this.ustura) { this.ustura = new Image(); this.ustura.onload = () => this.ciz(); this.ustura.src = this.t.dataset.ustura; }
-      const y = YAZI.berber, d = Math.min(2, devicePixelRatio || 1), anahtar = [metin, W, H, d, document.fonts ? document.fonts.check(y.f, metin) : 1].join('|');
+      const y = YAZI.berber, d = Math.min(2, devicePixelRatio || 1), anahtar = [metin, W, H, d, tek, document.fonts ? document.fonts.check(y.f, metin) : 1].join('|');
       if (anahtar === this.anahtar) return; this.anahtar = anahtar;
       const [u0, u1] = dik ? (H < W * 1.3 ? [.17, .70] : [.13, .40]) : ufak ? [.22, .92] : [.15, .79];
-      const s = sigdir(metin, y, W * (dik ? .88 : .76), H * (u1 - u0)), p = s.p, n = s.satirlar.length, ox = W * (dik ? .5 : .445), tepe = H * (u0 + u1) / 2 - n * p * y.satir / 2 + p * .86;
+      const alt = u1 - (ufak && /[şçğgjpqyŞÇ]/.test(metin) ? .13 : 0); // kuyruklu harfe altta yer kalsın
+      const s = sigdir(metin, y, W * (dik ? .88 : tek ? .84 : .76), H * (alt - u0)), p = s.p, n = s.satirlar.length, ox = W * (dik || tek ? .5 : .445), tepe = H * (u0 + alt) / 2 - n * p * y.satir / 2 + p * .86;
       const bos = (w, h) => { const k = document.createElement('canvas'); k.width = Math.max(1, Math.round(w)); k.height = Math.max(1, Math.round(h)); return k; };
       const harf = bos(W * d, H * d), hc = harf.getContext('2d'); hc.scale(d, d); hc.font = y.f.replace('100px', `${p}px`); hc.textAlign = 'center'; hc.fillStyle = '#160c0c';
       s.satirlar.forEach((m, i) => hc.fillText(m, ox, tepe + i * p * y.satir));
@@ -156,7 +157,7 @@
     if (tip === 'kuafor') { e.sac.hazirla(m, dik); e.sac.ciz(0); return; }
     if (tip === 'berber') {
       clearTimeout(e.bekle); if (yaziliyor) { e.bekle = setTimeout(() => { if (tur === BERBER) adYaz(e, site); }, 120); return; } // yavaş telefonda yazma takılmasın
-      e.kopuk.hazirla(m, dik, ufak); if (durdu()) e.kopuk.yer = e.kopuk.hedef; e.kopuk.ciz(); return;
+      e.kopuk.hazirla(m, dik, ufak, !ekranlar[1].el.clientWidth); if (durdu()) e.kopuk.yer = e.kopuk.hedef; e.kopuk.ciz(); return;
     }
     if (tip === 'kafe') { el.cizim ||= el.firstElementChild; if (!ad) { if (el.firstElementChild !== el.cizim) el.replaceChildren(el.cizim); el.style.fontSize = ''; return; } }
     const y = YAZI[tip], yazi = tip === 'restoran' ? kucuk(m) : m;
