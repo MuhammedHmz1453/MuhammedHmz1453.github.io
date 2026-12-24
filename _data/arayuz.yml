@@ -60,6 +60,7 @@ tr:
   neler_dahil: Neler dahil
   # Girişteki canlı vitrin: ziyaretçi işletme adını yazar, bu üç küçük sitede kendi adını görür
   vitrin:
+    baslik: Siteniz böyle görünebilir
     ad: İşletmenizin adı
     ornek_ad: "Örn. Ayşe"
     tur: İşletme türü
@@ -322,6 +323,7 @@ en:
   hero_proje_alt: All online, try them
   neler_dahil: What's included
   vitrin:
+    baslik: Your site could look like this
     ad: Your business name
     ornek_ad: "e.g. Ayşe"
     tur: Business type
