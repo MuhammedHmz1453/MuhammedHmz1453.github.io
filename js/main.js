@@ -59,6 +59,7 @@ const YAZI = {
 
 document.addEventListener('DOMContentLoaded', () => {
   setupMenu();
+  setupSabitEkran();
   setupCopyEmail();
   setupContactForm();
   setupDeste();
@@ -669,6 +670,16 @@ function setupDeste() {
   }, true);
 
   ciz(false);
+}
+
+// ---------- Telefonda sabit ekran ----------
+// Büyütmeyi asıl CSS (touch-action) kapatır. iPhone'da iki parmak hareketi ayrıca "gesture" olayıyla
+// geldiği için burada da durdurulur. Bilgisayarda büyütme açık kalır.
+function setupSabitEkran() {
+  const telefon = window.matchMedia('(max-width: 1023px) and (pointer: coarse)');
+  ['gesturestart', 'gesturechange'].forEach((ad) => {
+    document.addEventListener(ad, (e) => { if (telefon.matches) e.preventDefault(); }, { passive: false });
+  });
 }
 
 // ---------- Başa dön düğmesi ----------

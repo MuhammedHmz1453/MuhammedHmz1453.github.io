@@ -5310,3 +5310,9 @@ body:has(.spot[data-hero]):not(:has(.site-header.is-scrolled)) .site-fon__cizgi 
   .spot__cta .lg-btn { height: 48px; min-height: 48px; }
 }
 @media (max-width: 340px) { .kiyas__ad, .kiyas__fiyat, .kiyas__yazi { font-size: .6875rem; } }
+
+/* Telefonda site sabit durur: iki parmakla ya da çift dokunuşla büyümez, kaydırma aynen çalışır.
+   (iPhone için ayrıca js/main.js içindeki setupSabitEkran) */
+@media (max-width: 1023px) and (pointer: coarse) {
+  html { touch-action: pan-x pan-y; }
+}
