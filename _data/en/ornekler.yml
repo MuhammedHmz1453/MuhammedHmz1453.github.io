@@ -1,0 +1,11 @@
+baslik: Sample designs
+aciklama: See what your site could look like. The businesses are imaginary, the sites really work.
+liste:
+  - ad: Kıvrım
+    tur: Café and bakery (site in Turkish)
+    aciklama: Pick a flavour and the whole page changes colour. Scroll down and the dough rolls up in front of you.
+    ozellikler:
+      - 3D product visuals
+      - Add to tray from the menu, with a running total
+      - Opening hours and map
+      - Layout made for phones

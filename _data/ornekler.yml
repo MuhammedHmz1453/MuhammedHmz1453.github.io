@@ -1,0 +1,15 @@
+baslik: Örnek tasarımlar
+aciklama: Sitenizin nasıl olabileceğini görün. İşletmeler hayali, siteler gerçekten çalışıyor.
+liste:
+  - ad: Kıvrım
+    tur: Kafe ve pastane
+    aciklama: Lezzet seçince bütün sayfanın rengi değişir, aşağı kaydırdıkça hamur gözünüzün önünde sarılır.
+    ozellikler:
+      - Üç boyutlu ürün görselleri
+      - Menüden tepsiye ekleme ve toplam tutar
+      - Çalışma saatleri ve harita
+      - Telefona özel yerleşim
+    link: /ornekler/kivrim/
+    renk: '#2f4a12'
+    gorsel: /assets/uploads/ornek-kivrim.webp
+    gorsel_mobil: /assets/uploads/ornek-kivrim-mobil.webp

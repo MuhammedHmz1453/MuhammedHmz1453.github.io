@@ -152,6 +152,32 @@ collections:
                   - { label: "Lazer Bahçesi çizimi", value: bahce }
                   - { label: "Site çizimi", value: site }
 
+      # ---------- Örnek tasarımlar ----------
+      - name: ornekler
+        icon: palette
+        description: "Hayali işletmeler için hazırlanan örnek siteler. Projelerden ayrı bir bölümde görünür."
+        label: Örnek tasarımlar
+        file: _data/ornekler.yml
+        fields:
+          - { name: baslik, label: Bölüm başlığı, widget: string }
+          - { name: aciklama, label: Bölüm açıklaması, widget: text, required: false }
+          - name: liste
+            label: Örnekler
+            label_singular: Örnek
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{ad}}"
+            fields:
+              - { name: ad, label: Ad, widget: string }
+              - { name: tur, label: İşletme türü, widget: string, hint: "Örnek: Kafe ve pastane" }
+              - { name: aciklama, label: Açıklama, widget: text }
+              - { name: ozellikler, label: Öne çıkan özellikler, label_singular: Özellik, widget: list, required: false }
+              - { name: link, label: Adres, widget: string, hint: "Örnek: /ornekler/kivrim/" }
+              - { name: renk, label: Kart rengi, widget: color, required: false }
+              - { name: gorsel, label: Bilgisayar görseli, widget: image, required: false }
+              - { name: gorsel_mobil, label: Telefon görseli, widget: image, required: false }
+
       # ---------- Yetenekler ----------
       - name: yetenekler
         icon: code
@@ -544,6 +570,26 @@ collections:
           widget: list
           required: false
           hint: 'Kartta tik işaretiyle görünür. Örnek: Google ile giriş ve puan sistemi'
+    - name: ornekler_en
+      icon: palette
+      label: Örnek tasarımlar (English)
+      description: İngilizce sürüm (/en/). Adres, renk ve görseller Türkçe sürümden gelir; sıra aynı olmalı.
+      file: _data/en/ornekler.yml
+      fields:
+      - { name: baslik, label: Bölüm başlığı, widget: string }
+      - { name: aciklama, label: Bölüm açıklaması, widget: text, required: false }
+      - name: liste
+        label: Örnekler
+        label_singular: Örnek
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{ad}}'
+        fields:
+        - { name: ad, label: Ad, widget: string }
+        - { name: tur, label: İşletme türü, widget: string }
+        - { name: aciklama, label: Açıklama, widget: text }
+        - { name: ozellikler, label: Öne çıkan özellikler, label_singular: Özellik, widget: list, required: false }
     - name: neden_en
       icon: verified
       label: Neden ben? (English)

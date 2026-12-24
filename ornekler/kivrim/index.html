@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr" data-lezzet="fistik">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kıvrım Fırın ve Kahve · Örnek tasarım</title>
+  <meta name="description" content="Karaca Design'ın hazırladığı örnek kafe ve pastane sitesi. Kıvrım hayali bir işletmedir.">
+  <!-- Hayali işletme: arama sonuçlarında gerçek bir kafe gibi çıkmasın -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#f6adbf">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="preload" href="yazi/kivrim-baslik.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="gorsel/on-fistik.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="kivrim.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="kivrim.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe atla</a>
+
+  <aside class="serit" aria-label="Örnek tasarım bilgisi">
+    <p><b>Örnek tasarım.</b> Kıvrım hayali bir işletmedir.</p>
+    <a href="/#ornekler">Karaca Design'a dön</a>
+  </aside>
+
+  <header class="ust">
+    <a class="ust__ad" href="#icerik">kıvrım</a>
+    <nav class="ust__menu" aria-label="Sayfa bölümleri">
+      <a href="#yapilis">Yapılışı</a>
+      <a href="#menu">Menü</a>
+      <a href="#saatler">Saatler ve adres</a>
+    </nav>
+    <button class="tepsi-ac" type="button" data-tepsi-ac aria-haspopup="dialog">Tepsim <span class="tepsi-ac__sayi" data-tepsi-sayi>0</span></button>
+  </header>
+
+  <main id="icerik" tabindex="-1">
+    <!-- Giriş: lezzet seçilince kelime, çörek ve bütün sayfanın rengi değişir -->
+    <section class="giris" aria-labelledby="lezzet-ad" data-giris>
+      <h1 class="giris__kelime" id="lezzet-ad"><span data-kelime>Fıstıklı</span><span class="gizli"> kıvrım</span></h1>
+
+      <div class="sahne" aria-hidden="true">
+        <span class="sahne__golge"></span>
+        <div class="sahne__corek" data-corek>
+          <img src="gorsel/on-fistik.webp" alt="" width="1000" height="1000" data-corek-resim fetchpriority="high">
+        </div>
+        <img class="malzeme malzeme--1" src="gorsel/s-antep.webp" alt="" width="300" height="300" data-malzeme="1.5">
+        <img class="malzeme malzeme--2" src="gorsel/s-antep.webp" alt="" width="300" height="300" data-malzeme="-1">
+        <img class="malzeme malzeme--3" src="gorsel/s-antep.webp" alt="" width="300" height="300" data-malzeme="2.2">
+        <img class="malzeme malzeme--4" src="gorsel/s-antep.webp" alt="" width="300" height="300" data-malzeme="-1.7">
+      </div>
+
+      <div class="giris__sol">
+        <p class="giris__yazi" data-aciklama>Antep fıstığı kreması, üstünde iri çekilmiş fıstık. Hamuru her sabah 04.30'da açıyoruz.</p>
+        <p class="giris__saat">Her gün <b>07.30 – 19.00</b></p>
+      </div>
+
+      <div class="giris__sag">
+        <div class="lezzetler" role="group" aria-label="Lezzet seçin">
+          <button class="lezzet" type="button" data-sec="fistik" aria-pressed="true"><i style="--r:#9db52c"></i>Fıstıklı</button>
+          <button class="lezzet" type="button" data-sec="visne" aria-pressed="false"><i style="--r:#d01545"></i>Vişneli</button>
+          <button class="lezzet" type="button" data-sec="cikolata" aria-pressed="false"><i style="--r:#4a2414"></i>Çikolatalı</button>
+        </div>
+        <button class="dugme" type="button" data-ekle="fistik" data-giris-ekle><span>Tepsiye ekle</span><b data-fiyat>165 TL</b></button>
+      </div>
+    </section>
+
+    <!-- Yapılışı: sayfa kaydıkça hamur şeridi gerçekten sarılır (kivrim.js, canvas) -->
+    <section class="yapilis" id="yapilis" aria-labelledby="yapilis-baslik" data-yapilis>
+      <div class="yapilis__sabit">
+        <div class="yapilis__ust">
+          <h2 id="yapilis-baslik">Siz uyurken kıvrılıyor</h2>
+          <p class="yapilis__saat" data-saat aria-hidden="true">04.30</p>
+        </div>
+        <div class="yapilis__tezgah" aria-hidden="true">
+          <canvas data-hamur></canvas>
+          <img src="gorsel/on-fistik.webp" alt="" width="1000" height="1000" loading="lazy" data-pismis>
+        </div>
+        <ol class="adimlar">
+          <li class="adim is-aktif" data-adim><b>04.30</b><h3>Açılır</h3><p>Bir gün önceden dinlenen hamur, iki metrelik şerit olur.</p></li>
+          <li class="adim" data-adim><b>05.15</b><h3>Katlanır</h3><p>Tereyağıyla üç kez katlanır, 27 ince kat oluşur.</p></li>
+          <li class="adim" data-adim><b>06.10</b><h3>Kıvrılır</h3><p>Şeridi elde, tek seferde sararız. Adımız buradan geliyor.</p></li>
+          <li class="adim" data-adim><b>07.20</b><h3>Fırından çıkar</h3><p>Kapıyı açtığımızda tepsiler hâlâ sıcaktır.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-baslik">
+      <h2 id="menu-baslik">Bugün tezgâhta</h2>
+      <ul class="urunler" data-urunler>
+        <li class="urun urun--pembe"><img src="gorsel/yan-fistik.webp" alt="Fıstık kremalı kıvrım" width="640" height="640" loading="lazy"><h3>Fıstıklı kıvrım</h3><p>Antep fıstığı kreması</p><div><b>165 TL</b><button class="arti" type="button" data-ekle="fistik" aria-label="Fıstıklı kıvrımı tepsiye ekle"></button></div></li>
+        <li class="urun urun--yesil"><img src="gorsel/yan-visne.webp" alt="Vişne kaplı kıvrım" width="640" height="640" loading="lazy"><h3>Vişneli kıvrım</h3><p>Ekşi vişne, kuru gül</p><div><b>155 TL</b><button class="arti" type="button" data-ekle="visne" aria-label="Vişneli kıvrımı tepsiye ekle"></button></div></li>
+        <li class="urun urun--sari"><img src="gorsel/yan-cikolata.webp" alt="Çikolata kaplı kıvrım" width="640" height="640" loading="lazy"><h3>Çikolatalı kıvrım</h3><p>Bitter çikolata, fındık</p><div><b>155 TL</b><button class="arti" type="button" data-ekle="cikolata" aria-label="Çikolatalı kıvrımı tepsiye ekle"></button></div></li>
+        <li class="urun urun--yesil"><img src="gorsel/latte.webp" alt="Köpüğü sarmal desenli latte" width="640" height="640" loading="lazy"><h3>Kıvrım latte</h3><p>Köpüğü elde sarılır</p><div><b>140 TL</b><button class="arti" type="button" data-ekle="latte" aria-label="Kıvrım latteyi tepsiye ekle"></button></div></li>
+        <li class="urun urun--sari"><img src="gorsel/yan-sade.webp" alt="Üstü kaplamasız sade kıvrım" width="640" height="640" loading="lazy"><h3>Sade kıvrım</h3><p>Yalnızca hamur ve tereyağı</p><div><b>120 TL</b><button class="arti" type="button" data-ekle="sade" aria-label="Sade kıvrımı tepsiye ekle"></button></div></li>
+        <li class="urun urun--pembe"><img src="gorsel/turk.webp" alt="Lokumla gelen Türk kahvesi" width="640" height="640" loading="lazy"><h3>Türk kahvesi</h3><p>Yanında iki lokum</p><div><b>95 TL</b><button class="arti" type="button" data-ekle="turk" aria-label="Türk kahvesini tepsiye ekle"></button></div></li>
+      </ul>
+    </section>
+
+    <section class="yer" id="saatler" aria-labelledby="yer-baslik">
+      <div class="yer__sol">
+        <h2 id="yer-baslik">Fırın kokusunu takip edin</h2>
+        <p class="yer__adres">Örnek Mahallesi, Fırın Sokak No: 8</p>
+        <dl class="saat" data-saatler>
+          <div data-gun="1"><dt>Pazartesi</dt><dd>07.30 – 19.00</dd></div>
+          <div data-gun="2"><dt>Salı</dt><dd>07.30 – 19.00</dd></div>
+          <div data-gun="3"><dt>Çarşamba</dt><dd>07.30 – 19.00</dd></div>
+          <div data-gun="4"><dt>Perşembe</dt><dd>07.30 – 19.00</dd></div>
+          <div data-gun="5"><dt>Cuma</dt><dd>07.30 – 19.00</dd></div>
+          <div data-gun="6"><dt>Cumartesi</dt><dd>07.30 – 19.00</dd></div>
+          <div data-gun="0"><dt>Pazar</dt><dd>07.30 – 19.00</dd></div>
+        </dl>
+      </div>
+      <svg class="harita" viewBox="0 0 600 560" role="img" aria-label="Fırının yerini gösteren temsili harita">
+        <rect width="600" height="560" rx="36" fill="#3d1d10"/>
+        <g fill="none" stroke="#5a2f1c" stroke-linecap="round"><path stroke-width="34" d="M-20 150C120 130 190 210 330 190S520 90 640 110"/><path stroke-width="34" d="M150-20C170 120 120 260 190 380S330 500 320 600"/><path stroke-width="22" d="M-20 400C90 390 260 330 380 360S540 430 640 400"/><path stroke-width="22" d="M470-20C440 90 520 220 480 330S420 470 460 600"/></g>
+        <g fill="#6f8a2b"><path d="M232 232c50-18 160-22 206 4 22 14 14 74-10 86-44 20-150-8-190-10-28-4-34-70-6-80z" opacity=".55"/></g>
+        <path class="harita__yol" d="M40 402C120 392 220 350 300 346" fill="none" stroke="#f6adbf" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
+        <g transform="translate(330 318)"><circle r="56" fill="#f6adbf"/><path d="M0 0c6-8 18-2 16 9-3 15-23 18-33 6-13-16-3-39 17-43 27-5 47 19 43 45-5 31-39 46-67 34" fill="none" stroke="#2f4a12" stroke-width="10" stroke-linecap="round"/></g>
+      </svg>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="alt__cagri">
+      <h2>İşletmenize özel böyle bir site ister misiniz?</h2>
+      <p>Bu sayfa Karaca Design'ın örnek çalışmasıdır. Renkleri, ürünleri ve yazıları size göre baştan hazırlarız.</p>
+      <a class="dugme dugme--acik" href="/#iletisim"><span>Ücretsiz teklif alın</span></a>
+    </div>
+    <p class="alt__kelime" aria-hidden="true">kıvrım</p>
+  </footer>
+
+  <p class="gizli" role="status" aria-live="polite" data-duyuru></p>
+
+  <dialog class="tepsi" aria-labelledby="tepsi-baslik" data-tepsi>
+    <div class="tepsi__ust"><h2 id="tepsi-baslik">Tepsim</h2><button class="tepsi__kapat" type="button" data-tepsi-kapat aria-label="Tepsiyi kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="tepsi__bos" data-tepsi-bos>Tepsiniz boş. Fıstıklı kıvrımla başlayabilirsiniz.</p>
+    <ul class="tepsi__liste" data-tepsi-liste></ul>
+    <div class="tepsi__alt" data-tepsi-alt hidden>
+      <p class="tepsi__toplam"><span>Toplam</span><b data-tepsi-toplam>0 TL</b></p>
+      <button class="dugme" type="button" data-siparis><span>WhatsApp'tan sipariş ver</span></button>
+      <p class="tepsi__not" data-siparis-not role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>

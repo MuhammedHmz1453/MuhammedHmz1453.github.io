@@ -20,6 +20,7 @@ tr:
     hakkimda: hakkimizda
     hizmetler: hizmetler
     projeler: projeler
+    ornekler: ornekler
     neden: neden-biz
     surec: surec
     yorumlar: yorumlar
@@ -29,7 +30,8 @@ tr:
   # Bölüm başlıklarının üstündeki küçük yazılar
   ust:
     hizmetler: Ne yapıyoruz
-    projeler: Örnek işler
+    projeler: Yaptıklarımız
+    ornekler: Fikir verelim
     neden: Farkımız
     surec: Süreç
     fiyatlar: Fiyatlar
@@ -42,6 +44,7 @@ tr:
     hakkimda: Hakkımızda
     hizmetler: Hizmetler
     projeler: Projeler
+    ornekler: Örnek Tasarımlar
     neden: Neden Biz
     surec: Süreç
     fiyatlar: Paketler
@@ -70,6 +73,8 @@ tr:
   gorseli: görseli
   ozellikler: Öne çıkan özellikler
   canli_link: Canlı link
+  ornek_ac: Örneği gezin
+  ornek_etiket: Örnek tasarım
   deste_onceki: Önceki proje
   deste_sonraki: Sonraki proje
   deste_kart: Proje
@@ -265,6 +270,7 @@ en:
     hakkimda: about
     hizmetler: services
     projeler: projects
+    ornekler: sample-designs
     neden: why-us
     surec: process
     yorumlar: reviews
@@ -275,6 +281,7 @@ en:
   ust:
     hizmetler: What we do
     projeler: Our work
+    ornekler: Ideas for you
     neden: The difference
     surec: How it works
     fiyatlar: Pricing
@@ -287,6 +294,7 @@ en:
     hakkimda: About
     hizmetler: Services
     projeler: Projects
+    ornekler: Sample Designs
     neden: Why Us
     surec: Process
     fiyatlar: Packages
@@ -315,6 +323,8 @@ en:
   gorseli: preview
   ozellikler: Key features
   canli_link: Live link
+  ornek_ac: Explore the sample
+  ornek_etiket: Sample design
   deste_onceki: Previous project
   deste_sonraki: Next project
   deste_kart: Project

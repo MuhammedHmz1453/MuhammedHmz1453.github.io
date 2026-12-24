@@ -5316,3 +5316,21 @@ body:has(.spot[data-hero]):not(:has(.site-header.is-scrolled)) .site-fon__cizgi 
 @media (max-width: 1023px) and (pointer: coarse) {
   html { touch-action: pan-x pan-y; }
 }
+
+/* ===== Örnek tasarımlar: solda yazı, sağda örneğin kendi renginde vitrin ===== */
+.ornekler { display: grid; gap: 24px; }
+.ornek { display: grid; overflow: hidden; border-radius: 32px; background: var(--k-kart); box-shadow: inset 0 0 0 1px var(--k-cizgi); }
+.ornek__metin { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(24px, 3.4vw, 44px); }
+.ornek__ust { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--muted); font-size: .9375rem; }
+.ornek__etiket { padding: 5px 12px; border-radius: 999px; background: rgba(214, 198, 165, .1); box-shadow: inset 0 0 0 1px rgba(214, 198, 165, .3); color: var(--bej-acik); font-size: .8125rem; font-weight: 600; }
+.ornek h3 { margin-top: 16px; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; color: #fff; }
+.ornek h3 + p { max-width: 44ch; margin-top: 10px; color: var(--muted); font-size: 1.0625rem; line-height: 1.55; }
+.ornek__ac { margin-top: 26px; }
+.ornek__gorsel { position: relative; display: block; min-height: 260px; padding: clamp(22px, 3.4vw, 44px) 0 0 clamp(22px, 3.4vw, 44px); background: var(--ornek); overflow: hidden; }
+.ornek__masa { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 16px 0 0 0; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .55); }
+.ornek__tel { position: absolute; right: clamp(16px, 2.4vw, 32px); bottom: -8%; width: clamp(92px, 22%, 150px); height: auto; border: 5px solid #0a0a0b; border-radius: 22px; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .7); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) { .ornek:hover .ornek__tel { transform: translateY(-14px); } }
+@media (min-width: 900px) { .ornek { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 460px; } }
+@media (max-width: 899px) { .ornek__gorsel { order: -1; aspect-ratio: 16 / 11; min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .ornek__tel { transition: none; } .ornek:hover .ornek__tel { transform: none; } }
+.section__head:has(+ .ornekler) .section__sub { text-wrap: balance; }

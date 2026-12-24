@@ -15,6 +15,12 @@ Web tasarım işinin tanıtım sitesi: Jekyll, Vercel'de yayında (`main` dalı)
   Sonuca bakıp değişiklikle birlikte yayına al.
 - Zemin, renk ya da logo değiştiyse kapak şablonunu da (`araclar/kapak.html`) aynı görünüme getir. Ana başlık değişince şablondaki başlığı güncelle; araç farklıysa hata verir.
 
+## Örnek tasarımlar
+
+- Hayali işletmeler için hazırlanan siteler `ornekler/<ad>/` klasöründe durur (kendi CSS, JS, yazı tipi ve görselleriyle) ve ana sayfada **Projeler'den ayrı** "Örnek tasarımlar" bölümünde görünür (`_data/ornekler.yml`, İngilizcesi `_data/en/ornekler.yml`).
+- Her örnekte üstte "Örnek tasarım, hayali işletme" şeridi ve `noindex` bulunur; gerçek müşteri gibi gösterilmez.
+- Örneğin görünümü değişince kart görsellerini yenile: `bundle exec jekyll build -q && node araclar/ornek-gorsel.js`
+
 ## Yazı dili
 
 - Türkçe yazılarda ziyaretçiye her zaman "siz" diye hitap et (size, siteniz, yazın). "Teklif al" gibi kısa düğme adları olduğu gibi kalır.
