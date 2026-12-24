@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <base href="/ornekler/perdah/"> <!-- adres sonda / olmadan yazılsa da dosyalar bulunur -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perdah Berber · Örnek tasarım</title>
+  <meta name="description" content="Karaca Design'ın hazırladığı örnek berber sitesi. Perdah hayali bir işletmedir.">
+  <!-- Hayali işletme: arama sonuçlarında gerçek bir berber gibi çıkmasın -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#c5281c">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="preload" href="yazi/alfa-slab-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="perdah.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="kopuk.js" defer></script>
+  <script src="perdah.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe atla</a>
+
+  <aside class="serit" aria-label="Örnek tasarım bilgisi">
+    <p><b>Örnek tasarım.</b> Perdah hayali bir işletmedir.</p>
+    <a href="/#ornekler">Karaca Design'a dön</a>
+  </aside>
+
+  <main id="icerik" tabindex="-1">
+    <!-- Giriş: ad köpükle yazılı, ziyaretçi usturayla alır (kopuk.js) -->
+    <section class="giris" aria-labelledby="ad" data-giris>
+      <header class="ust">
+        <p class="ust__tur">Erkek berberi<span>, Örnek Mahallesi</span></p>
+        <nav class="ust__menu" aria-label="Sayfa bölümleri">
+          <a href="#tarife">Tarife</a>
+          <a class="ust__ek" href="#numara">Kaç numara?</a>
+          <a class="ust__randevu" href="#randevu">Randevu alın</a>
+        </nav>
+      </header>
+
+      <div class="sahne" data-sahne>
+        <h1 class="ad" id="ad"><span class="gizli">Perdah Berber</span><span class="ad__yazi" aria-hidden="true"><span data-satir>Per</span><span data-satir>dah</span></span></h1>
+        <canvas class="kopuk" data-kopuk aria-hidden="true"></canvas>
+        <div class="alet alet--ustura" data-ustura aria-hidden="true"><img src="gorsel/ustura.webp" alt="" width="318" height="900" draggable="false"></div>
+        <div class="alet alet--firca" data-firca aria-hidden="true"><img src="gorsel/firca.webp" alt="" width="432" height="720" draggable="false"></div>
+      </div>
+
+      <div class="giris__alt">
+        <p class="soz" data-soz>Köpüğü siz alın, gerisini ustaya bırakın.</p>
+        <div class="tezgah" data-tezgah hidden>
+          <fieldset class="aletler"><legend class="gizli">Elinizdeki alet</legend>
+            <label><input type="radio" name="alet" value="ustura" checked><span><img src="gorsel/ustura-kucuk.webp" alt="" width="120" height="120">Ustura</span></label>
+            <label><input type="radio" name="alet" value="firca"><span><img src="gorsel/firca-kucuk.webp" alt="" width="120" height="120">Fırça</span></label>
+          </fieldset>
+          <button type="button" class="dugme dugme--ak" data-otomatik>Ustaya bırakın</button>
+          <p class="yuzde"><b data-yuzde>%0</b> tıraş oldu</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="direk" data-direk aria-hidden="true"><i></i></div>
+
+    <section class="tarife" id="tarife" aria-labelledby="tarife-baslik">
+      <div class="tarife__ust">
+        <h2 id="tarife-baslik">Tarife</h2>
+        <p>Ne yaptıracağınızı seçin. Süreyi ve tutarı toplar, randevunuza ekleriz.</p>
+      </div>
+      <ul class="liste">
+        <li class="is" data-is="sac" data-fiyat="400" data-dk="30">
+          <img src="gorsel/makine.webp" alt="Kırmızı saç kesme makinesi" width="480" height="480" loading="lazy">
+          <div><h3>Saç kesimi</h3><p>Makine ya da makasla. Ense ve kulak üstü usturayla temizlenir.</p></div>
+          <p class="is__deger"><b>400 TL</b><span>30 dakika</span></p>
+          <button type="button" class="ekle" data-ekle aria-pressed="false" aria-label="Ekle: Saç kesimi">Ekle</button>
+        </li>
+        <li class="is" data-is="perdah" data-fiyat="350" data-dk="25">
+          <img src="gorsel/firca-orta.webp" alt="Ucunda köpük olan tıraş fırçası" width="480" height="480" loading="lazy">
+          <div><h3>Köpüklü perdah</h3><p>Sıcak havlu, fırçayla köpük, iki geçiş ustura.</p></div>
+          <p class="is__deger"><b>350 TL</b><span>25 dakika</span></p>
+          <button type="button" class="ekle" data-ekle aria-pressed="false" aria-label="Ekle: Köpüklü perdah">Ekle</button>
+        </li>
+        <li class="is" data-is="sakal" data-fiyat="200" data-dk="15">
+          <img src="gorsel/ustura-orta.webp" alt="Fildişi saplı ustura" width="480" height="480" loading="lazy">
+          <div><h3>Sakal düzeltme</h3><p>Boyu makineyle, çizgisi usturayla.</p></div>
+          <p class="is__deger"><b>200 TL</b><span>15 dakika</span></p>
+          <button type="button" class="ekle" data-ekle aria-pressed="false" aria-label="Ekle: Sakal düzeltme">Ekle</button>
+        </li>
+        <li class="is" data-is="bakim" data-fiyat="250" data-dk="20">
+          <img src="gorsel/havlu.webp" alt="Rulo yapılmış beyaz ve kırmızı havlular" width="480" height="480" loading="lazy">
+          <div><h3>Sıcak havlu ve yüz bakımı</h3><p>Buhar, maske, kısa bir baş masajı.</p></div>
+          <p class="is__deger"><b>250 TL</b><span>20 dakika</span></p>
+          <button type="button" class="ekle" data-ekle aria-pressed="false" aria-label="Ekle: Sıcak havlu ve yüz bakımı">Ekle</button>
+        </li>
+        <li class="is is--ikram">
+          <img src="gorsel/kolonya.webp" alt="Limon etiketli kolonya şişesi" width="480" height="480" loading="lazy">
+          <div><h3>Limon kolonyası</h3><p>Her tıraşın sonunda.</p></div>
+          <p class="is__deger"><b>Bizden</b></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Ense aynası: makine numarasına göre saç boyu gerçek ölçüsüyle çizilir -->
+    <section class="numara" id="numara" aria-labelledby="numara-baslik">
+      <div class="ayna">
+        <canvas data-kafa role="img" aria-label="Arkadan görünen saç, seçtiğiniz numaralara göre çizilir"></canvas>
+      </div>
+      <div class="numara__yazi">
+        <h2 id="numara-baslik">Kaç numara?</h2>
+        <p>Koltuğa oturmadan görün. Saç boyu milimetresine göre çizilir.</p>
+        <div class="ayarlar" data-ayarlar hidden>
+          <div class="ayar"><label for="ust">Üstler</label><output for="ust" data-ust-yazi></output><input id="ust" type="range" min="1" max="10" step="1" value="9" data-ust></div>
+          <div class="ayar"><label for="yan">Yanlar</label><output for="yan" data-yan-yazi></output><input id="yan" type="range" min="0" max="8" step="1" value="1" data-yan></div>
+          <div class="hazir" role="group" aria-label="Hazır kesimler">
+            <button type="button" data-hazir="2,2">Tek numara</button>
+            <button type="button" data-hazir="5,0">Sıfır geçiş</button>
+            <button type="button" data-hazir="9,3">Klasik</button>
+            <button type="button" data-hazir="10,6">Uzunca</button>
+          </div>
+          <p class="deyis">Ustaya şöyle deyin: <b data-deyis></b></p>
+          <button type="button" class="dugme dugme--ak" data-kesim>Bu kesimi randevuya ekleyin</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="randevu" id="randevu" aria-labelledby="randevu-baslik">
+      <div class="randevu__koltuk"><img src="gorsel/koltuk.webp" alt="Kırmızı deri, krom kollu berber koltuğu" width="713" height="1100" loading="lazy"></div>
+      <div class="randevu__sag">
+        <h2 id="randevu-baslik">Koltuğunuz hazır</h2>
+        <div class="fis" data-fis></div>
+        <form data-form onsubmit="return false">
+          <fieldset><legend>Gün</legend><div class="gunler" data-gunler></div></fieldset>
+          <fieldset><legend>Usta ve saat</legend><div class="ustalar" data-ustalar></div></fieldset>
+          <button class="dugme dugme--genis" type="submit">Randevu alın</button>
+          <p class="not" role="status" data-not></p>
+        </form>
+        <p class="yer">Örnek Mahallesi, Makas Sokak No: 5. Pazar kapalıyız, diğer günler 09.00 – 20.00.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <h2>İşletmenize özel böyle bir site ister misiniz?</h2>
+    <p>Bu sayfa Karaca Design'ın örnek çalışmasıdır. Renkleri, tarifeyi ve yazıları size göre baştan hazırlarız.</p>
+    <a class="dugme dugme--ak" href="/#iletisim">Ücretsiz teklif alın</a>
+  </footer>
+  <p class="gizli" role="status" aria-live="polite" data-duyuru></p>
+</body>
+</html>

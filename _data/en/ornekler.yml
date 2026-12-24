@@ -25,3 +25,11 @@ liste:
       - Price per person and total
       - Meat-free and gluten-free menu filters
       - Table booking by day and hour
+  - ad: Perdah
+    tur: Barber shop (site in Turkish)
+    aciklama: The shop's name is written in shaving foam and visitors shave it off with a razor. A mirror shows how each clipper number will look.
+    ozellikler:
+      - 3D foam, razor and brush
+      - Haircut preview by clipper number
+      - Price list that adds up time and total
+      - Free times for each barber

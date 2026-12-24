@@ -37,3 +37,15 @@ liste:
     renk: '#34102f'
     gorsel: /assets/uploads/ornek-sini.webp
     gorsel_mobil: /assets/uploads/ornek-sini-mobil.webp
+  - ad: Perdah
+    tur: Berber
+    aciklama: Dükkânın adı tıraş köpüğüyle yazılı, ziyaretçi usturayla kendisi tıraş eder. Aynada saçın kaç numara duracağını görür.
+    ozellikler:
+      - Üç boyutlu köpük, ustura ve fırça
+      - Makine numarasına göre saç denemesi
+      - Süre ve tutar toplayan tarife
+      - Ustalara göre boş saatler
+    link: /ornekler/perdah/
+    renk: '#c5281c'
+    gorsel: /assets/uploads/ornek-perdah.webp
+    gorsel_mobil: /assets/uploads/ornek-perdah-mobil.webp
