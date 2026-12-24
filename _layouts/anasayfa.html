@@ -103,6 +103,9 @@
       <nav class="mnav" id="ana-menu" aria-label="{{ t.ana_menu }}">
         <a class="mnav__link" href="#{{ t.id.hizmetler }}">{{ t.menu.hizmetler }}</a>
         <a class="mnav__link" href="#{{ t.id.projeler }}">{{ t.menu.projeler }}</a>
+        {%- if site.data.ornekler.liste.size > 0 %}
+        <a class="mnav__link mnav__link--ornek" href="#{{ t.id.ornekler }}"><span class="mnav__uzun">{{ t.menu.ornekler }}</span><span class="mnav__kisa">{{ t.menu.ornekler_kisa }}</span></a>
+        {%- endif %}
         {%- if nd.liste.size > 0 %}
         <a class="mnav__link" href="#{{ t.id.neden }}">{{ t.menu.neden }}</a>
         {%- endif %}

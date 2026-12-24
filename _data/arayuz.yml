@@ -45,6 +45,7 @@ tr:
     hizmetler: Hizmetler
     projeler: Projeler
     ornekler: Örnek Tasarımlar
+    ornekler_kisa: Örnekler
     neden: Neden Biz
     surec: Süreç
     fiyatlar: Paketler
@@ -295,6 +296,7 @@ en:
     hizmetler: Services
     projeler: Projects
     ornekler: Sample Designs
+    ornekler_kisa: Samples
     neden: Why Us
     surec: Process
     fiyatlar: Packages
