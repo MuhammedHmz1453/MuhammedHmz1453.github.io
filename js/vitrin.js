@@ -10,12 +10,12 @@
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
   const spot = kok.closest('.spot');
   const girdi = $('[data-vt-ad]'), dugmeler = $$('[data-vt-tur]'), adres = $('[data-vt-adres]'), gorsel = $('[data-vt-gorsel]');
-  const RENK = ['#f6adbf', '#a9cde2', '#f4b41f'];
+  const RENK = ['#f6adbf', '#a9cde2', '#c5281c', '#f4b41f'], KUAFOR = 1, BERBER = 2; // sıra: kafe, kuaför, berber, restoran
   let tur = 0, ad = '', secildi = false;
 
   // ---------- adı kutusuna sığdır ----------
   const olcer = document.createElement('canvas').getContext('2d');
-  const YAZI = { kafe: { f: '400 100px "Vitrin Kafe"', ara: 0, satir: .92, en: 1.5 }, restoran: { f: '400 100px "Vitrin Restoran"', ara: -.035, satir: 1.06, en: 1.4 }, kuafor: { f: '800 100px "Vitrin Kuafor"', ara: -.04, satir: .96, en: 1.5 } };
+  const YAZI = { kafe: { f: '400 100px "Vitrin Kafe"', ara: 0, satir: .92, en: 1.5 }, restoran: { f: '400 100px "Vitrin Restoran"', ara: -.035, satir: 1.06, en: 1.4 }, kuafor: { f: '800 100px "Vitrin Kuafor"', ara: -.04, satir: .96, en: 1.5 }, berber: { f: '400 100px "Vitrin Berber"', ara: 0, satir: 1, en: 1 } };
   const genislik = (m, y) => { olcer.font = y.f; return olcer.measureText(m).width / 100 + y.ara * m.length; };
   // Kelimeleri en çok 3 satıra bölmenin en büyük punto veren yolunu bulur
   function sigdir(metin, y, W, H) {
@@ -88,14 +88,76 @@
     }
   }
 
+  // ---------- berber: ad tıraş köpüğüyle yazılır, ustura üstünden geçer ----------
+  // Perdah örneğindeki köpüğün hafif hâli: kabartı bir kez hesaplanıp resme çevrilir, ustura yalnızca bir bandı açar.
+  class Kopuk {
+    constructor(tuval) { this.t = tuval; this.c = tuval.getContext('2d'); this.yer = 0; this.hedef = .47; this.anahtar = ''; }
+    hazirla(metin, dik, ufak) {
+      const W = this.t.clientWidth, H = this.t.clientHeight; if (!W || !H) return;
+      if (!this.ustura) { this.ustura = new Image(); this.ustura.onload = () => this.ciz(); this.ustura.src = this.t.dataset.ustura; }
+      const y = YAZI.berber, d = Math.min(2, devicePixelRatio || 1), anahtar = [metin, W, H, d, document.fonts ? document.fonts.check(y.f, metin) : 1].join('|');
+      if (anahtar === this.anahtar) return; this.anahtar = anahtar;
+      const [u0, u1] = dik ? (H < W * 1.3 ? [.17, .70] : [.13, .40]) : ufak ? [.22, .92] : [.15, .79];
+      const s = sigdir(metin, y, W * (dik ? .88 : .76), H * (u1 - u0)), p = s.p, n = s.satirlar.length, ox = W * (dik ? .5 : .445), tepe = H * (u0 + u1) / 2 - n * p * y.satir / 2 + p * .86;
+      const bos = (w, h) => { const k = document.createElement('canvas'); k.width = Math.max(1, Math.round(w)); k.height = Math.max(1, Math.round(h)); return k; };
+      const harf = bos(W * d, H * d), hc = harf.getContext('2d'); hc.scale(d, d); hc.font = y.f.replace('100px', `${p}px`); hc.textAlign = 'center'; hc.fillStyle = '#160c0c';
+      s.satirlar.forEach((m, i) => hc.fillText(m, ox, tepe + i * p * y.satir));
+      const en = genislik(s.satirlar[0], y) * p;
+      Object.assign(this, { W, H, d, p, harf, x0: ox - en / 2 - p * .06, x1: ox + en / 2 + p * .1, by: tepe - p * .36 }); this.t.width = harf.width; this.t.height = harf.height;
+
+      // kabartı: harfin içine sık topaklar, komşusuyla kaynaşır
+      const o = Math.min(1.4, d, 820 / W), G = Math.round(W * o), K = Math.round(H * o), e = p * o, kc = bos(G, K).getContext('2d', { willReadFrequently: true });
+      kc.drawImage(harf, 0, 0, G, K); const g = kc.getImageData(0, 0, G, K).data, maske = new Float32Array(G * K); for (let i = 0; i < maske.length; i++) maske[i] = g[i * 4 + 3] / 255;
+      const bul = (a, r) => { const b = new Float32Array(a.length); for (let t = 0; t < 2; t++) { for (let q = 0; q < K; q++) { let z = 0; const i = q * G; for (let x = 0; x < G + r; x++) { if (x < G) z += a[i + x]; if (x > 2 * r) z -= a[i + x - 2 * r - 1]; if (x >= r) b[i + x - r] = z / (2 * r + 1); } } for (let x = 0; x < G; x++) { let z = 0; for (let q = 0; q < K + r; q++) { if (q < K) z += b[q * G + x]; if (q > 2 * r) z -= b[(q - 2 * r - 1) * G + x]; if (q >= r) a[(q - r) * G + x] = z / (2 * r + 1); } } } return a; };
+      const kb = bul(maske.slice(), Math.max(1, Math.round(e * .013))), gen = bul(maske.slice(), Math.max(1, Math.round(e * .035))), h = new Float32Array(G * K), kay = e * .05, UST = e * .11;
+      const puf = (cx, cy, r, yk) => { for (let q = Math.max(0, Math.ceil(cy - r)); q <= Math.min(K - 1, cy + r); q++) for (let x = Math.max(0, Math.ceil(cx - r)); x <= Math.min(G - 1, cx + r); x++) { const u = ((x - cx) ** 2 + (q - cy) ** 2) / (r * r); if (u >= 1) continue; const v = yk * Math.sqrt(1 - u), i = q * G + x, z = h[i], f = Math.max(0, kay - Math.abs(v - z)); h[i] = Math.min(Math.max(z, UST), Math.max(v, z) + (z ? f * f / kay * .25 : 0)); } };
+      let to = 7; const ra = () => (to = (to * 16807) % 2147483647) / 2147483647, ad = Math.max(1.5, e * .046);
+      for (let q = ad / 2; q < K; q += ad) for (let x = ad / 2; x < G; x += ad) { const a = x + (ra() - .5) * ad * 1.2, b = q + (ra() - .5) * ad * 1.2, bu = ra(); if (kb[Math.max(0, Math.min(K - 1, Math.round(b))) * G + Math.max(0, Math.min(G - 1, Math.round(a)))] > .6) puf(a, b, e * (.036 + .044 * bu), e * (.038 + .036 * bu)); }
+      for (let i = 0; i < h.length; i += 2) if (maske[i] > .3 && h[i] < e * .012) puf(i % G, Math.floor(i / G), e * .024, e * .034); // açıkta kalan köşeler
+      bul(h, Math.max(1, Math.round(e * .0045)));
+      for (let i = 0; i < h.length; i++) { const a = Math.max(0, Math.min(1, (gen[i] - .22) / .7)); h[i] = Math.max(0, h[i] * .86 - e * .01) + a * a * (3 - 2 * a) * e * .04; }
+      // ışık: sol üstten; gölgeler hafif mor
+      const im = kc.createImageData(G, K), v = im.data;
+      for (let q = 0; q < K; q++) for (let x = 0; x < G; x++) {
+        const i = q * G + x, z = h[i]; if (z < e * .004) continue;
+        const dx = (h[x ? i - 1 : i] - h[x < G - 1 ? i + 1 : i]) * .5, dy = (h[q ? i - G : i] - h[q < K - 1 ? i + G : i]) * .5, l = Math.sqrt(1 + dx * dx + dy * dy);
+        let t = ((-.498 * dx - .632 * dy + .594) / l + .32) / 1.32; t = Math.max(0, Math.min(1, (t - .1) / .82)); t = t * t * (3 - 2 * t); t += (ra() - .5) * .05;
+        v[i * 4] = 153 + 102 * t; v[i * 4 + 1] = 128 + 127 * t; v[i * 4 + 2] = 143 + 112 * t; v[i * 4 + 3] = 255 * Math.min(1, (z - e * .004) / (e * .012));
+      }
+      kc.putImageData(im, 0, 0); this.kopuk = kc.canvas; this.ara = bos(harf.width, harf.height);
+    }
+    ciz() {
+      const { c, d, W, H, p } = this; if (!this.kopuk) return;
+      const B = p * .36, x = this.x0 + (this.x1 - this.x0) * this.yer, a = this.ara.getContext('2d');
+      a.setTransform(d, 0, 0, d, 0, 0); a.globalCompositeOperation = 'copy'; a.drawImage(this.kopuk, 0, 0, W, H);
+      a.globalCompositeOperation = 'destination-out'; a.beginPath(); a.moveTo(0, this.by - B / 2);
+      for (let q = 0; q <= 1; q += .04) a.lineTo(x * q, this.by - B / 2 + Math.sin(q * 11) * p * .006);
+      for (let q = 1; q >= 0; q -= .04) a.lineTo(x * q, this.by + B / 2 + Math.sin(q * 9 + 1) * p * .006); a.fill();
+      // usturanın önüne yığılan köpük
+      a.globalCompositeOperation = 'source-over'; const yk = Math.min(1, this.yer * 5) * p;
+      for (let i = 0; i < 7 && yk; i++) { const q = i / 6, r = yk * (.028 + .02 * Math.sin(q * Math.PI) + .008 * Math.sin(i * 2.4)), yy = this.by - B * .44 + B * .88 * q, xx = x + r * .5, g = a.createRadialGradient(xx - r * .35, yy - r * .4, r * .1, xx, yy, r); g.addColorStop(0, '#fff'); g.addColorStop(.6, '#f6f1f4'); g.addColorStop(1, '#cdbcc6'); a.fillStyle = g; a.beginPath(); a.arc(xx, yy, r, 0, 7); a.fill(); }
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.t.width, this.t.height); c.drawImage(this.harf, 0, 0);
+      c.save(); c.shadowColor = 'rgba(60, 4, 0, .5)'; c.shadowOffsetX = p * .022 * d; c.shadowOffsetY = p * .032 * d; c.shadowBlur = p * .035 * d; c.drawImage(this.ara, 0, 0); c.restore();
+      const u = this.ustura; if (!u || !u.naturalWidth) return;
+      const uh = B / .4042, uw = uh * u.naturalWidth / u.naturalHeight; c.save(); c.setTransform(-d, 0, 0, d, (x + p * .01) * d, (this.by - B / 2 - uh * .0047) * d);
+      c.shadowColor = 'rgba(60, 4, 0, .45)'; c.shadowOffsetX = p * .03 * d; c.shadowOffsetY = p * .05 * d; c.shadowBlur = p * .05 * d; c.drawImage(u, 0, 0, uw, uh); c.restore();
+    }
+    adim() { const f = this.hedef - this.yer; this.yer += Math.sign(f) * Math.min(Math.abs(f), Math.max(.0015, Math.abs(f) * .075)); return Math.abs(f) > .002; } // yerine varınca durur
+  }
+
   // ---------- ekranlar: tarayıcı ve telefon ----------
-  const ekranlar = $$('[data-vt-ekran]').map((el) => ({ el, siteler: $$('[data-vs]', el), sac: new Sac($('[data-vs-sac]', el)) }));
+  const ekranlar = $$('[data-vt-ekran]').map((el) => ({ el, siteler: $$('[data-vs]', el), sac: new Sac($('[data-vs-sac]', el)), kopuk: new Kopuk($('[data-vs-kopuk]', el)) }));
+  let yaziliyor = false;
   const isim = () => ad || TUR[tur].ornek;
   function adYaz(e, site) {
     const el = $('[data-vs-ad]', site), W = e.el.clientWidth, H = e.el.clientHeight; if (!W) return;
     const tip = site.dataset.vs, dik = H > W, ufak = !dik && W <= 480, m = isim(); // ufak: telefondaki yatık pencere
     $('[data-vs-logo]', site).textContent = m;
     if (tip === 'kuafor') { e.sac.hazirla(m, dik); e.sac.ciz(0); return; }
+    if (tip === 'berber') {
+      clearTimeout(e.bekle); if (yaziliyor) { e.bekle = setTimeout(() => { if (tur === BERBER) adYaz(e, site); }, 120); return; } // yavaş telefonda yazma takılmasın
+      e.kopuk.hazirla(m, dik, ufak); if (durdu()) e.kopuk.yer = e.kopuk.hedef; e.kopuk.ciz(); return;
+    }
     if (tip === 'kafe') { el.cizim ||= el.firstElementChild; if (!ad) { if (el.firstElementChild !== el.cizim) el.replaceChildren(el.cizim); el.style.fontSize = ''; return; } }
     const y = YAZI[tip], yazi = tip === 'restoran' ? kucuk(m) : m;
     const s = ufak ? sigdir(yazi, y, W * (tip === 'kafe' ? .5 : .46), (H - W * .1) * .74) : tip === 'kafe' ? sigdir(yazi, y, W * (dik ? .88 : .84), H * (dik ? (H < W * 1.3 ? .235 : .25) : .37)) : sigdir(yazi, y, W * (dik ? .88 : .43), H * (dik ? .22 : .44));
@@ -121,11 +183,12 @@
   function turSec(i, sessiz) {
     const eski = tur; tur = i;
     dugmeler.forEach((d, k) => d.setAttribute('aria-pressed', String(k === i)));
-    kok.style.setProperty('--vt-renk', RENK[i]);
+    kok.style.setProperty('--vt-renk', RENK[i]); kok.style.setProperty('--vt-yazi', i === BERBER ? '#fff' : '#17100c');
     ekranlar.forEach((e) => {
       resimler(e.siteler[i]);
       e.siteler.forEach((s, k) => { s.classList.toggle('is-eski', k === eski && eski !== i); s.classList.toggle('is-aktif', k === i); if (eski !== i) s.classList.remove('is-ilk'); });
-      if (i === 1 && eski !== 1 && !azHareket.matches) e.sac.uz = .15;
+      if (i === KUAFOR && eski !== i && !azHareket.matches) e.sac.uz = .15;
+      if (i === BERBER && eski !== i) { e.kopuk.yer = 0; e.kopuk.hedef = .47; }
     });
     clearTimeout(eskiZaman); eskiZaman = setTimeout(() => $$('.is-eski').forEach((s) => s.classList.remove('is-eski')), 950);
     const g = $('[data-vt-gezin]'); g.setAttribute('href', TUR[i].link); g.firstElementChild.textContent = TUR[i].gezin;
@@ -134,16 +197,24 @@
   let duyuruZaman = 0;
   const duyur = () => { clearTimeout(duyuruZaman); duyuruZaman = setTimeout(() => { $('[data-vt-durum]').textContent = V.durum.replace('{ad}', isim()).replace('{tur}', TUR[tur].ad); }, 700); };
 
-  // ---------- hareket: yalnızca görünürken ve kuaför açıkken çizilir ----------
+  // ---------- hareket: yalnızca görünürken çizilir; saç hep, ustura yerine varana kadar ----------
   const durdu = () => document.hidden || azHareket.matches || spot.classList.contains('is-durdu') || spot.classList.contains('is-elle-durdu');
   let calisiyor = false, sonKare = 0;
   function kare(z) {
-    if (tur !== 1 || durdu()) { calisiyor = false; if (tur === 1) ekranlar.forEach((e) => { e.sac.uz = 1; if (e.el.clientWidth) e.sac.ciz(z / 1000); }); return; }
+    if (tur === BERBER && !durdu()) {
+      if (z - sonKare < 30) { requestAnimationFrame(kare); return; } sonKare = z; let suruyor = false;
+      ekranlar.forEach((e) => { if (e.el.clientWidth && e.kopuk.adim()) { e.kopuk.ciz(); suruyor = true; } });
+      if (suruyor) requestAnimationFrame(kare); else calisiyor = false; return;
+    }
+    if (tur !== KUAFOR || durdu()) { calisiyor = false; if (tur === KUAFOR) ekranlar.forEach((e) => { e.sac.uz = 1; if (e.el.clientWidth) e.sac.ciz(z / 1000); }); return; }
     requestAnimationFrame(kare); if (z - sonKare < 30) return; // saniyede ~30 kare yeter
     sonKare = z; ekranlar.forEach((e) => { if (!e.el.clientWidth) return; e.sac.uz += (1 - e.sac.uz) * .1; e.sac.ruzgar *= .93; e.sac.ciz(z / 1000); });
   }
-  function calistir() { if (tur === 1 && !calisiyor) { calisiyor = true; requestAnimationFrame(kare); } }
-  $('.vt__sahne').addEventListener('pointermove', (e) => { if (tur === 1) ekranlar.forEach((x) => { x.sac.ruzgar = Math.max(-1, Math.min(1, x.sac.ruzgar + e.movementX * .006)); }); });
+  function calistir() { if ((tur === KUAFOR || (tur === BERBER && !durdu())) && !calisiyor) { calisiyor = true; requestAnimationFrame(kare); } }
+  $('.vt__sahne').addEventListener('pointermove', (e) => { 
+    if (tur === KUAFOR) ekranlar.forEach((x) => { x.sac.ruzgar = Math.max(-1, Math.min(1, x.sac.ruzgar + e.movementX * .006)); });
+    if (tur === BERBER) { const r = ekranlar[0].el.getBoundingClientRect(), o = Math.max(0, Math.min(1, ((e.clientX - r.left) / r.width - .07) / .86)); ekranlar.forEach((x) => { x.kopuk.hedef = o; }); calistir(); } // ustura fareyi izler
+  });
 
   // ---------- kendiliğinden geçiş ----------
   const SURE = 5500; let zaman = 0;
@@ -154,8 +225,8 @@
   girdi.addEventListener('blur', () => kok.classList.remove('is-yaziyor'));
   girdi.addEventListener('input', () => {
     ad = girdi.value.replace(/\s+/g, ' ').trim(); if (ad) ad = buyuk(ad[0]) + ad.slice(1);
-    if (tur === 1 && !azHareket.matches) ekranlar.forEach((e) => { e.sac.uz = Math.min(e.sac.uz, .82); });
-    yaz(); duyur(); calistir();
+    if (tur === KUAFOR && !azHareket.matches) ekranlar.forEach((e) => { e.sac.uz = Math.min(e.sac.uz, .82); });
+    yaziliyor = true; yaz(); yaziliyor = false; duyur(); calistir();
   });
   $('[data-vt-form]').addEventListener('submit', (e) => { e.preventDefault(); girdi.blur(); });
   dugmeler.forEach((d, i) => d.addEventListener('click', () => { sec(); if (i !== tur) turSec(i); }));
@@ -184,7 +255,7 @@
   let genis = 0;
   new ResizeObserver(() => { const w = ekranlar[0].el.clientWidth; const h = ekranlar[0].el.clientHeight; if (w + h * 1e4 !== genis) { genis = w + h * 1e4; yaz(); calistir(); } }).observe(ekranlar[0].el);
   if (document.fonts) document.fonts.addEventListener('loadingdone', () => { yaz(); calistir(); });
-  const yaziTipleri = () => { if (document.fonts) ['400 20px "Vitrin Kafe"', '400 20px "Vitrin Restoran"', '800 20px "Vitrin Kuafor"'].forEach((f) => document.fonts.load(f, 'aış').catch(() => {})); };
+  const yaziTipleri = () => { if (document.fonts) ['400 20px "Vitrin Kafe"', '400 20px "Vitrin Restoran"', '400 20px "Vitrin Berber"', '800 20px "Vitrin Kuafor"'].forEach((f) => document.fonts.load(f, 'aış').catch(() => {})); };
   const sonra = () => setTimeout(() => {
     resimler(kok); // öbür türlerin görselleri ve yazı tipleri sayfa açıldıktan sonra
     yaziTipleri();

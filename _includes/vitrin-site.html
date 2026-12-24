@@ -1,5 +1,5 @@
 {%- comment -%}
-  Girişteki canlı vitrinin içindeki üç küçük site (kafe, kuaför, restoran). Tarayıcı ve telefon için birer kez çağrılır.
+  Girişteki canlı vitrinin içindeki dört küçük site (kafe, kuaför, berber, restoran). Tarayıcı ve telefon için birer kez çağrılır.
   Yerleşim ekranın biçimine göre değişir (css/vitrin.css, @container). Adı js/vitrin.js yazar ve sığdırır.
   ilk: açılışta görünen sitenin görseli hemen yüklensin mi
 {%- endcomment -%}
@@ -19,10 +19,17 @@
   <p class="vs__yazi">{{ v.turler[1].yazi }}</p>
   <span class="vs__dugme">{{ v.turler[1].dugme }}</span>
 </div>
-<div class="vs vs--restoran" data-vs="restoran">
+<div class="vs vs--berber" data-vs="berber">
   <div class="vs__ust"><b data-vs-logo>{{ v.turler[2].ornek }}</b><span class="vs__menu">{% for m in v.turler[2].menu %}<i>{{ m }}</i>{% endfor %}</span><em>{{ v.turler[2].dugme }}</em></div>
-  <p class="vs__ad" data-vs-ad>{{ v.turler[2].ornek }}</p>
-  <div class="vs__sini"><img data-srcset="{{ '/assets/vitrin/sini-420.webp' | relative_url }} 420w, {{ '/assets/vitrin/sini.webp' | relative_url }} 900w" sizes="{% if include.ilk %}(min-width: 1024px) 480px, (min-width: 640px) 46vw, 66vw{% else %}170px{% endif %}" data-src="{{ '/assets/vitrin/sini.webp' | relative_url }}" alt="" width="900" height="900" decoding="async"></div>
+  <canvas class="vs__kopuk" data-vs-kopuk data-ustura="{{ '/assets/vitrin/ustura.webp' | relative_url }}"></canvas>
+  <img class="vs__firca" data-src="{{ '/assets/vitrin/firca.webp' | relative_url }}" alt="" width="264" height="440" decoding="async">
   <p class="vs__yazi">{{ v.turler[2].yazi }}</p>
   <span class="vs__dugme">{{ v.turler[2].dugme }}</span>
+</div>
+<div class="vs vs--restoran" data-vs="restoran">
+  <div class="vs__ust"><b data-vs-logo>{{ v.turler[3].ornek }}</b><span class="vs__menu">{% for m in v.turler[3].menu %}<i>{{ m }}</i>{% endfor %}</span><em>{{ v.turler[3].dugme }}</em></div>
+  <p class="vs__ad" data-vs-ad>{{ v.turler[3].ornek }}</p>
+  <div class="vs__sini"><img data-srcset="{{ '/assets/vitrin/sini-420.webp' | relative_url }} 420w, {{ '/assets/vitrin/sini.webp' | relative_url }} 900w" sizes="{% if include.ilk %}(min-width: 1024px) 480px, (min-width: 640px) 46vw, 66vw{% else %}170px{% endif %}" data-src="{{ '/assets/vitrin/sini.webp' | relative_url }}" alt="" width="900" height="900" decoding="async"></div>
+  <p class="vs__yazi">{{ v.turler[3].yazi }}</p>
+  <span class="vs__dugme">{{ v.turler[3].dugme }}</span>
 </div>
