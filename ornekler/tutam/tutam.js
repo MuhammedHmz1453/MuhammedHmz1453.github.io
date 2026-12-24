@@ -99,7 +99,7 @@
     tuval.width = Math.round(W * d); tuval.height = Math.round(H * d);
     ustTuval.width = tuval.width; ustTuval.height = tuval.height;
     if (c) c.setTransform(d, 0, 0, d, 0, 0);
-    const kenar = Math.max(18, Math.min(52, W * .024));
+    const kenar = Math.max(18, Math.min(52, W * .034));
     const enBirim = 5.82;
     ustY = $('.ust').offsetHeight + Math.min(22, H * .018);
     const altY = ayar.offsetTop - 64;
