@@ -1,0 +1,28 @@
+{%- comment -%}
+  Girişteki canlı vitrinin içindeki üç küçük site (kafe, kuaför, restoran). Tarayıcı ve telefon için birer kez çağrılır.
+  Yerleşim ekranın biçimine göre değişir (css/vitrin.css, @container). Adı js/vitrin.js yazar ve sığdırır.
+  ilk: açılışta görünen sitenin görseli hemen yüklensin mi
+{%- endcomment -%}
+{%- assign v = include.v -%}
+<div class="vs vs--kafe is-aktif is-ilk" data-vs="kafe">
+  <div class="vs__ust"><b data-vs-logo>{{ v.turler[0].ornek }}</b><span class="vs__menu">{% for m in v.turler[0].menu %}<i>{{ m }}</i>{% endfor %}</span><em>{{ v.turler[0].dugme }}</em></div>
+  {%- comment %} "Kıvrım" çizim olarak durur: ilk açılış yazı tipini beklemez. Ad yazılınca gerçek yazıya döner. {% endcomment %}
+  <p class="vs__ad" data-vs-ad><svg class="vs__ad-cizim" viewBox="0 -896 2932 920" aria-hidden="true"><path d="M254 -451 404 -663Q444 -720 491 -728Q538 -735 576 -705Q601 -686 609 -654Q617 -622 604 -586Q591 -550 552 -518L385 -383V-362Q417 -362 460 -354Q503 -346 538 -318Q566 -297 586 -270Q607 -243 619 -204Q631 -164 631 -104Q631 -55 604 -26Q578 4 526 4Q474 4 446 -26Q419 -55 419 -104Q419 -159 402 -192Q384 -224 355 -239Q326 -254 292 -254H243V-97Q243 -54 214 -26Q184 2 138 2Q92 2 62 -26Q33 -54 33 -97V-626Q33 -670 62 -700Q91 -730 138 -730Q188 -730 216 -700Q243 -671 243 -628V-453ZM761 0Q714 0 691 -26Q668 -52 668 -91V-433Q668 -476 691 -501Q714 -526 761 -526Q808 -526 832 -501Q855 -476 855 -435V-91Q855 -52 830 -26Q806 0 761 0ZM1164 0Q1099 0 1053 -38Q1007 -76 977 -164L898 -392Q882 -437 898 -475Q915 -513 960 -523Q1000 -532 1030 -515Q1061 -498 1074 -458L1152 -229Q1166 -189 1186 -170Q1207 -151 1237 -161Q1265 -172 1268 -198Q1270 -223 1256 -257Q1244 -288 1224 -310Q1204 -332 1188 -356Q1172 -380 1172 -416Q1172 -468 1206 -498Q1239 -527 1294 -525Q1341 -524 1371 -492Q1401 -460 1401 -411Q1401 -384 1392 -353Q1383 -322 1372 -288L1332 -162Q1316 -112 1296 -76Q1277 -39 1246 -20Q1216 0 1164 0ZM1540 0Q1493 0 1467 -27Q1441 -54 1441 -95V-423Q1441 -466 1467 -494Q1493 -523 1540 -523Q1587 -523 1612 -494Q1637 -466 1637 -425V-404H1656Q1660 -457 1696 -491Q1732 -525 1781 -525Q1830 -525 1858 -495Q1887 -465 1887 -415Q1887 -368 1860 -337Q1833 -306 1791 -306Q1756 -306 1732 -322Q1709 -339 1698 -361Q1666 -365 1652 -354Q1637 -344 1637 -313V-95Q1637 -54 1612 -27Q1587 0 1540 0ZM2012 0Q1965 0 1942 -26Q1919 -52 1919 -91V-433Q1919 -476 1942 -501Q1965 -526 2012 -526Q2059 -526 2082 -501Q2106 -476 2106 -435V-91Q2106 -52 2082 -26Q2057 0 2012 0ZM2249 0Q2204 0 2178 -26Q2151 -53 2151 -92V-423Q2151 -465 2176 -494Q2202 -523 2249 -523Q2295 -523 2318 -494Q2341 -465 2341 -421V-371H2359Q2359 -456 2395 -490Q2431 -523 2484 -523Q2552 -523 2584 -481Q2616 -439 2616 -371H2634Q2634 -428 2653 -461Q2672 -494 2702 -508Q2731 -523 2763 -523Q2828 -523 2858 -492Q2889 -461 2898 -409Q2907 -357 2907 -292V-92Q2907 -53 2880 -26Q2854 0 2810 0Q2766 0 2739 -26Q2712 -53 2712 -92V-269Q2712 -305 2703 -325Q2694 -345 2667 -345Q2638 -345 2630 -323Q2621 -301 2621 -267V-92Q2621 -53 2596 -26Q2571 0 2527 0Q2482 0 2456 -26Q2429 -53 2429 -92V-269Q2429 -305 2420 -325Q2411 -345 2385 -345Q2356 -345 2348 -323Q2341 -301 2341 -267V-92Q2341 -53 2317 -26Q2293 0 2249 0Z"/></svg></p>
+  <div class="vs__corek"><img {% if include.ilk %}src="{{ '/assets/vitrin/corek.webp' | relative_url }}" srcset="{{ '/assets/vitrin/corek-360.webp' | relative_url }} 360w, {{ '/assets/vitrin/corek.webp' | relative_url }} 640w" sizes="(min-width: 1024px) 270px, (min-width: 640px) 25vw, 45vw" fetchpriority="high"{% else %}data-src="{{ '/assets/vitrin/corek-360.webp' | relative_url }}"{% endif %} alt="" width="640" height="640" decoding="async"></div>
+  <img class="vs__fistik vs__fistik--1" data-src="{{ '/assets/vitrin/fistik.webp' | relative_url }}" alt="" width="130" height="130"><img class="vs__fistik vs__fistik--2" data-src="{{ '/assets/vitrin/fistik.webp' | relative_url }}" alt="" width="130" height="130"><img class="vs__fistik vs__fistik--3" data-src="{{ '/assets/vitrin/fistik.webp' | relative_url }}" alt="" width="130" height="130">
+  <p class="vs__yazi">{{ v.turler[0].yazi }}</p>
+  <span class="vs__dugme">{{ v.turler[0].dugme }}</span>
+</div>
+<div class="vs vs--kuafor" data-vs="kuafor">
+  <div class="vs__ust"><b data-vs-logo>{{ v.turler[1].ornek }}</b><span class="vs__menu">{% for m in v.turler[1].menu %}<i>{{ m }}</i>{% endfor %}</span><em>{{ v.turler[1].dugme }}</em></div>
+  <canvas class="vs__sac" data-vs-sac></canvas>
+  <p class="vs__yazi">{{ v.turler[1].yazi }}</p>
+  <span class="vs__dugme">{{ v.turler[1].dugme }}</span>
+</div>
+<div class="vs vs--restoran" data-vs="restoran">
+  <div class="vs__ust"><b data-vs-logo>{{ v.turler[2].ornek }}</b><span class="vs__menu">{% for m in v.turler[2].menu %}<i>{{ m }}</i>{% endfor %}</span><em>{{ v.turler[2].dugme }}</em></div>
+  <p class="vs__ad" data-vs-ad>{{ v.turler[2].ornek }}</p>
+  <div class="vs__sini"><img data-srcset="{{ '/assets/vitrin/sini-420.webp' | relative_url }} 420w, {{ '/assets/vitrin/sini.webp' | relative_url }} 900w" sizes="{% if include.ilk %}(min-width: 1024px) 480px, (min-width: 640px) 46vw, 66vw{% else %}170px{% endif %}" data-src="{{ '/assets/vitrin/sini.webp' | relative_url }}" alt="" width="900" height="900" decoding="async"></div>
+  <p class="vs__yazi">{{ v.turler[2].yazi }}</p>
+  <span class="vs__dugme">{{ v.turler[2].dugme }}</span>
+</div>

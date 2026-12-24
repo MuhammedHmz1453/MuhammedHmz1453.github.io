@@ -53,16 +53,26 @@ tr:
     iletisim: Teklif al
   one_cikan_hizmetler: Öne çıkan hizmetler
   ucretsiz_teklif_al: Ücretsiz teklif al
-  projeleri_gor: Projelerimizi gör
-  hero_rozet: Kurumsal site · E-ticaret · Site yenileme
   hero_lh_ust: Google hız puanı
   hero_lh_alt: Bu sitenin telefon ölçümü
   hero_proje_ust: canlı proje
   hero_proje_alt: Hepsi yayında, deneyin
   neler_dahil: Neler dahil
-  vitrin: Yaptığımız sitelerden örnekler
-  vitrin_ac: Canlı siteyi aç (yeni sekmede açılır)
-  vitrin_git: Proje kartına git
+  # Girişteki canlı vitrin: ziyaretçi işletme adını yazar, bu üç küçük sitede kendi adını görür
+  vitrin:
+    ad: İşletmenizin adı
+    ornek_ad: "Örn. Ayşe"
+    tur: İşletme türü
+    gorsel: "Örnek site önizlemesi"
+    durum: "Önizleme: {ad}, {tur}"
+    not: Adınızı yazın, sitenizi anında görün.
+    not_ad: Bu bir taslak. Sizinkini size özel tasarlarız.
+    mesaj: "İşletmem:"
+    mesaj_son: "Girişteki vitrinde denedim, buna benzer bir site istiyorum."
+    turler:
+      - { ad: Kafe, ornek: Kıvrım, ek: kafe, adres: karacadesign.vercel.app, link: /ornekler/kivrim/, gezin: Kafe örneğini gezin, menu: [Menü, Hikâyemiz, Adres], dugme: Sipariş verin, yazi: "Her sabah taze hamur, yanında sıcak kahve." }
+      - { ad: Kuaför, ornek: Tutam, ek: kuafor, adres: karacadesign.vercel.app, link: /ornekler/tutam/, gezin: Kuaför örneğini gezin, menu: [Hizmetler, Renkler, Adres], dugme: Randevu alın, yazi: "Kesim, boya, fön. Gününüzü ve saatinizi siz seçin." }
+      - { ad: Restoran, ornek: Sini, ek: restoran, adres: karacadesign.vercel.app, link: /ornekler/sini/, gezin: Restoran örneğini gezin, menu: [Menü, Günün yemeği, Adres], dugme: Masa ayırtın, yazi: "Tabaklar ortaya, sofra hepinize." }
   hareket_durdur: Hareketleri durdur
   hareket_baslat: Hareketleri başlat
   teknolojiler: Kullandığımız teknolojiler
@@ -306,16 +316,25 @@ en:
     iletisim: Get a quote
   one_cikan_hizmetler: Featured services
   ucretsiz_teklif_al: Get a free quote
-  projeleri_gor: See our work
-  hero_rozet: Business sites · E-commerce · Redesigns
   hero_lh_ust: Google speed score
   hero_lh_alt: This site, measured on mobile
   hero_proje_ust: live projects
   hero_proje_alt: All online, try them
   neler_dahil: What's included
-  vitrin: Examples of sites we've built
-  vitrin_ac: Open the live site (opens in a new tab)
-  vitrin_git: Go to the project card
+  vitrin:
+    ad: Your business name
+    ornek_ad: "e.g. Ayşe"
+    tur: Business type
+    gorsel: "Sample site preview"
+    durum: "Preview: {ad}, {tur}"
+    not: Type your name and see your site right away.
+    not_ad: This is a sketch. We design yours from scratch.
+    mesaj: "My business:"
+    mesaj_son: "I tried the live preview and would like a site like this."
+    turler:
+      - { ad: Café, ornek: Kıvrım, ek: cafe, adres: karacadesign.vercel.app, link: /ornekler/kivrim/, gezin: Explore the café sample, menu: [Menu, Our story, Find us], dugme: Order now, yazi: "Fresh dough every morning, hot coffee on the side." }
+      - { ad: Salon, ornek: Tutam, ek: salon, adres: karacadesign.vercel.app, link: /ornekler/tutam/, gezin: Explore the salon sample, menu: [Services, Colours, Find us], dugme: Book a visit, yazi: "Cut, colour, blow-dry. You pick the day and time." }
+      - { ad: Restaurant, ornek: Sini, ek: restaurant, adres: karacadesign.vercel.app, link: /ornekler/sini/, gezin: Explore the restaurant sample, menu: [Menu, Dish of the day, Find us], dugme: Book a table, yazi: "Dishes in the middle, a table for everyone." }
   hareket_durdur: Pause animations
   hareket_baslat: Play animations
   teknolojiler: Technologies we use

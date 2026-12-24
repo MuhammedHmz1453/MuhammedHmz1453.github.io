@@ -87,6 +87,7 @@
     } catch (e) {}
   </script>
   <script src="{{ '/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/js/vitrin.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
 <body>
   {% include site-fon.html %}
@@ -142,23 +143,56 @@
     {%- assign teknolojiler = y.kok_saldi | concat: y.buyuyor | concat: y.filizleniyor -%}
     <section class="hero hero--full" aria-labelledby="hero-baslik">
       <div class="spot" data-hero>
-        <div class="spot__govde">
-        <div class="spot__inner">
-          {%- assign rozet = g.slogan | default: t.hero_rozet %}
-          {%- if rozet and rozet != "" %}
-          <p class="spot__rozet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>{{ rozet | escape }}</span></p>
-          {%- endif %}
-          <h1 class="spot__title{% if g.baslik and g.baslik != "" %} spot__title--cumle{% endif %}" id="hero-baslik">
-            {%- if g.baslik and g.baslik != "" %}
-            <span class="spot__line" style="--i: 0">{{ g.baslik | escape }}</span>
-            {%- if g.baslik_vurgu and g.baslik_vurgu != "" %}<span class="spot__line spot__line--serif" style="--i: 1">{{ g.baslik_vurgu | escape }}</span>{% endif %}
-            {%- else %}
-            <span class="spot__line" style="--i: 0">{{ g.ad | escape }}</span>
-            <span class="spot__line spot__line--serif" style="--i: 1">{{ g.soyad | escape }}</span>
+        {%- comment %} Canlı vitrin: ziyaretçi adını yazar, işletme türünü seçer; ortadaki tarayıcı ve telefonda o adla
+             küçük bir site belirir (_includes/vitrin-site.html, js/vitrin.js, css/style.css → CANLI VİTRİN). Hiçbir şey gönderilmez. {% endcomment %}
+        {%- assign v = t.vitrin %}
+        <div class="vt" data-vt data-v="{{ v | jsonify | escape }}">
+          <div class="vt__bas">
+            {%- if g.slogan and g.slogan != "" %}
+            <p class="spot__rozet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/></svg><span>{{ g.slogan | escape }}</span></p>
             {%- endif %}
-          </h1>
+            <h1 class="spot__title{% if g.baslik and g.baslik != "" %} spot__title--cumle{% endif %}" id="hero-baslik">
+              {%- if g.baslik and g.baslik != "" %}
+              <span class="spot__line" style="--i: 0">{{ g.baslik | escape }}</span>
+              {%- if g.baslik_vurgu and g.baslik_vurgu != "" %}<span class="spot__line spot__line--serif" style="--i: 1">{{ g.baslik_vurgu | escape }}</span>{% endif %}
+              {%- else %}
+              <span class="spot__line" style="--i: 0">{{ g.ad | escape }}</span>
+              <span class="spot__line spot__line--serif" style="--i: 1">{{ g.soyad | escape }}</span>
+              {%- endif %}
+            </h1>
+          </div>
+          <p class="spot__lede vt__lede">{{ g.giris | escape }}</p>
 
-          <p class="spot__lede">{{ g.giris | escape }}</p>
+          <form class="vt__form" data-vt-form action="#{{ t.id.iletisim }}">
+            <div class="vt__alan">
+              <label for="vt-ad">{{ v.ad }}</label>
+              <input id="vt-ad" type="text" maxlength="26" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="{{ v.ornek_ad }}" data-vt-ad>
+            </div>
+            <div class="vt__turler" role="group" aria-label="{{ v.tur }}">
+              {%- for x in v.turler %}
+              <button type="button" class="vt__tur" data-vt-tur="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ x.ad }}</button>
+              {%- endfor %}
+            </div>
+            <a class="lg-btn lg-btn--primary vt__teklif" href="#{{ t.id.iletisim }}" data-vt-teklif><span>{{ t.ucretsiz_teklif_al }}</span></a>
+          </form>
+
+          <div class="vt__sahne">
+            <span class="vt__isik" aria-hidden="true"></span>
+            <div class="vt__pencere" role="img" aria-label="{{ v.gorsel }}" data-vt-gorsel>
+              <div class="vt__cubuk"><i></i><i></i><i></i><span class="vt__adres"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5.5a3.5 3.5 0 0 1 7 0V7M3.5 7h9v6.5h-9z"/></svg><span data-vt-adres>{{ v.turler[0].adres }}</span></span></div>
+              <div class="vt__ekran" data-vt-ekran>{% include vitrin-site.html v=v ilk=true %}</div>
+            </div>
+            <div class="vt__telefon" aria-hidden="true"><div class="vt__ekran" data-vt-ekran="tel">{% include vitrin-site.html v=v %}</div></div>
+          </div>
+
+          <div class="vt__alt">
+            <p class="vt__not" data-vt-not>{{ v.not }}</p>
+            <a class="vt__gezin" href="{{ '/ornekler/kivrim/' | relative_url }}" data-vt-gezin><span>{{ v.turler[0].gezin }}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+            <button class="vt__hareket" type="button" data-hareket data-durdur="{{ t.hareket_durdur }}" data-baslat="{{ t.hareket_baslat }}" aria-label="{{ t.hareket_durdur }}" title="{{ t.hareket_durdur }}" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="vt__dur" d="M9 6v12M15 6v12"/><path class="vt__oyna" d="M8 5.5v13l10.5-6.5z"/></svg>
+            </button>
+          </div>
+          <p class="sr-only" role="status" data-vt-durum></p>
           {%- if g.etiketler.size > 0 %}
           <ul class="spot__tags" aria-label="{{ t.one_cikan_hizmetler }}">
             {%- for e in g.etiketler %}
@@ -166,19 +200,6 @@
             {%- endfor %}
           </ul>
           {%- endif %}
-
-          <div class="spot__cta">
-            <a class="lg-btn lg-btn--xxl lg-btn--primary" href="#{{ t.id.iletisim }}">
-              <span>{{ t.ucretsiz_teklif_al }}</span>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-            </a>
-            {%- if pr.liste.size > 0 %}
-            <a class="lg-btn lg-btn--xxl spot__ikinci" href="#{{ t.id.projeler }}">
-              <span>{{ t.projeleri_gor }}</span>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
-            </a>
-            {%- endif %}
-
             {%- if g.durum_goster and g.durum != "" %}
             <div class="trust">
               <i class="trust__dot" aria-hidden="true"></i>
@@ -188,65 +209,8 @@
               </span>
             </div>
             {%- endif %}
-          </div>
 
-        </div>
-
-
-        <!-- Sağda projelerimiz: tarayıcı ve telefon görünümü, birkaç saniyede bir sıradaki projeye geçer -->
-        {%- assign hv_sayi = 0 -%}
-        {%- for p in TR.projeler.liste limit: 3 %}{% if p.gorsel and p.gorsel != "" and p.gorsel_mobil and p.gorsel_mobil != "" %}{% assign hv_sayi = hv_sayi | plus: 1 %}{% endif %}{% endfor -%}
-        {%- if hv_sayi > 0 %}
-        <div class="spot__gorsel" data-hv>
-          <div class="hv">
-            {%- assign hv0 = TR.projeler.liste[0] %}
-            <div class="hv__kutu"><div class="hv__sahne">
-            {%- comment %} Adres çubuğunda ne yazıyorsa oraya gider: projenin canlı sitesi yeni sekmede açılır.
-                 Sıradaki proje bu sitenin kendisiyse Projeler bölümündeki kartına iner. {% endcomment %}
-            <a class="hv__tarayici" href="{{ hv0.demo | escape }}" target="_blank" rel="noopener" aria-label="{{ pr.liste[0].ad | escape }}: {{ t.vitrin_ac }}" data-bolum="#{{ t.id.projeler }}" data-hv-link>
-              <span class="hv__cubuk" aria-hidden="true"><i></i><i></i><i></i><span class="hv__adres"><svg viewBox="0 0 16 16"><path d="M4.5 7V5.5a3.5 3.5 0 0 1 7 0V7M3.5 7h9v6.5h-9z"/></svg><span data-hv-adres>{{ hv0.demo | remove: "https://" | remove: "http://" | split: "/" | first }}</span><svg class="hv__dis" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></span>
-              <span class="hv__ekran">
-                {%- for p in pr.liste limit: 3 %}{% assign p0 = TR.projeler.liste[forloop.index0] %}
-                {%- if p0.gorsel and p0.gorsel != "" and p0.gorsel_mobil and p0.gorsel_mobil != "" %}
-                {%- assign hv_k = p0.gorsel | replace: '.jpg', '-960.webp' %}{% assign hv_kvar = site.static_files | where: 'path', hv_k | first %}{% unless hv_kvar %}{% assign hv_k = p0.gorsel %}{% endunless %}
-                {%- assign hv_b = p0.gorsel | replace: '.jpg', '.webp' %}{% assign hv_bvar = site.static_files | where: 'path', hv_b | first %}
-                {%- comment %} 3x ekranlı telefonlarda 960px yetmiyor (bulanık); ekran yoğunluğuna göre 1600px dosya seçilir {% endcomment %}
-                <img class="hv__resim{% if forloop.first %} is-aktif{% endif %}" {% if forloop.first %}src{% else %}data-src{% endif %}="{{ hv_k | relative_url }}"{% if hv_kvar and hv_bvar %} {% if forloop.first %}srcset{% else %}data-srcset{% endif %}="{{ hv_k | relative_url }} 960w, {{ hv_b | relative_url }} 1600w" sizes="(min-width: 1024px) 600px, (min-width: 600px) 560px, calc(100vw - 40px)"{% endif %} alt="{{ p.ad | escape }} {{ t.gorseli }}" width="960" height="600" decoding="async"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
-                {%- endif %}
-                {%- endfor %}
-              </span>
-            </a>
-            <div class="hv__telefon" aria-hidden="true">
-              <span class="hv__ada"></span>
-              <span class="hv__tel-ekran">
-                {%- for p in pr.liste limit: 3 %}{% assign p0 = TR.projeler.liste[forloop.index0] %}
-                {%- if p0.gorsel and p0.gorsel != "" and p0.gorsel_mobil and p0.gorsel_mobil != "" %}
-                <img class="hv__tel-resim{% if forloop.first %} is-aktif{% endif %}" {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p0.gorsel_mobil | relative_url }}" alt="" width="660" height="3723" decoding="async">
-                {%- endif %}
-                {%- endfor %}
-              </span>
-            </div>
-            </div></div>
-            {%- if hv_sayi > 1 %}
-            <div class="hv__alt">
-              <div class="hv__noktalar" role="group" aria-label="{{ t.vitrin }}">
-                {%- for p in pr.liste limit: 3 %}{% assign p0 = TR.projeler.liste[forloop.index0] %}
-                {%- if p0.gorsel and p0.gorsel != "" and p0.gorsel_mobil and p0.gorsel_mobil != "" %}
-                <button class="hv__nokta" type="button" data-hv-nokta="{{ forloop.index0 }}" data-adres="{{ p0.demo | remove: "https://" | remove: "http://" | split: "/" | first }}" data-etiket="{{ p.ad | escape }}: {% if p0.demo contains site.url %}{{ t.vitrin_git }}{% else %}{{ t.vitrin_ac }}{% endif %}"{% unless p0.demo contains site.url %} data-demo="{{ p0.demo | escape }}"{% endunless %} aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span>{{ p.ad | escape }}</span></button>
-                {%- endif %}
-                {%- endfor %}
-              </div>
-              <button class="hv__hareket" type="button" data-hareket data-durdur="{{ t.hareket_durdur }}" data-baslat="{{ t.hareket_baslat }}" aria-label="{{ t.hareket_durdur }}" title="{{ t.hareket_durdur }}" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="hv__dur" d="M9 6v12M15 6v12"/><path class="hv__oyna" d="M8 5.5v13l10.5-6.5z"/></svg>
-              </button>
-            </div>
-            {%- endif %}
-          </div>
-        </div>
-        {%- endif %}
-
-        <!-- Gerçek bilgilerle iki küçük kart: bu sitenin Lighthouse puanı ve canlı projeler.
-             Geniş ekranda düğmelerin, dar ekranda proje görselinin altında durur. -->
+        <!-- Gerçek bilgilerle iki küçük kart: bu sitenin Lighthouse puanı ve canlı projeler -->
         {%- assign hzp0 = site.data.hiz -%}
         {%- if hzp0.goster or pr.liste.size > 0 %}
         <div class="spot__kanit">

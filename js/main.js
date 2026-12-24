@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupHesap();
   setupHiz();
   setupTelefon();
-  setupKontrol(); setupEkranDisiDurdur(); setupHeroVitrin();
+  setupKontrol(); setupEkranDisiDurdur();
   setupAltCubuk();
 
   const year = document.querySelector('[data-year]');
@@ -603,15 +603,6 @@ function kurDeste(kutu) {
   kutu.querySelector('[data-deste-onceki]')?.addEventListener('click', () => git(aktif - 1));
   kutu.querySelector('[data-deste-sonraki]')?.addEventListener('click', () => git(aktif + 1));
   noktalar.forEach((d, i) => d.addEventListener('click', () => git(aktif + i - (aktif % asil))));
-
-  // Girişteki vitrin görsellerine basınca o proje ortaya gelir
-  if (!kutu.classList.contains('deste--ornek')) document.querySelectorAll('[data-proje-git], [data-hv-link]').forEach((a) => {
-    a.addEventListener('click', () => {
-      if (a.dataset.projeGit === undefined) return; // canlı siteyi yeni sekmede açıyor
-      const i = Number(a.dataset.projeGit);
-      if (i >= 0 && i < n) git(i);
-    });
-  });
 
   kutu.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea, select')) return;
@@ -1452,97 +1443,4 @@ function setupKontrol() {
     if (yedek && kod !== 'gecersiz' && kod !== 'bulunamadi' && kod !== 'html_degil') yedek.hidden = false;
     if (kod === 'gecersiz' || kod === 'bulunamadi') girdi.focus();
   });
-}
-
-// ---------- Girişteki proje vitrini ----------
-// Tarayıcı ve telefon görünümü birkaç saniyede bir sıradaki projeye geçer. Fare üstündeyken,
-// klavye odağı içindeyken ya da bölüm ekran dışındayken bekler. Hareketi azaltma açıksa
-// kendiliğinden geçmez; alttaki proje düğmeleriyle değiştirilir.
-function setupHeroVitrin() {
-  const kok = document.querySelector('[data-hv]');
-  if (!kok) return;
-  const hv = kok.querySelector('.hv');
-  const resimler = [...kok.querySelectorAll('.hv__resim')];
-  const teller = [...kok.querySelectorAll('.hv__tel-resim')];
-  const noktalar = [...kok.querySelectorAll('[data-hv-nokta]')];
-  const adres = kok.querySelector('[data-hv-adres]');
-  const link = kok.querySelector('[data-hv-link]');
-  const spot = kok.closest('.spot');
-  const n = resimler.length;
-  if (n < 2 || !noktalar.length) return;
-  const SURE = 6000;
-  hv.style.setProperty('--hv-sure', `${SURE}ms`);
-
-  // İlk görsel hemen; diğerleri sayfa yüklendikten sonra
-  const yukle = () => [...resimler, ...teller].forEach((img) => {
-    if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); }
-    if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
-  });
-  if (document.readyState === 'complete') setTimeout(yukle, 300); else window.addEventListener('load', () => setTimeout(yukle, 300));
-
-  let aktif = 0, zaman = null, kalan = SURE, basla = 0;
-  // Ziyaretçi bir proje seçince otomatik geçiş biter; duraklat düğmesi girişteki bütün hareketleri durdurur
-  let secildi = false;
-  const hareketBtn = kok.querySelector('[data-hareket]');
-  const elleDurdu = () => !!spot && spot.classList.contains('is-elle-durdu');
-  const bekliyor = () => secildi || elleDurdu() || hv.classList.contains('is-bekle') || (spot && spot.classList.contains('is-durdu')) || document.hidden;
-  const goster = (i) => {
-    aktif = (i + n) % n;
-    resimler.forEach((r, k) => { r.classList.toggle('is-aktif', k === aktif); r.toggleAttribute('aria-hidden', k !== aktif); });
-    teller.forEach((r, k) => r.classList.toggle('is-aktif', k === aktif));
-    noktalar.forEach((d, k) => d.setAttribute('aria-pressed', String(k === aktif)));
-    const d = noktalar[aktif];
-    if (adres && d) adres.textContent = d.dataset.adres;
-    if (link && d) {
-      // Görsel, adres çubuğunda yazan siteyi açar; bu sitenin kendisiyse Projeler'deki kartına iner
-      const demo = d.dataset.demo;
-      link.href = demo || link.dataset.bolum;
-      link.setAttribute('aria-label', d.dataset.etiket);
-      if (demo) { link.target = '_blank'; link.rel = 'noopener'; delete link.dataset.projeGit; }
-      else { link.removeAttribute('target'); link.removeAttribute('rel'); link.dataset.projeGit = d.dataset.hvNokta; }
-    }
-  };
-  const durdur = () => { clearTimeout(zaman); zaman = null; };
-  const kur = (ms) => {
-    durdur();
-    if (prefersReducedMotion()) return;
-    kalan = ms; basla = Date.now();
-    zaman = setTimeout(() => { goster(aktif + 1); yenidenBasla(); }, ms);
-  };
-  // Çizginin animasyonunu baştan başlat
-  const yenidenBasla = () => {
-    hv.classList.remove('is-oto'); void hv.offsetWidth;
-    if (!prefersReducedMotion() && !secildi) hv.classList.add('is-oto');
-    if (!bekliyor()) kur(SURE); else kalan = SURE;
-  };
-  const beklet = (acik) => {
-    if (acik === hv.classList.contains('is-bekle')) return;
-    hv.classList.toggle('is-bekle', acik);
-    guncelle();
-  };
-  const guncelle = () => {
-    if (bekliyor()) { if (zaman) { kalan = Math.max(0, kalan - (Date.now() - basla)); durdur(); } }
-    else if (!zaman) kur(kalan);
-  };
-
-  noktalar.forEach((d, i) => d.addEventListener('click', () => { secildi = true; goster(i); yenidenBasla(); }));
-  if (hareketBtn && spot) {
-    hareketBtn.hidden = false;
-    hareketBtn.addEventListener('click', () => {
-      const dur = !elleDurdu();
-      spot.classList.toggle('is-elle-durdu', dur);
-      const ad = dur ? hareketBtn.dataset.baslat : hareketBtn.dataset.durdur;
-      hareketBtn.setAttribute('aria-label', ad);
-      hareketBtn.title = ad;
-      if (!dur) { secildi = false; yenidenBasla(); }
-    });
-  }
-  kok.addEventListener('pointerenter', () => beklet(true));
-  kok.addEventListener('pointerleave', () => beklet(false));
-  kok.addEventListener('focusin', () => beklet(true));
-  kok.addEventListener('focusout', (e) => { if (!kok.contains(e.relatedTarget)) beklet(false); });
-  document.addEventListener('visibilitychange', guncelle);
-  if (spot) new MutationObserver(guncelle).observe(spot, { attributes: true, attributeFilter: ['class'] });
-  goster(0);
-  yenidenBasla();
 }
