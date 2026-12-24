@@ -176,15 +176,16 @@
             <a class="lg-btn lg-btn--primary vt__teklif" href="#{{ t.id.iletisim }}" data-vt-teklif><span>{{ t.ucretsiz_teklif_al }}</span></a>
           </form>
 
-          <div class="vt__sahne">
+          <div class="vt__sahne"><div class="vt__kutu">
             <span class="vt__isik" aria-hidden="true"></span>
             <div class="vt__pencere" role="img" aria-label="{{ v.gorsel }}" data-vt-gorsel>
               <div class="vt__cubuk"><i></i><i></i><i></i><span class="vt__adres"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5.5a3.5 3.5 0 0 1 7 0V7M3.5 7h9v6.5h-9z"/></svg><span data-vt-adres>{{ v.turler[0].adres }}</span></span></div>
               <div class="vt__ekran" data-vt-ekran>{% include vitrin-site.html v=v ilk=true %}</div>
             </div>
             <div class="vt__telefon" aria-hidden="true"><div class="vt__ekran" data-vt-ekran="tel">{% include vitrin-site.html v=v %}</div></div>
-          </div>
+          </div></div>
 
+          <div class="vt__dip">
           <div class="vt__alt">
             <p class="vt__not" data-vt-not>{{ v.not }}</p>
             <a class="vt__gezin" href="{{ '/ornekler/kivrim/' | relative_url }}" data-vt-gezin><span>{{ v.turler[0].gezin }}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
@@ -232,6 +233,7 @@
           {%- endif %}
         </div>
         {%- endif %}
+          </div>
         </div>
         {%- if teknolojiler.size > 0 %}
         <div class="spot__band">

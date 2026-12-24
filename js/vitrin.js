@@ -93,12 +93,12 @@
   const isim = () => ad || TUR[tur].ornek;
   function adYaz(e, site) {
     const el = $('[data-vs-ad]', site), W = e.el.clientWidth, H = e.el.clientHeight; if (!W) return;
-    const tip = site.dataset.vs, dik = H > W, m = isim();
+    const tip = site.dataset.vs, dik = H > W, ufak = !dik && W <= 480, m = isim(); // ufak: telefondaki yatık pencere
     $('[data-vs-logo]', site).textContent = m;
     if (tip === 'kuafor') { e.sac.hazirla(m, dik); e.sac.ciz(0); return; }
     if (tip === 'kafe') { el.cizim ||= el.firstElementChild; if (!ad) { if (el.firstElementChild !== el.cizim) el.replaceChildren(el.cizim); el.style.fontSize = ''; return; } }
     const y = YAZI[tip], yazi = tip === 'restoran' ? kucuk(m) : m;
-    const s = tip === 'kafe' ? sigdir(yazi, y, W * (dik ? .88 : .84), H * (dik ? (H < W * 1.3 ? .235 : .25) : .37)) : sigdir(yazi, y, W * (dik ? .88 : .43), H * (dik ? .22 : .44));
+    const s = ufak ? sigdir(yazi, y, W * (tip === 'kafe' ? .5 : .46), (H - W * .1) * .74) : tip === 'kafe' ? sigdir(yazi, y, W * (dik ? .88 : .84), H * (dik ? (H < W * 1.3 ? .235 : .25) : .37)) : sigdir(yazi, y, W * (dik ? .88 : .43), H * (dik ? .22 : .44));
     el.style.fontSize = `${s.p.toFixed(1)}px`;
     el.replaceChildren(...s.satirlar.map((satir) => {
       const b = document.createElement('span'); b.className = 'vs__satir';
@@ -182,7 +182,7 @@
   if (girdi.value.trim()) { ad = girdi.value.trim(); sec(); } // geri tuşuyla dönünce yazılan ad durur
   yaz();
   let genis = 0;
-  new ResizeObserver(() => { const w = ekranlar[0].el.clientWidth; if (w !== genis) { genis = w; yaz(); calistir(); } }).observe(ekranlar[0].el);
+  new ResizeObserver(() => { const w = ekranlar[0].el.clientWidth; const h = ekranlar[0].el.clientHeight; if (w + h * 1e4 !== genis) { genis = w + h * 1e4; yaz(); calistir(); } }).observe(ekranlar[0].el);
   if (document.fonts) document.fonts.addEventListener('loadingdone', () => { yaz(); calistir(); });
   const yaziTipleri = () => { if (document.fonts) ['400 20px "Vitrin Kafe"', '400 20px "Vitrin Restoran"', '800 20px "Vitrin Kuafor"'].forEach((f) => document.fonts.load(f, 'aış').catch(() => {})); };
   const sonra = () => setTimeout(() => {
