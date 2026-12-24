@@ -1027,7 +1027,8 @@ function setupAutoUpdate() {
       if (tried === surum) return;
       if (!formHasText()) {
         try { sessionStorage.setItem('surum-denendi', surum); } catch (e) { /* gizli sekme */ }
-        location.reload();
+        // yayın bütün sunuculara yayılsın: hemen yenilenirse eski ve yeni dosyalar karışabiliyor
+        setTimeout(() => { if (!formHasText()) location.reload(); }, 20000);
       } else if (!notified && typeof showToast === 'function') {
         notified = true;
         showToast(YAZI.yeniSurum, true);
