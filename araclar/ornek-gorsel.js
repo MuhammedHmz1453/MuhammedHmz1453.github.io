@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { execFileSync } = require('child_process');
 const KOK = path.join(__dirname, '..'), SITE = path.join(KOK, '_site');
-const ORNEKLER = ['kivrim', 'tutam'];
+const ORNEKLER = ['kivrim', 'tutam', 'sini'];
 const TUR = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const CEVIR = `
 import sys
@@ -30,7 +30,7 @@ Image.open(g + '/tel.png').convert('RGB').resize((585, 1266), Image.LANCZOS).sav
       const cek = async (dosya, secenek) => {
         const p = await b.newPage(secenek);
         await p.goto(`http://127.0.0.1:${sunucu.address().port}/ornekler/${ad}/`, { waitUntil: 'networkidle' });
-        await p.addStyleTag({ content: '.serit{display:none!important}' }); // "Örnek tasarım" etiketi kartta zaten var
+        await p.addStyleTag({ content: '.serit{display:none!important}.giris{min-height:100svh!important}' }); // "Örnek tasarım" etiketi kartta zaten var
         await p.waitForTimeout(800);
         await p.screenshot({ path: `${gecici}/${dosya}.png` }); await p.close();
       };

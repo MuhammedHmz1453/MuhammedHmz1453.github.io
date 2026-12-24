@@ -17,3 +17,11 @@ liste:
       - Price and time for each choice
       - Booking by day and hour
       - Hair colour chart with eight shades
+  - ad: Sini
+    tur: Restaurant (site in Turkish)
+    aciklama: Visitors place the dishes on a copper tray themselves and spin it with a finger. The price per person is worked out at once.
+    ozellikler:
+      - Spinning tray with 3D food visuals
+      - Price per person and total
+      - Meat-free and gluten-free menu filters
+      - Table booking by day and hour

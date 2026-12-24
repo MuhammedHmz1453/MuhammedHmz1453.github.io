@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <base href="/ornekler/sini/"> <!-- adres sonda / olmadan yazılsa da dosyalar bulunur -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sini Restoran · Örnek tasarım</title>
+  <meta name="description" content="Karaca Design'ın hazırladığı örnek restoran sitesi. Sini hayali bir işletmedir.">
+  <!-- Hayali işletme: arama sonuçlarında gerçek bir restoran gibi çıkmasın -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#f4b41f">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="preload" href="yazi/rammetto-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="gorsel/sini.webp" as="image" type="image/webp" imagesrcset="gorsel/sini-900.webp 900w, gorsel/sini.webp 1500w" imagesizes="(max-width: 859px) 82vw, 56vw">
+  <link rel="stylesheet" href="sini.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="sini.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe atla</a>
+
+  <aside class="serit" aria-label="Örnek tasarım bilgisi">
+    <p><b>Örnek tasarım.</b> Sini hayali bir işletmedir.</p>
+    <a href="/#ornekler">Karaca Design'a dön</a>
+  </aside>
+
+  <main id="icerik" tabindex="-1">
+    <!-- Giriş: ziyaretçi siniye tabak koyar, çevirir; kişi başı fiyat değişir (sini.js) -->
+    <section class="giris" aria-labelledby="ad" data-giris>
+      <header class="ust">
+        <p class="ust__tur">Restoran<span>, Örnek Mahallesi</span></p>
+        <nav class="ust__menu" aria-label="Sayfa bölümleri">
+          <a href="#menu">Menü</a>
+          <a class="ust__ek" href="#tencere">Öğle yemeği</a>
+          <a class="ust__masa" href="#rezervasyon">Masa ayırt</a>
+        </nav>
+      </header>
+
+      <h1 class="ad" id="ad"><span class="gizli">Sini Restoran</span><span class="ad__yazi" aria-hidden="true">s<span class="ad__i">ı<img src="gorsel/sini-kucuk.webp" alt="" width="240" height="240" data-nokta></span>n<span class="ad__i">ı<img src="gorsel/sini-kucuk.webp" alt="" width="240" height="240" data-nokta></span></span></h1>
+      <p class="soz">Siniyi çevirin, tabakları siz seçin.<span> Sofra ortaya kurulur.</span></p>
+
+      <div class="sofra" data-sofra>
+        <div class="sini" data-sini role="group" aria-label="Siniye koyduğunuz tabaklar">
+          <img class="sini__tepsi" src="gorsel/sini.webp" srcset="gorsel/sini-900.webp 900w, gorsel/sini.webp 1500w" sizes="(max-width: 859px) 82vw, 56vw" alt="" width="1500" height="1500" data-tepsi draggable="false">
+          <span class="sini__isik" aria-hidden="true"></span>
+          <img class="sini__pide" src="gorsel/pide.webp" alt="" width="560" height="560" data-pide draggable="false">
+          <div class="tabaklar" data-tabaklar></div>
+        </div>
+        <div class="servisler" data-servisler aria-hidden="true"></div>
+        <div class="kunye" data-kunye hidden>
+          <button type="button" class="kunye__ok" data-cevir="-1" aria-label="Önceki tabak"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+          <p><b data-kunye-ad></b><span data-kunye-fiyat></span></p>
+          <button type="button" class="kunye__ok kunye__ok--sonra" data-cevir="1" aria-label="Sonraki tabak"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+        </div>
+      </div>
+
+      <div class="secici" data-secici-kutu hidden>
+        <h2 class="gizli">Tabak seçin</h2>
+        <ul class="secici__liste" data-secici></ul>
+      </div>
+
+      <div class="hesap" data-hesap hidden>
+        <div class="kisi" role="group" aria-label="Kişi sayısı">
+          <button type="button" data-kisi="-1" aria-label="Bir kişi azalt"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+          <p><b data-kisi-sayi>3</b> kişi</p>
+          <button type="button" data-kisi="1" aria-label="Bir kişi artır"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg></button>
+        </div>
+        <p class="hesap__fiyat"><b data-kisi-basi></b><span data-toplam></span></p>
+        <a class="dugme" href="#rezervasyon">Bu siniyi ayırt</a>
+        <p class="hesap__not" data-doyar></p>
+      </div>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-baslik">
+      <div class="menu__ust">
+        <h2 id="menu-baslik">Menü</h2>
+        <div class="suzgec" role="group" aria-label="Menüyü süzün" data-suzgec hidden>
+          <button type="button" data-suz="" aria-pressed="true">Hepsi</button>
+          <button type="button" data-suz="etsiz" aria-pressed="false">Etsiz</button>
+          <button type="button" data-suz="glutensiz" aria-pressed="false">Glutensiz</button>
+        </div>
+      </div>
+      <div class="menu__grup"><h3>Ortaya</h3>
+        <ul>
+          <li class="yemek" data-yemek="humus" data-fiyat="190" data-doyar="1.2" data-etiket="etsiz glutensiz">
+            <img src="gorsel/humus.webp" alt="Mavi kâsede zeytinyağlı, nohutlu humus" width="560" height="560" loading="lazy">
+            <div><h4>Humus</h4><p>Tahin, limon, zeytinyağı, sıcak nohut</p><p class="alerjen">İçinde: susam</p></div>
+            <p class="yemek__fiyat">190 TL</p>
+            <button type="button" class="koy" data-koy="humus" aria-pressed="false" aria-label="Humus: siniye koy">Siniye koy</button>
+          </li>
+          <li class="yemek" data-yemek="haydari" data-fiyat="170" data-doyar="0.8" data-etiket="etsiz glutensiz">
+            <img src="gorsel/haydari.webp" alt="Mor kâsede naneli haydari" width="560" height="560" loading="lazy">
+            <div><h4>Haydari</h4><p>Süzme yoğurt, nane, biberli yağ</p><p class="alerjen">İçinde: süt</p></div>
+            <p class="yemek__fiyat">170 TL</p>
+            <button type="button" class="koy" data-koy="haydari" aria-pressed="false" aria-label="Haydari: siniye koy">Siniye koy</button>
+          </li>
+          <li class="yemek" data-yemek="ezme" data-fiyat="170" data-doyar="0.8" data-etiket="etsiz glutensiz">
+            <img src="gorsel/ezme.webp" alt="Beyaz kâsede cevizli acılı ezme" width="560" height="560" loading="lazy">
+            <div><h4>Acılı ezme</h4><p>Domates, biber, ceviz, nar ekşisi</p><p class="alerjen">İçinde: ceviz</p></div>
+            <p class="yemek__fiyat">170 TL</p>
+            <button type="button" class="koy" data-koy="ezme" aria-pressed="false" aria-label="Acılı ezme: siniye koy">Siniye koy</button>
+          </li>
+          <li class="yemek" data-yemek="sarma" data-fiyat="240" data-doyar="1.4" data-etiket="etsiz glutensiz">
+            <img src="gorsel/sarma.webp" alt="Limon dilimli yaprak sarma" width="560" height="560" loading="lazy">
+            <div><h4>Yaprak sarma</h4><p>Zeytinyağlı, limonlu, elde sarılır</p></div>
+            <p class="yemek__fiyat">240 TL</p>
+            <button type="button" class="koy" data-koy="sarma" aria-pressed="false" aria-label="Yaprak sarma: siniye koy">Siniye koy</button>
+          </li>
+          <li class="yemek" data-yemek="salata" data-fiyat="180" data-doyar="0.9" data-etiket="etsiz glutensiz">
+            <img src="gorsel/salata.webp" alt="Beyaz kâsede çoban salata" width="560" height="560" loading="lazy">
+            <div><h4>Çoban salata</h4><p>Domates, salatalık, soğan, maydanoz</p></div>
+            <p class="yemek__fiyat">180 TL</p>
+            <button type="button" class="koy" data-koy="salata" aria-pressed="false" aria-label="Çoban salata: siniye koy">Siniye koy</button>
+          </li>
+          <li class="yemek" data-yemek="mercimek" data-fiyat="200" data-doyar="1.4" data-etiket="etsiz">
+            <img src="gorsel/mercimek.webp" alt="Marul üstünde mercimek köftesi" width="560" height="560" loading="lazy">
+            <div><h4>Mercimek köftesi</h4><p>Marul yaprağında, yedi tane</p><p class="alerjen">İçinde: gluten</p></div>
+            <p class="yemek__fiyat">200 TL</p>
+            <button type="button" class="koy" data-koy="mercimek" aria-pressed="false" aria-label="Mercimek köftesi: siniye koy">Siniye koy</button>
+          </li>
+        </ul>
+      </div>
+      <div class="menu__grup"><h3>Ocaktan</h3>
+        <ul>
+          <li class="yemek" data-yemek="sis" data-fiyat="620" data-doyar="2.8" data-etiket="">
+            <img src="gorsel/sis.webp" alt="Lavaş üstünde üç kuzu şiş" width="560" height="560" loading="lazy">
+            <div><h4>Kuzu şiş</h4><p>Üç şiş, lavaş, sumaklı soğan</p><p class="alerjen">İçinde: gluten</p></div>
+            <p class="yemek__fiyat">620 TL</p>
+            <button type="button" class="koy" data-koy="sis" aria-pressed="false" aria-label="Kuzu şiş: siniye koy">Siniye koy</button>
+          </li>
+          <li class="yemek" data-yemek="kofte" data-fiyat="480" data-doyar="2.4" data-etiket="">
+            <img src="gorsel/kofte.webp" alt="Biber ve domatesle ızgara köfte" width="560" height="560" loading="lazy">
+            <div><h4>Izgara köfte</h4><p>Altı köfte, közlenmiş biber ve domates</p><p class="alerjen">İçinde: gluten</p></div>
+            <p class="yemek__fiyat">480 TL</p>
+            <button type="button" class="koy" data-koy="kofte" aria-pressed="false" aria-label="Izgara köfte: siniye koy">Siniye koy</button>
+          </li>
+          <li class="yemek" data-yemek="pilav" data-fiyat="160" data-doyar="1.4" data-etiket="etsiz">
+            <img src="gorsel/pilav.webp" alt="Bakır sahanda nohutlu pilav" width="560" height="560" loading="lazy">
+            <div><h4>Nohutlu pilav</h4><p>Tereyağlı, bakır sahanda</p><p class="alerjen">İçinde: süt, gluten</p></div>
+            <p class="yemek__fiyat">160 TL</p>
+            <button type="button" class="koy" data-koy="pilav" aria-pressed="false" aria-label="Nohutlu pilav: siniye koy">Siniye koy</button>
+          </li>
+        </ul>
+      </div>
+      <div class="menu__grup"><h3>Üstüne</h3>
+        <ul>
+          <li class="yemek" data-yemek="kunefe" data-fiyat="260" data-doyar="1.0" data-etiket="etsiz">
+            <img src="gorsel/kunefe.webp" alt="Bakır sahanda kaymaklı künefe" width="560" height="560" loading="lazy">
+            <div><h4>Künefe</h4><p>Hatay peyniri, kaymak, Antep fıstığı</p><p class="alerjen">İçinde: süt, gluten, fıstık</p></div>
+            <p class="yemek__fiyat">260 TL</p>
+            <button type="button" class="koy" data-koy="kunefe" aria-pressed="false" aria-label="Künefe: siniye koy">Siniye koy</button>
+          </li>
+        </ul>
+      </div>
+      <p class="menu__not">Sıcak pide ve su sofranın ikramıdır. Alerjiniz varsa sipariş verirken söyleyin.</p>
+    </section>
+
+    <section class="tencere" id="tencere" aria-labelledby="tencere-baslik">
+      <div class="tencere__sahne" data-tencere>
+        <span class="buhar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <img src="gorsel/tencere.webp" alt="Bakır tencerede kuru fasulye" width="900" height="900" loading="lazy">
+        <img class="tencere__kapak" src="gorsel/kapak.webp" alt="" width="900" height="900" loading="lazy">
+        <button type="button" class="tencere__dugme" data-kapak hidden>Kapağı kaldırın</button>
+      </div>
+      <div class="tencere__yazi">
+        <h2 id="tencere-baslik">Öğlen tencere açılır</h2>
+        <p>Kuru fasulye her gün ocakta. Yanına bir de günün yemeği pişer. Pilav ve turşuyla <b>280 TL</b>, 12.00 ile 15.00 arası.</p>
+        <ul class="gunluk" data-gunluk>
+          <li data-gun="2"><b>Salı</b><span>Etli nohut</span></li>
+          <li data-gun="3"><b>Çarşamba</b><span>Karnıyarık</span></li>
+          <li data-gun="4"><b>Perşembe</b><span>Tas kebabı</span></li>
+          <li data-gun="5"><b>Cuma</b><span>Etli taze fasulye</span></li>
+          <li data-gun="6"><b>Cumartesi</b><span>Hünkârbeğendi</span></li>
+          <li data-gun="0"><b>Pazar</b><span>Kuzu tandır</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="masa" id="rezervasyon" aria-labelledby="masa-baslik">
+      <div class="masa__sol">
+        <h2 id="masa-baslik">Masanızı ayırtın</h2>
+        <ul class="fis" data-fis></ul>
+        <dl class="fis__alt">
+          <div><dt>Kişi başı</dt><dd data-fis-kisi></dd></div>
+          <div class="fis__toplam"><dt>Toplam</dt><dd data-fis-toplam></dd></div>
+        </dl>
+        <p class="masa__yer">Örnek Mahallesi, Bakırcılar Sokak No: 8. Pazartesi kapalıyız, diğer günler 12.00 – 23.00.</p>
+      </div>
+      <form class="takvim" data-takvim onsubmit="return false">
+        <fieldset><legend>Kişi</legend><div class="sira sira--kisi" data-kisiler></div></fieldset>
+        <fieldset><legend>Gün</legend><div class="sira sira--gun" data-gunler></div></fieldset>
+        <fieldset><legend>Saat</legend><div class="sira sira--saat" data-saatler></div></fieldset>
+        <button class="dugme dugme--genis" type="submit">Masayı ayırt</button>
+        <p class="takvim__not" role="status" data-not></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <h2>İşletmenize özel böyle bir site ister misiniz?</h2>
+    <p>Bu sayfa Karaca Design'ın örnek çalışmasıdır. Renkleri, menüyü ve fiyatları size göre baştan hazırlarız.</p>
+    <a class="dugme" href="/#iletisim">Ücretsiz teklif alın</a>
+  </footer>
+  <p class="gizli" role="status" aria-live="polite" data-duyuru></p>
+</body>
+</html>

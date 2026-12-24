@@ -25,3 +25,15 @@ liste:
     renk: '#0d232d'
     gorsel: /assets/uploads/ornek-tutam.webp
     gorsel_mobil: /assets/uploads/ornek-tutam-mobil.webp
+  - ad: Sini
+    tur: Restoran
+    aciklama: Ziyaretçi bakır siniye tabakları kendi koyar, siniyi parmağıyla çevirir. Kişi başı fiyat hemen hesaplanır.
+    ozellikler:
+      - Dönen sini ve üç boyutlu yemek görselleri
+      - Kişi başı ve toplam fiyat hesabı
+      - Etsiz ve glutensiz menü süzgeci
+      - Gün ve saat seçmeli masa rezervasyonu
+    link: /ornekler/sini/
+    renk: '#34102f'
+    gorsel: /assets/uploads/ornek-sini.webp
+    gorsel_mobil: /assets/uploads/ornek-sini-mobil.webp
