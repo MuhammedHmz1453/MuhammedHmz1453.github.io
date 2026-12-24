@@ -5362,13 +5362,14 @@ html:not(.js) .vt__form { grid-template-columns: 1fr; width: auto; }
 /* bilgisayar (ve yan çevrilen telefon): yazılar solda, vitrin sağda */
 @media (min-width: 1024px), (min-width: 760px) and (max-height: 719px) {
   .vt { --tas: clamp(0px, (100vw - 1240px) / 2 - 58px, 300px); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 3.6vw, 52px); max-width: 1240px; }
-  /* yazılar menüdeki logodan biraz daha solda başlar; alttaki teknolojiler yazısı da aynı hizada */
-  .hero--full .spot { --sol: clamp(0px, max(var(--gutter), (100vw - 1240px) / 2) - 20px, 52px); }
-  .vt__sol { display: flex; flex-direction: column; align-items: flex-start; margin: 0 var(--sol) 0 calc(-1 * var(--sol)); }
-  .hero--full .spot__band { translate: calc(-1 * var(--sol)); }
+  /* yazılar sola yaslı: soldaki boşluk (--kenar) dar pencerede 20px, 1440'ta 32px, 1920'de ~120px. --sol: menü hizasından kayma.
+     Geniş ekranda sütun da biraz genişler ki vitrinle arası açılmasın; teknolojiler yazısı aynı hizada başlar. */
+  .hero--full .spot { --kenar: max(20px, 32px + (100vw - 1440px) * .18); --sol: max(0px, max(var(--gutter), (100vw - 1240px) / 2) - var(--kenar)); }
+  .vt__sol { display: flex; flex-direction: column; align-items: flex-start; margin: 0 calc(var(--sol) * .35) 0 calc(-1 * var(--sol)); }
+  .hero--full .spot__band { --en: calc(min(1240px, 100vw - 2 * var(--gutter)) + 2 * var(--sol)); flex: none; width: var(--en); max-width: none; margin-inline: calc((100% - var(--en)) / 2); }
   .vt__sag { display: flex; flex-direction: column; margin-right: calc(-1 * var(--tas)); container-type: inline-size; }
   .vt__bas::before { inset: -40px -10% -90px; }
-  .vt .spot__title--cumle, .vt .vt__lede { text-align: left; } .vt .spot__title--cumle { font-size: clamp(1.5rem, min(3.05vw, 6.4vh), 2.75rem); line-height: 1.08; }
+  .vt .spot__title--cumle, .vt .vt__lede { text-align: left; } .vt .spot__title--cumle { font-size: clamp(1.5rem, min(3.05vw, 6.4vh), 3.5rem); line-height: 1.08; }
   .vt .vt__lede { margin-top: clamp(6px, 1.8vh, 18px); }
   .vt__form { grid-template-columns: minmax(0, 1fr) auto; width: 100%; margin-top: clamp(10px, 3vh, 28px); } .vt__form .vt__teklif { grid-column: 1 / -1; height: 52px; min-height: 52px; } .vt__tur { padding: 0 14px; }
   .vt .spot__kanit { justify-content: flex-start; flex-wrap: nowrap; margin: clamp(10px, 2.6vh, 24px) 0 0; }
