@@ -76,6 +76,8 @@ tr:
   canli_link: Canlı link
   ornek_ac: Örneği gezin
   ornek_etiket: Örnek tasarım
+  ornek_onceki: Önceki örnek
+  ornek_sonraki: Sonraki örnek
   deste_onceki: Önceki proje
   deste_sonraki: Sonraki proje
   deste_kart: Proje
@@ -327,6 +329,8 @@ en:
   canli_link: Live link
   ornek_ac: Explore the sample
   ornek_etiket: Sample design
+  ornek_onceki: Previous sample
+  ornek_sonraki: Next sample
   deste_onceki: Previous project
   deste_sonraki: Next project
   deste_kart: Project

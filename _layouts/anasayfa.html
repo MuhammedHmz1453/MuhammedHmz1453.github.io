@@ -522,11 +522,20 @@
         <p class="section__sub">{{ or.aciklama | escape }}</p>
         {%- endif %}
       </header>
-      <div class="ornekler">
+      <!-- Projeler'deki kart kaydırıcısının aynısı (js/main.js → setupDeste) -->
+      <div class="deste deste--ornek" data-deste data-reveal role="region" aria-roledescription="carousel" aria-label="{{ or.baslik | escape }}">
+      <div class="projects">
         {%- for o0 in or0.liste %}
         {%- assign o = or.liste[forloop.index0] | default: o0 %}
-        <article class="ornek" data-reveal style="--ornek: {{ o0.renk | default: '#d6c6a5' }}">
-          <div class="ornek__metin">
+        <article class="project ornek" data-reveal-project style="--i: {{ forloop.index0 | modulo: 3 }}; --ornek: {{ o0.renk | default: '#d6c6a5' }}" role="group" aria-roledescription="slide" aria-label="{{ t.ornek_etiket }} {{ forloop.index }} / {{ forloop.length }}: {{ o.ad | escape }}">
+          <a class="project__media ornek__gorsel" href="{{ o0.link | relative_url }}" tabindex="-1" aria-hidden="true">
+            {%- assign o_k = o0.gorsel | replace: '.webp', '-960.webp' %}{% assign o_kvar = site.static_files | where: 'path', o_k | first %}
+            <img class="project__shot ornek__masa" src="{{ o0.gorsel | relative_url }}"{% if o_kvar %} srcset="{{ o_k | relative_url }} 960w, {{ o0.gorsel | relative_url }} 1600w" sizes="(min-width: 860px) 560px, 80vw"{% endif %} alt="" width="1600" height="1000" loading="lazy" decoding="async">
+            {%- if o0.gorsel_mobil and o0.gorsel_mobil != "" %}
+            <img class="ornek__tel" src="{{ o0.gorsel_mobil | relative_url }}" alt="" width="585" height="1266" loading="lazy" decoding="async">
+            {%- endif %}
+          </a>
+          <div class="project__body">
             <p class="ornek__ust"><span class="ornek__etiket">{{ t.ornek_etiket }}</span>{{ o.tur | escape }}</p>
             <h3>{{ o.ad | escape }}</h3>
             <p>{{ o.aciklama | escape }}</p>
@@ -537,20 +546,33 @@
               {%- endfor %}
             </ul>
             {%- endif %}
-            <a class="lg-btn lg-btn--xl ornek__ac" href="{{ o0.link | relative_url }}" aria-label="{{ t.ornek_ac }}: {{ o.ad | escape }}">
-              <span>{{ t.ornek_ac }}</span>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
-            </a>
+            <div class="project__links">
+              <a class="lg-btn lg-btn--xl ornek__ac" href="{{ o0.link | relative_url }}" aria-label="{{ t.ornek_ac }}: {{ o.ad | escape }}">
+                <span>{{ t.ornek_ac }}</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+              </a>
+            </div>
           </div>
-          <a class="ornek__gorsel" href="{{ o0.link | relative_url }}" tabindex="-1" aria-hidden="true">
-            {%- assign o_k = o0.gorsel | replace: '.webp', '-960.webp' %}{% assign o_kvar = site.static_files | where: 'path', o_k | first %}
-            <img class="ornek__masa" src="{{ o0.gorsel | relative_url }}"{% if o_kvar %} srcset="{{ o_k | relative_url }} 960w, {{ o0.gorsel | relative_url }} 1600w" sizes="(min-width: 900px) 640px, 92vw"{% endif %} alt="" width="1600" height="1000" loading="lazy" decoding="async">
-            {%- if o0.gorsel_mobil and o0.gorsel_mobil != "" %}
-            <img class="ornek__tel" src="{{ o0.gorsel_mobil | relative_url }}" alt="" width="585" height="1266" loading="lazy" decoding="async">
-            {%- endif %}
-          </a>
         </article>
         {%- endfor %}
+      </div>
+      {%- if or0.liste.size > 1 %}
+      <div class="deste__kontrol" hidden>
+        <div class="deste__noktalar">
+          {%- for o in or0.liste %}
+          <button class="deste__nokta" type="button" data-deste-nokta="{{ forloop.index0 }}" aria-label="{{ o.ad | escape }}"></button>
+          {%- endfor %}
+        </div>
+        <div class="deste__oklar">
+          <button class="lg-btn lg-btn--icon deste__ok" type="button" data-deste-onceki aria-label="{{ t.ornek_onceki }}">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
+          </button>
+          <button class="lg-btn lg-btn--icon deste__ok" type="button" data-deste-sonraki aria-label="{{ t.ornek_sonraki }}">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+          </button>
+        </div>
+      </div>
+      {%- endif %}
       </div>
     </section>
     {%- endif %}

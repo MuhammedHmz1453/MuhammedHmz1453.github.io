@@ -530,17 +530,24 @@ function setupHeroGlow() {
   box.addEventListener('pointerleave', () => box.classList.remove('is-pointer'));
 }
 
-// ---------- Projeler kaydırıcısı ----------
+// ---------- Kart kaydırıcıları (Projeler ve Örnek tasarımlar) ----------
 // Ortadaki proje önde, öncekiyle sonraki yanlarda bulanık görünür. Kendiliğinden geçmez;
 // oklar, noktalar, klavye ok tuşları, yan karta tıklama ve sürükleme (fare, parmak) ile geçilir.
 function setupDeste() {
-  const kutu = document.querySelector('[data-deste]');
-  if (!kutu) return;
+  document.querySelectorAll('[data-deste]').forEach(kurDeste);
+}
+
+function kurDeste(kutu) {
   const liste = kutu.querySelector('.projects');
   const kartlar = [...liste.children].filter((el) => el.classList.contains('project'));
-  const n = kartlar.length;
+  const asil = kartlar.length;
   const kontrol = kutu.querySelector('.deste__kontrol');
-  if (n < 2 || !kontrol) return;
+  if (asil < 2 || !kontrol) return;
+  // Yalnızca iki kart varsa birer kopyaları eklenir: iki yan da dolu görünür, geçiş hep aynı yöne akar
+  if (asil === 2) {
+    kartlar.slice().forEach((k) => { const kopya = k.cloneNode(true); liste.append(kopya); kartlar.push(kopya); });
+  }
+  const n = kartlar.length;
   const noktalar = [...kutu.querySelectorAll('[data-deste-nokta]')];
   const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)');
   let aktif = 0;
@@ -583,7 +590,7 @@ function setupDeste() {
       if (onde) k.removeAttribute('aria-hidden');
       else k.setAttribute('aria-hidden', 'true');
     });
-    noktalar.forEach((d, i) => d.setAttribute('aria-current', i === aktif ? 'true' : 'false'));
+    noktalar.forEach((d, i) => d.setAttribute('aria-current', i === aktif % asil ? 'true' : 'false'));
   };
 
   const git = (hedef) => {
@@ -595,10 +602,10 @@ function setupDeste() {
 
   kutu.querySelector('[data-deste-onceki]')?.addEventListener('click', () => git(aktif - 1));
   kutu.querySelector('[data-deste-sonraki]')?.addEventListener('click', () => git(aktif + 1));
-  noktalar.forEach((d, i) => d.addEventListener('click', () => git(i)));
+  noktalar.forEach((d, i) => d.addEventListener('click', () => git(aktif + i - (aktif % asil))));
 
   // Girişteki vitrin görsellerine basınca o proje ortaya gelir
-  document.querySelectorAll('[data-proje-git], [data-hv-link]').forEach((a) => {
+  if (!kutu.classList.contains('deste--ornek')) document.querySelectorAll('[data-proje-git], [data-hv-link]').forEach((a) => {
     a.addEventListener('click', () => {
       if (a.dataset.projeGit === undefined) return; // canlı siteyi yeni sekmede açıyor
       const i = Number(a.dataset.projeGit);
