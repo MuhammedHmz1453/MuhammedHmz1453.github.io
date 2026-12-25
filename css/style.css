@@ -5452,3 +5452,30 @@ html:not(.js) .vt__form { grid-template-columns: 1fr; width: auto; }
 @media (max-width: 639px) and (max-aspect-ratio: 2/5) { .hero--full .spot { min-height: 0; } .vt { flex: none; } .vt__sahne { flex: none; height: calc((100vw - 32px) * 1.12); } }
 /* yan çevrilen telefon: kartlar burada da yok */
 @media (max-width: 1023px) and (max-height: 500px) { .vt .spot__kanit { display: none; } }
+
+/* Teklif formu: dizüstünde menünün altına tek ekranda sığacak kadar derli toplu.
+   Alan yazıları 16px kalır (telefonda dokununca ekran yakınlaşmasın), dokunma boyu en az 44px. */
+.contact .form { gap: 14px; padding: clamp(20px, 2.2vw, 28px); border-radius: 24px; }
+.form__bas { gap: 3px; padding-bottom: 0; }
+.form__baslik { font-size: clamp(1.25rem, 1.8vw, 1.4375rem); }
+.form__alt { font-size: .875rem; line-height: 1.45; }
+.contact .field-row { gap: 14px 12px; }
+.contact .field > label { margin-bottom: 5px; }
+.contact .field input, .contact .field textarea, .contact .dd__btn { min-height: 46px; padding-block: 10px; border-radius: 12px; }
+.contact .dd__btn { padding-block: 6px; }
+.contact .field textarea { height: 98px; min-height: 74px; }
+.contact .field--check { padding-top: 0; }
+.contact .check__text { line-height: 1.45; }
+.contact .form .form__gonder { min-height: 48px; margin-top: 0; }
+.contact .form__note { font-size: .78125rem; line-height: 1.45; }
+/* alçak dizüstü ekranı */
+@media (min-width: 860px) and (max-height: 720px) {
+  .contact .form { gap: 11px; padding-block: 18px; }
+  .contact .field-row { row-gap: 11px; }
+  .contact .field > label { margin-bottom: 4px; }
+  .contact .field input, .contact .field textarea, .contact .dd__btn { min-height: 44px; }
+  .contact .field textarea { height: 74px; }
+  .contact .form .form__gonder { min-height: 46px; }
+}
+/* "Teklif al"a basınca alçak ekranlarda sayfa doğrudan formun hizasına iner, form baştan sona görünür */
+@media (min-width: 960px) and (max-height: 940px) { .section.contact { scroll-margin-top: calc(8px - min(13vw, 168px) - min(6vw, 72px)); } }
