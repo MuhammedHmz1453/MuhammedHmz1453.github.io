@@ -4775,6 +4775,9 @@ a { text-decoration-color: rgba(255, 255, 255, .3); }
 .field input, .field textarea, .field select, .dd__btn, .contact .field input, .contact .field textarea, .contact .dd__btn {
   background: var(--k-kart-2); color: #fff; border-color: var(--k-alan-kenar);
 }
+/* üzerine gelince koyu kalır, yalnızca çerçeve hafif belirginleşir */
+.contact .field input:hover, .contact .field textarea:hover, .contact .dd__btn:hover { background: #18181b; }
+.contact .field :is(input, textarea):where(:not([aria-invalid="true"])):hover, .contact .dd__btn:hover { border-color: rgba(255, 255, 255, .55); }
 .contact .field input:focus, .contact .field textarea:focus, .contact .dd__btn:focus-visible, .contact .dd.is-open .dd__btn,
 .field input:focus, .field textarea:focus { background: #18181b; border-color: var(--gumus); box-shadow: 0 0 0 1px var(--gumus), 0 0 0 5px rgba(255, 255, 255, .1); }
 .contact .field :is(input, textarea)[aria-invalid="true"] { background: #1a1012; }
