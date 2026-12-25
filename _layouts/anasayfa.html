@@ -152,19 +152,6 @@
             </h1>
           </div>
           <p class="spot__lede vt__lede">{{ g.giris | escape }}</p>
-
-          <form class="vt__form" data-vt-form action="#{{ t.id.iletisim }}">
-            <div class="vt__alan">
-              <label for="vt-ad">{{ v.ad }}</label>
-              <input id="vt-ad" type="text" maxlength="26" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="{{ v.ornek_ad }}" data-vt-ad>
-            </div>
-            <div class="vt__turler" role="group" aria-label="{{ v.tur }}">
-              {%- for x in v.turler %}
-              <button type="button" class="vt__tur" data-vt-tur="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ x.ad }}</button>
-              {%- endfor %}
-            </div>
-            <a class="lg-btn lg-btn--primary vt__teklif" href="#{{ t.id.iletisim }}" data-vt-teklif><span>{{ t.ucretsiz_teklif_al }}</span></a>
-          </form>
           {%- if g.etiketler.size > 0 %}
           <ul class="spot__tags" aria-label="{{ t.one_cikan_hizmetler }}">
             {%- for e in g.etiketler %}
@@ -208,6 +195,18 @@
 
           <div class="vt__sag">
           <h2 class="vt__baslik">{{ v.baslik }}</h2>
+          <form class="vt__form" data-vt-form action="#{{ t.id.iletisim }}">
+            <div class="vt__alan">
+              <label for="vt-ad">{{ v.ad }}</label>
+              <input id="vt-ad" type="text" maxlength="26" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="{{ v.ornek_ad }}" data-vt-ad>
+            </div>
+            <div class="vt__turler" role="group" aria-label="{{ v.tur }}">
+              {%- for x in v.turler %}
+              <button type="button" class="vt__tur" data-vt-tur="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ x.ad }}</button>
+              {%- endfor %}
+            </div>
+            <a class="lg-btn lg-btn--primary vt__teklif" href="#{{ t.id.iletisim }}" data-vt-teklif><span>{{ t.ucretsiz_teklif_al }}</span></a>
+          </form>
           <div class="vt__sahne"><div class="vt__kutu">
             <span class="vt__isik" aria-hidden="true"></span>
             <div class="vt__pencere" role="img" aria-label="{{ v.gorsel }}" data-vt-gorsel>
