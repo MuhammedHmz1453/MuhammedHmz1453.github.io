@@ -1,10 +1,10 @@
 # Bu dosya yönetim panelinden (/admin) düzenlenir.
-baslik: Hizmetlerimiz
-aciklama: İşinizi internete taşıyan, hızlı ve telefona uyumlu siteler. Sıfırdan bir site ya da var olan sitenizin yenilenmesi.
+baslik: Web tasarım hizmetlerimiz
+aciklama: Kurumsal firmalardan mahalledeki kafeye, işinize uygun hızlı ve telefona uyumlu web siteleri. Sıfırdan hazırlıyor ya da eski sitenizi yeniliyoruz.
 liste:
   - ad: Kurumsal site
     ikon: kurumsal
-    aciklama: Firmanızı, hizmetlerinizi ve ekibinizi güven veren, profesyonel bir dille anlatan çok sayfalı site.
+    aciklama: Kurumsal web tasarım isteyen firmalar için hizmetlerinizi ve ekibinizi güven veren bir dille anlatan çok sayfalı site.
     maddeler:
       - Hakkımızda, hizmetler ve iletişim sayfaları
       - Firmanıza özel tasarım
@@ -18,7 +18,7 @@ liste:
       - Ürün fotoğraflarının düzenlenmesi
   - ad: İşletme sitesi
     ikon: isletme
-    aciklama: Kafe, kuaför, atölye ya da mağaza gibi yerel işletmeler için müşterinin sizi hemen bulduğu site.
+    aciklama: Restoran, kafe, berber gibi küçük işletmeler için adresin, fiyatın ve telefonun hemen bulunduğu site.
     maddeler:
       - Adres, harita ve çalışma saatleri
       - Tek dokunuşla arama ve yol tarifi
@@ -30,3 +30,15 @@ liste:
       - Yeni ve modern tasarım
       - Telefona uyum ve hız iyileştirmesi
       - İçeriklerin yeni siteye taşınması
+
+# Hizmet kartlarının altındaki "Kimler için hazırlıyoruz?" satırları (yalnızca Türkçe sayfada)
+sektorler:
+  - ad: Restoran ve kafe
+    aciklama: Güncel menü ve fiyat, çalışma saatleri, yol tarifi ve masa ayırtma isteği.
+    link: /restoran-kafe-web-sitesi/
+  - ad: Berber ve kuaför
+    aciklama: Fiyat listesi, yapılan işler ve WhatsApp'a düşen randevu isteği.
+    link: /kucuk-isletme-web-sitesi/#berber-ve-kuafor
+  - ad: Küçük işletmeler
+    aciklama: Tek sayfadan başlayan, uygun fiyatlı ve sonradan büyüyebilen siteler.
+    link: /kucuk-isletme-web-sitesi/

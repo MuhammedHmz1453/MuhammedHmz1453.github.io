@@ -110,6 +110,18 @@ collections:
                   - { label: "Şimşek (hız)", value: hiz }
               - { name: aciklama, label: Açıklama, widget: text, hint: "1–2 cümle." }
               - { name: maddeler, label: Neler var, label_singular: Madde, widget: list, required: false, hint: "Kartta tik işaretiyle görünür." }
+          - name: sektorler
+            label: Kimler için hazırlıyoruz?
+            label_singular: Sektör
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{ad}}"
+            hint: "Hizmet kartlarının altındaki satırlar (yalnızca Türkçe sayfada)."
+            fields:
+              - { name: ad, label: Ad, widget: string }
+              - { name: aciklama, label: Açıklama, widget: string }
+              - { name: link, label: Sayfa adresi, widget: string, hint: "Örnek: /restoran-kafe-web-sitesi/" }
 
       # ---------- Projeler ----------
       - name: projeler
@@ -403,9 +415,46 @@ collections:
     sortable_fields: [date, title]
     fields:
       - { name: title, label: Başlık, widget: string }
+      - { name: seo_baslik, label: Kısa Google başlığı, widget: string, required: false, hint: "Başlık 45 karakterden uzunsa Google için kısa hâlini yaz. Boş bırakırsan başlık kullanılır." }
       - { name: date, label: Yayın tarihi, widget: datetime, hint: "Gelecekteki bir tarih seçersen yazı o gün gelene kadar sitede görünmez." }
       - { name: aciklama, label: Kısa açıklama, widget: text, hint: "Blog listesinde ve Google'da görünür. 1–2 cümle." }
       - { name: body, label: Yazı, widget: markdown, hint: "Ara başlıklar için “Heading 2” kullan." }
+
+  # ---------- Hizmet sayfaları (şehir ve sektör) ----------
+  - name: sayfalar
+    label: Hizmet sayfaları
+    label_singular: Hizmet sayfası
+    icon: location_on
+    description: "Yalova, Bursa, restoran/kafe ve küçük işletme sayfaları. Paket fiyatları kendiliğinden Paketler'den gelir. Yalnızca şehir adı değişen kopya sayfa açma; Google bunu spam sayar."
+    folder: sayfalar
+    create: false
+    delete: false
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: Sayfa başlığı, widget: string }
+      - { name: seo_baslik, label: Google başlığı, widget: string, hint: "45 karakteri geçmesin; sonuna site adı kendiliğinden eklenir." }
+      - { name: kisa_ad, label: Kısa ad, widget: string, hint: "Alt bilgide ve bağlantılarda görünür." }
+      - { name: aciklama, label: Google açıklaması, widget: text, hint: "En çok 160 karakter." }
+      - { name: giris, label: Giriş cümlesi, widget: text }
+      - { name: whatsapp, label: Hazır WhatsApp mesajı, widget: string }
+      - { name: ornekler, label: Gösterilecek örnekler, label_singular: Örnek, widget: list, required: false, hint: "Örnek tasarımın adı: Kıvrım, Tutam, Sini, Perdah" }
+      - { name: guncelleme, label: Son güncelleme (yıl-ay-gün), widget: string, hint: "Sayfayı değiştirince bugünün tarihini yaz. Örnek: 2026-12-25" }
+      - { name: body, label: Yazı, widget: markdown, hint: "Ara başlıklar için Heading 2 kullan." }
+      - name: sss
+        label: Sık sorulan sorular
+        label_singular: Soru
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{soru}}"
+        fields:
+          - { name: soru, label: Soru, widget: string }
+          - { name: cevap, label: Cevap, widget: text }
+      - { name: layout, widget: hidden, default: hizmet }
+      - { name: lang, widget: hidden, default: tr }
+      - { name: sira, label: Sıra, widget: number, value_type: int, hint: "Alt bilgideki sırası." }
+      - { name: permalink, label: Sayfa adresi, widget: string, hint: "Değiştirme: adres değişirse Google'daki kayıt boşa düşer." }
+      - { name: sehir, label: Şehir, widget: string, required: false, hint: "Yalnızca şehir sayfalarında." }
 
   - name: site_en
     label: English (İngilizce site)

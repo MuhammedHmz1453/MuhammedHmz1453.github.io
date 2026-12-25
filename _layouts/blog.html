@@ -1,9 +1,9 @@
 ---
 ---
 {%- assign t = site.data.arayuz.tr -%}
-{%- include blog-bas.html baslik=page.title aciklama=t.blog_alt -%}
+{%- include blog-bas.html baslik=page.title seo_baslik=page.seo_baslik aciklama=page.aciklama -%}
   <main class="legal blog container" id="icerik">
-    <a class="legal__back" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> {{ t.ana_sayfaya_don }}</a>
+    {% include kirinti.html ad=t.blog %}
     <header class="legal__head">
       <p class="legal__eyebrow">{{ t.blog_ust }}</p>
       <h1>{{ t.blog_baslik }}</h1>

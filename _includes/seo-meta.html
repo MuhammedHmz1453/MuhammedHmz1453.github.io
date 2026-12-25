@@ -1,0 +1,28 @@
+{%- comment %}
+  Her sayfanın <head> bölümündeki ortak SEO etiketleri: başlık, açıklama, canonical, Open Graph ve Twitter kartı.
+  include.baslik (tam sekme başlığı), include.aciklama, include.tur (website/article), include.locale (tr_TR/en_US)
+{% endcomment -%}
+{%- assign sm_ad = site.data.genel.site_adi | default: "Karaca Design" -%}
+{%- assign sm_url = page.url | replace: "index.html", "" | absolute_url -%}
+{%- capture sm_gorsel %}{{ '/assets/og.jpg' | absolute_url }}?v=4{% endcapture -%}
+{%- if include.locale == "en_US" %}{% assign sm_alt = "Karaca Design: website shown in a browser and on a phone" %}{% else %}{% assign sm_alt = "Karaca Design: tarayıcıda ve telefonda web sitesi görünümü" %}{% endif -%}
+<title>{{ include.baslik | escape }}</title>
+  <meta name="description" content="{{ include.aciklama | escape }}">
+  <link rel="canonical" href="{{ sm_url }}">
+  <meta property="og:type" content="{{ include.tur | default: 'website' }}">
+  <meta property="og:locale" content="{{ include.locale | default: 'tr_TR' }}">
+  <meta property="og:site_name" content="{{ sm_ad | escape }}">
+  <meta property="og:title" content="{{ include.baslik | escape }}">
+  <meta property="og:description" content="{{ include.aciklama | escape }}">
+  <meta property="og:url" content="{{ sm_url }}">
+  <meta property="og:image" content="{{ sm_gorsel }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ sm_alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ include.baslik | escape }}">
+  <meta name="twitter:description" content="{{ include.aciklama | escape }}">
+  <meta name="twitter:image" content="{{ sm_gorsel }}">
+  <meta name="twitter:image:alt" content="{{ sm_alt }}">
+  <!-- Site GitHub Pages'te de yayınlanıyor; o kopyaya gelen asıl adrese gider (aynı içerik iki adreste durmasın) -->
+  <script>if (/\.github\.io$/.test(location.hostname)) location.replace('{{ site.url }}' + location.pathname + location.search + location.hash);</script>

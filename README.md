@@ -61,6 +61,12 @@ GitHub Pages siteyi **Jekyll** ile oluşturur: `_data/` klasöründeki içerik, 
 
 İçerik dışında tasarımı değiştirmek istersen `css/style.css` (renkler en üstteki `:root` değişkenlerinde) ve `index.html` dosyalarını düzenle.
 
+## Hizmet sayfaları ve SEO
+
+- Yalova, Bursa, restoran/kafe ve küçük işletme sayfaları `sayfalar/` klasöründedir; panelde "Hizmet sayfaları" altında düzenlenir.
+- Google başlıkları, açıklamalar ve paylaşım etiketleri `_includes/seo-meta.html`, yapılandırılmış veri `_includes/yapisal-veri.html` dosyasındadır.
+- `sitemap.xml` yeni sayfa ve yazıları kendiliğinden ekler. `_plugins/css-kucult.rb` yayında CSS dosyasını küçültür.
+
 ## Yayın
 
 Site **Vercel**'de yayında: **https://karacadesign.vercel.app**

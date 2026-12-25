@@ -1,6 +1,7 @@
 {%- comment %}
-  Arama motorları için yapılandırılmış veri (JSON-LD): bu sitenin bir web tasarım hizmeti olduğunu,
-  kimin sunduğunu, hangi dillerde ve hangi paketlerle sunulduğunu anlatır. Ziyaretçiye görünmez.
+  Arama motorları için yapılandırılmış veri (JSON-LD): sitenin adını (WebSite), işletmeyi (Organization),
+  kurucusunu ve paketleri anlatır. Ziyaretçiye görünmez. ProfessionalService/LocalBusiness kullanılmıyor: o türler
+  gerçek bir iş yeri adresi ister; hizmet uzaktan verildiği için adres, yorum ya da puan yazılmaz.
   Bilgiler paneldeki içerikten gelir; elle değiştirmeye gerek yok.
 {% endcomment -%}
 {%- assign kok = '/' | absolute_url -%}
@@ -14,8 +15,9 @@
       "@id": "{{ kok }}#website",
       "url": {{ kok | jsonify }},
       "name": {{ g0.site_adi | default: tam_ad | jsonify }},
+      "alternateName": ["karacadesign", "karacadesign.vercel.app"],
       "inLanguage": ["tr", "en"],
-      "publisher": { "@id": "{{ kok }}#hizmet" }
+      "publisher": { "@id": "{{ kok }}#kurum" }
     },
     {
       "@type": "Person",
@@ -28,17 +30,17 @@
       {%- endif %}
     },
     {
-      "@type": "ProfessionalService",
-      "@id": "{{ kok }}#hizmet",
+      "@type": "Organization",
+      "@id": "{{ kok }}#kurum",
       "name": {{ g0.site_adi | default: tam_ad | jsonify }},
       "description": {{ g.seo_aciklama | jsonify }},
-      "url": {{ sayfa | jsonify }},
-      "logo": {{ '/assets/apple-touch-icon.png' | absolute_url | jsonify }},
+      "url": {{ kok | jsonify }},
+      "logo": { "@type": "ImageObject", "url": {{ '/assets/logo.png' | absolute_url | jsonify }}, "width": 512, "height": 512 },
       "image": {{ '/assets/og.jpg' | absolute_url | jsonify }},
       "email": {{ i0.eposta | jsonify }},
       "founder": { "@id": "{{ kok }}#kisi" },
       "areaServed": { "@type": "Country", "name": "Türkiye" },
-      "availableLanguage": ["Turkish", "English"],
+      "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "email": {{ i0.eposta | jsonify }}, "availableLanguage": ["tr", "en"] },
       "knowsAbout": [{% for sv in hz.liste %}{{ sv.ad | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
       {%- if fy.paketler.size > 0 -%},
       "hasOfferCatalog": {

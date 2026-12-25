@@ -1,5 +1,6 @@
 ---
 title: Web sitesi yaptırmadan önce hazırlamanız gereken 5 şey
+seo_baslik: Site yaptırmadan önce hazırlanacak 5 şey
 date: 2026-12-20 09:30:00 +0300
 aciklama: "Siteniz daha hızlı ve sorunsuz hazırlansın diye işe başlamadan önce toparlamanız gereken beş şey: amaç, metinler, fotoğraflar, logo ve iletişim bilgileri."
 ---

@@ -3,15 +3,15 @@
 {%- assign t = site.data.arayuz.tr -%}
 {%- assign g = site.data.genel -%}
 {%- capture yapisal -%}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.aciklama | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.guncelleme | default: page.date | date_to_xmlschema }}","inLanguage":"tr","url":"{{ page.url | absolute_url }}","image":"{{ '/assets/og.jpg' | absolute_url }}","author":{"@type":"Organization","name":{{ g.site_adi | default: "Karaca Design" | jsonify }},"url":"{{ '/' | absolute_url }}"},"publisher":{"@type":"Organization","name":{{ g.site_adi | default: "Karaca Design" | jsonify }},"logo":{"@type":"ImageObject","url":"{{ '/assets/logo.png' | absolute_url }}"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":"{{ page.url | absolute_url }}","headline":{{ page.title | jsonify }},"description":{{ page.aciklama | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.guncelleme | default: page.date | date_to_xmlschema }}","inLanguage":"tr","url":"{{ page.url | absolute_url }}","image":"{{ page.gorsel | default: '/assets/og.jpg' | absolute_url }}","author":{"@type":"Organization","@id":"{{ '/' | absolute_url }}#kurum","name":{{ g.site_adi | default: "Karaca Design" | jsonify }},"url":"{{ '/' | absolute_url }}"},"publisher":{"@type":"Organization","@id":"{{ '/' | absolute_url }}#kurum","name":{{ g.site_adi | default: "Karaca Design" | jsonify }},"logo":{"@type":"ImageObject","url":"{{ '/assets/logo.png' | absolute_url }}"}}}</script>
 {%- endcapture -%}
-{%- include blog-bas.html baslik=page.title aciklama=page.aciklama tur="article" ek=yapisal -%}
+{%- include blog-bas.html baslik=page.title aciklama=page.aciklama seo_baslik=page.seo_baslik tur="article" ek=yapisal -%}
   <main class="legal yazi container" id="icerik">
-    <a class="legal__back" href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">←</span> {{ t.blog_geri }}</a>
+    {% include kirinti.html ust_ad=t.blog ust_url="/blog/" ad=page.title %}
     <header class="legal__head">
       <p class="legal__eyebrow">{{ t.blog }}</p>
       <h1>{{ page.title | escape }}</h1>
-      <p class="legal__meta">{% include blog-tarih.html tarih=page.date icerik=content %}</p>
+      <p class="legal__meta">{{ g.site_adi | escape }} · {% include blog-tarih.html tarih=page.date icerik=content %}</p>
     </header>
     <article class="legal__body yazi__govde">
       {{ content }}

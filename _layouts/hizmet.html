@@ -1,0 +1,88 @@
+---
+# Hizmet sayfaları (şehir ve sektör): /yalova-web-tasarim/, /restoran-kafe-web-sitesi/ …
+# İçerik "sayfalar" klasöründeki .md dosyalarından, paket fiyatları _data/fiyatlar.yml'den, örnekler _data/ornekler.yml'den gelir.
+---
+{%- assign t = site.data.arayuz.tr -%}
+{%- assign g = site.data.genel -%}
+{%- assign wa = site.data.iletisim.whatsapp | default: "" | remove: " " | remove: "-" | remove: "(" | remove: ")" | remove: "+" -%}
+{%- assign wa_ilk = wa | slice: 0 -%}
+{%- if wa_ilk == "0" %}{% assign wa = wa | prepend: "9" %}{% elsif wa_ilk == "5" %}{% assign wa = wa | prepend: "90" %}{% endif -%}
+{%- capture yapisal -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":{{ page.kisa_ad | jsonify }},"serviceType":"Web tasarım","description":{{ page.aciklama | jsonify }},"url":"{{ page.url | absolute_url }}","provider":{"@type":"Organization","@id":"{{ '/' | absolute_url }}#kurum","name":{{ g.site_adi | jsonify }},"url":"{{ '/' | absolute_url }}"},"areaServed":{% if page.sehir %}{"@type":"AdministrativeArea","name":{{ page.sehir | jsonify }}}{% else %}{"@type":"Country","name":"Türkiye"}{% endif %}}</script>
+{%- endcapture -%}
+{%- include blog-bas.html baslik=page.title seo_baslik=page.seo_baslik aciklama=page.aciklama ek=yapisal -%}
+  <main class="legal hizmet container" id="icerik">
+    {% include kirinti.html ad=page.kisa_ad %}
+    <header class="legal__head">
+      <h1>{{ page.title | escape }}</h1>
+      <p class="hizmet__giris">{{ page.giris | escape }}</p>
+      <div class="hizmet__dugmeler">
+        <a class="lg-btn lg-btn--xl lg-btn--primary" href="{{ '/' | relative_url }}#{{ t.id.iletisim }}"><span>{{ t.ucretsiz_teklif_al }}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        {%- if wa != "" %}
+        <a class="hizmet__wa" href="https://wa.me/{{ wa }}?text={{ page.whatsapp | default: t.whatsapp_mesaj | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">{{ t.whatsapp_yaz }}</a>
+        {%- endif %}
+      </div>
+    </header>
+
+    <article class="legal__body yazi__govde">
+      {{ content }}
+    </article>
+
+    {%- if page.ornekler.size > 0 %}
+    <section class="hizmet__bolum" aria-labelledby="ornek-baslik">
+      <h2 id="ornek-baslik">Örnek tasarımlar</h2>
+      <p>Bu siteleri fikir vermesi için hazırladık. İşletmeler hayali, siteler gerçekten çalışıyor.</p>
+      <ul class="hizmet__ornekler">
+        {%- for ad in page.ornekler %}
+        {%- assign o = site.data.ornekler.liste | where: "ad", ad | first %}
+        {%- if o %}
+        <li><a href="{{ o.link | relative_url }}">
+          <img src="{{ o.gorsel | relative_url }}" srcset="{{ o.gorsel | replace: '.webp', '-960.webp' | relative_url }} 960w, {{ o.gorsel | relative_url }} 1600w" sizes="(min-width: 860px) 400px, (min-width: 640px) 46vw, 92vw" alt="{{ o.ad | escape }}: {{ o.tur | escape }} {{ t.ornek_gorsel }}" width="1600" height="1000" loading="lazy" decoding="async">
+          <span><b>{{ o.ad | escape }}</b><small>{{ o.tur | escape }} · {{ t.ornek_etiket }}</small></span>
+        </a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    <section class="hizmet__bolum" aria-labelledby="paket-baslik">
+      <h2 id="paket-baslik">Paketler ve fiyatlar</h2>
+      <ul class="hizmet__paketler">
+        {%- for p in site.data.fiyatlar.paketler %}
+        <li><b>{{ p.ad | escape }}</b><span>{{ p.aciklama | escape }}</span><strong>{{ p.fiyat | default: t.teklife_gore | escape }}</strong></li>
+        {%- endfor %}
+      </ul>
+      <p>Fiyatlar tek seferliktir. <a href="{{ '/' | relative_url }}#{{ t.id.fiyatlar }}">Paketleri karşılaştırın ve fiyatınızı hesaplayın</a></p>
+    </section>
+
+    {%- if page.sss.size > 0 %}
+    <section class="hizmet__bolum" aria-labelledby="soru-baslik">
+      <h2 id="soru-baslik">{{ site.data.sss.baslik | escape }}</h2>
+      {%- for s in page.sss %}
+      <h3>{{ s.soru | escape }}</h3>
+      <p>{{ s.cevap | escape }}</p>
+      {%- endfor %}
+    </section>
+    {%- endif %}
+
+    <aside class="yazi__cta">
+      <div>
+        <h2>{{ t.blog_cta_baslik }}</h2>
+        <p>{{ t.blog_cta_alt }}</p>
+      </div>
+      <a class="lg-btn lg-btn--xl lg-btn--primary" href="{{ '/' | relative_url }}#{{ t.id.iletisim }}"><span>{{ t.teklif_al }}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </aside>
+
+    <nav class="yazi__diger" aria-labelledby="diger-baslik">
+      <h2 id="diger-baslik">Bunlara da bakın</h2>
+      <ul>
+        {%- assign digerleri = site.pages | where: "layout", "hizmet" | where_exp: "x", "x.url != page.url" | sort: "sira" %}
+        {%- for x in digerleri %}
+        <li><a href="{{ x.url | relative_url }}"><span>{{ x.kisa_ad | escape }}</span></a></li>
+        {%- endfor %}
+        <li><a href="{{ '/blog/' | relative_url }}"><span>Blog: web sitesi rehberleri</span></a></li>
+      </ul>
+    </nav>
+  </main>
+{%- include blog-alt.html %}

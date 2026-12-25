@@ -2,7 +2,8 @@
 layout: null
 permalink: /sitemap.xml
 ---
-{%- comment %} Arama motorları için site haritası. Her sayfanın Türkçe ve İngilizce eşi birbirine bağlanır. {% endcomment -%}
+{%- comment %} Arama motorları için site haritası. Her sayfanın Türkçe ve İngilizce eşi birbirine bağlanır.
+    lastmod yalnızca gerçek değişiklik tarihi bilinen sayfalara yazılır (yasal sayfalarda yok); yanlış tarih Google'ın bu bilgiye güvenmemesine yol açar. {% endcomment -%}
 {%- assign tarih = site.time | date_to_xmlschema -%}
 {%- capture ciftler -%}
 /|/en/|1.0;/kvkk-aydinlatma-metni/|/en/privacy-notice/|0.3;/cerez-politikasi/|/en/cookie-policy/|0.3;/gizlilik-politikasi/|/en/privacy-policy/|0.3
@@ -15,13 +16,23 @@ permalink: /sitemap.xml
 {%- for adres in (0..1) %}
   <url>
     <loc>{{ p[adres] | absolute_url }}</loc>
+    {%- if p[0] == "/" %}
     <lastmod>{{ tarih }}</lastmod>
+    {%- endif %}
     <priority>{{ p[2] }}</priority>
     <xhtml:link rel="alternate" hreflang="tr" href="{{ p[0] | absolute_url }}"/>
     <xhtml:link rel="alternate" hreflang="en" href="{{ p[1] | absolute_url }}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="{{ p[0] | absolute_url }}"/>
   </url>
 {%- endfor -%}
+{%- endfor %}
+{%- assign hizmet_sayfalari = site.pages | where: "layout", "hizmet" | sort: "sira" -%}
+{%- for h in hizmet_sayfalari %}
+  <url>
+    <loc>{{ h.url | absolute_url }}</loc>
+    <lastmod>{{ h.guncelleme | date: "%Y-%m-%d" }}</lastmod>
+    <priority>0.8</priority>
+  </url>
 {%- endfor %}
 {%- if site.posts.size > 0 %}
   <url>
