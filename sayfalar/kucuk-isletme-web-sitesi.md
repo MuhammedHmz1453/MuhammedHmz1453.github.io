@@ -4,7 +4,7 @@ lang: tr
 sira: 2
 ilgili: [/restoran-kafe-web-sitesi/, /kisisel-portfoy-sitesi/, /e-ticaret-sitesi/]
 permalink: /kucuk-isletme-web-sitesi/
-guncelleme: 2026-12-25
+guncelleme: 2026-12-26
 title: Küçük işletmeler için uygun fiyatlı web sitesi
 seo_baslik: Küçük İşletmeler İçin Uygun Fiyatlı Web Sitesi
 kisa_ad: Küçük işletme web sitesi

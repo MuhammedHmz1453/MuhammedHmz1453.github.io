@@ -5,7 +5,7 @@ sira: 8
 ilgili: [/kurumsal-web-sitesi/, /e-ticaret-sitesi/, /yalova-web-tasarim/]
 permalink: /bursa-web-tasarim/
 sehir: Bursa
-guncelleme: 2026-12-25
+guncelleme: 2026-12-26
 title: Bursa web tasarım
 seo_baslik: Bursa Web Tasarım ve Kurumsal Web Sitesi
 kisa_ad: Bursa web tasarım
