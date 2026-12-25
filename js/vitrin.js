@@ -200,18 +200,25 @@
 
   // ---------- hareket: yalnızca görünürken çizilir; saç hep, ustura yerine varana kadar ----------
   const durdu = () => document.hidden || azHareket.matches || spot.classList.contains('is-durdu') || spot.classList.contains('is-elle-durdu');
-  let calisiyor = false, sonKare = 0;
+  // Sayfa kayarken saç ve köpük çizimi bekler, durunca kaldığı yerden sürer: her karede tuvali baştan çizmek kaydırmayı takıltıyordu.
+  // "saat" yalnızca çizim sürerken ilerler ki beklemeden sonra saç bir anda başka yere atlamasın.
+  let calisiyor = false, sonKare = 0, saat = 0, kayiyor = false, kaymaZaman = 0;
+  addEventListener('scroll', () => {
+    kayiyor = true; clearTimeout(kaymaZaman);
+    kaymaZaman = setTimeout(() => { kayiyor = false; if (!durdu()) calistir(); sonraki(); }, 220);
+  }, { passive: true });
   function kare(z) {
+    if (kayiyor) { calisiyor = false; return; }
     if (tur === BERBER && !durdu()) {
       if (z - sonKare < 30) { requestAnimationFrame(kare); return; } sonKare = z; let suruyor = false;
       ekranlar.forEach((e) => { if (e.el.clientWidth && e.kopuk.adim()) { e.kopuk.ciz(); suruyor = true; } });
       if (suruyor) requestAnimationFrame(kare); else calisiyor = false; return;
     }
-    if (tur !== KUAFOR || durdu()) { calisiyor = false; if (tur === KUAFOR) ekranlar.forEach((e) => { e.sac.uz = 1; if (e.el.clientWidth) e.sac.ciz(z / 1000); }); return; }
+    if (tur !== KUAFOR || durdu()) { calisiyor = false; if (tur === KUAFOR) ekranlar.forEach((e) => { e.sac.uz = 1; if (e.el.clientWidth) e.sac.ciz(saat); }); return; }
     requestAnimationFrame(kare); if (z - sonKare < 30) return; // saniyede ~30 kare yeter
-    sonKare = z; ekranlar.forEach((e) => { if (!e.el.clientWidth) return; e.sac.uz += (1 - e.sac.uz) * .1; e.sac.ruzgar *= .93; e.sac.ciz(z / 1000); });
+    saat += Math.min(100, z - sonKare) / 1000; sonKare = z; ekranlar.forEach((e) => { if (!e.el.clientWidth) return; e.sac.uz += (1 - e.sac.uz) * .1; e.sac.ruzgar *= .93; e.sac.ciz(saat); });
   }
-  function calistir() { if ((tur === KUAFOR || (tur === BERBER && !durdu())) && !calisiyor) { calisiyor = true; requestAnimationFrame(kare); } }
+  function calistir() { if (!kayiyor && (tur === KUAFOR || (tur === BERBER && !durdu())) && !calisiyor) { calisiyor = true; requestAnimationFrame(kare); } }
   $('.vt__sahne').addEventListener('pointermove', (e) => { 
     if (tur === KUAFOR) ekranlar.forEach((x) => { x.sac.ruzgar = Math.max(-1, Math.min(1, x.sac.ruzgar + e.movementX * .006)); });
     if (tur === BERBER) { const r = ekranlar[0].el.getBoundingClientRect(), o = Math.max(0, Math.min(1, ((e.clientX - r.left) / r.width - .07) / .86)); ekranlar.forEach((x) => { x.kopuk.hedef = o; }); calistir(); } // ustura fareyi izler
@@ -219,7 +226,7 @@
 
   // ---------- kendiliğinden geçiş ----------
   const SURE = 5500; let zaman = 0;
-  function sonraki() { clearTimeout(zaman); if (secildi || durdu()) return; zaman = setTimeout(() => { if (secildi || durdu()) return; turSec((tur + 1) % TUR.length, true); sonraki(); }, SURE); }
+  function sonraki() { clearTimeout(zaman); if (secildi || durdu()) return; zaman = setTimeout(() => { if (secildi || durdu() || kayiyor) return; turSec((tur + 1) % TUR.length, true); sonraki(); }, SURE); }
   const sec = () => { secildi = true; clearTimeout(zaman); };
 
   girdi.addEventListener('focus', () => { sec(); yaziTipleri(); kok.classList.add('is-yaziyor'); });
