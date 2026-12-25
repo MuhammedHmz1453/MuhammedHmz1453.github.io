@@ -1,0 +1,46 @@
+---
+# Projeler sayfası (/projeler/). İçerik _data/projeler.yml dosyasından (panelde Projeler) gelir.
+---
+{%- assign t = site.data.arayuz.tr -%}
+{%- include blog-bas.html baslik=page.title seo_baslik=page.seo_baslik aciklama=page.aciklama -%}
+  <main class="legal hizmet container" id="icerik">
+    {% include kirinti.html ad=page.kisa_ad %}
+    <header class="legal__head">
+      <h1>{{ page.title | escape }}</h1>
+      <p class="hizmet__giris">{{ page.giris | escape }}</p>
+    </header>
+
+    {%- for p in site.data.projeler.liste %}
+    <article class="vaka" aria-labelledby="vaka-{{ forloop.index }}">
+      {%- if p.gorsel and p.gorsel != "" %}
+      {%- assign r_alt = p.ad | append: " web sitesinin ana sayfası" %}
+      <a class="vaka__gorsel" href="{{ p.demo | escape }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% include resim.html src=p.gorsel alt=r_alt sizes="(min-width: 900px) 820px, 92vw" %}</a>
+      {%- endif %}
+      <h2 id="vaka-{{ forloop.index }}">{{ p.ad | escape }}{% if p.iliski %} <small>{{ p.iliski | escape }}</small>{% endif %}</h2>
+      <p>{{ p.aciklama | escape }}</p>
+      {%- if p.amac %}
+      <h3>Amaç</h3>
+      <p>{{ p.amac | escape }}</p>
+      {%- endif %}
+      {%- if p.cozum %}
+      <h3>Ne yaptık?</h3>
+      <p>{{ p.cozum | escape }}</p>
+      {%- endif %}
+      <p class="vaka__linkler">
+        <a href="{{ p.demo | escape }}" target="_blank" rel="noopener">{{ p.ad | escape }} sitesini açın</a>
+        {%- if p.hizmet %}
+        <a href="{{ p.hizmet | relative_url }}">Benzeri için: {{ p.hizmet_ad | escape }}</a>
+        {%- endif %}
+      </p>
+    </article>
+    {%- endfor %}
+
+    <section class="hizmet__bolum" aria-labelledby="ornek-baslik">
+      <h2 id="ornek-baslik">Örnek tasarımlar</h2>
+      <p>Bunlar müşteri işi değil. Hayali işletmeler için, farklı mesleklere neler yapılabileceğini göstermek üzere hazırladık.</p>
+      {% include ornek-kartlari.html liste=site.data.ornekler.liste %}
+    </section>
+
+    {% include teklif-kutusu.html %}
+  </main>
+{%- include blog-alt.html %}

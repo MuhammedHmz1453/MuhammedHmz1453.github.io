@@ -32,6 +32,6 @@ Hayır. Sosyal medya ve web sitesi birbirinin rakibi değil, tamamlayıcısıdı
 
 ## Nereden başlamalı?
 
-Her işletmenin büyük bir siteye ihtiyacı yoktur. Çoğu küçük işletme için işini, iletişim bilgilerini ve birkaç fotoğrafı gösteren tek sayfalık, hızlı bir site iyi bir başlangıçtır. İşiniz büyüdükçe sitenizi de büyütebilirsiniz.
+Her işletmenin büyük bir siteye ihtiyacı yoktur. Çoğu [küçük işletme için](/kucuk-isletme-web-sitesi/) işini, iletişim bilgilerini ve birkaç fotoğrafı gösteren tek sayfalık, hızlı bir site iyi bir başlangıçtır. İşiniz büyüdükçe sitenizi de büyütebilirsiniz.
 
 Sizin işiniz için nasıl bir sitenin uygun olacağından emin değilseniz, bize ihtiyacınızı anlatmanız yeterli; size özel ücretsiz bir teklif hazırlayalım.

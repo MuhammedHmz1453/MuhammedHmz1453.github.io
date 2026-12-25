@@ -24,7 +24,7 @@ Cevapların yazılı olması iki tarafı da korur. Bir WhatsApp mesajı bile hi�
 
 ## 3. Her yıl ne ödeyeceksiniz?
 
-Tasarım ücreti bir kez ödenir ama bazı giderler tekrar eder: alan adı yenilemesi, barındırma ve isterseniz bakım. İlk yıl ucuz görünen paketlerin ikinci yıl fiyatını mutlaka sorun.
+Tasarım ücreti bir kez ödenir ama bazı giderler tekrar eder: alan adı yenilemesi, barındırma ve isterseniz [bakım](/web-sitesi-bakim/). İlk yıl ucuz görünen paketlerin ikinci yıl fiyatını mutlaka sorun.
 
 ## 4. Yaptığı siteleri telefondan açın
 
@@ -36,7 +36,7 @@ Ekran görüntüsüne değil, çalışan siteye bakın. Kendi telefonunuzdan, mo
 
 ## 6. Kişisel veriler ve yasal metinler
 
-Sitede iletişim formu varsa ziyaretçinin adını ve e-postasını topluyorsunuz demektir. Bu yüzden KVKK aydınlatma metni gerekir. Kendi sitenizden satış yapacaksanız mesafeli satış sözleşmesi gibi ek yükümlülükler de doğar. Bu konularda bir uzmana danışmanızı öneririz.
+Sitede iletişim formu varsa ziyaretçinin adını ve e-postasını topluyorsunuz demektir. Bu yüzden KVKK aydınlatma metni gerekir. [Kendi sitenizden satış](/e-ticaret-sitesi/) yapacaksanız mesafeli satış sözleşmesi gibi ek yükümlülükler de doğar. Bu konularda bir uzmana danışmanızı öneririz.
 
 ## 7. Teslim günü kontrol listesi
 

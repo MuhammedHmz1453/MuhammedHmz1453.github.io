@@ -4,6 +4,8 @@ aciklama: Aklınızdaki soru burada yoksa bize yazmanız yeterli.
 sorular:
   - soru: Bir site ne kadar sürede hazır olur?
     cevap: Sitenin büyüklüğüne ve içeriklerin hazır olmasına göre değişir. Tanışma görüşmesinden sonra size tahmini bir süre söyleriz.
+  - soru: Web sitesi yaptırmak için aynı şehirde olmamız gerekiyor mu?
+    cevap: Hayır. Türkiye'nin her yerine uzaktan hizmet veriyoruz. Görüşme, tasarım onayı ve teslim WhatsApp ve e-posta üzerinden yürür.
   - soru: Fiyat neye göre belirleniyor?
     cevap: Sayfa sayısına, istediğiniz özelliklere ve tasarımın kapsamına göre. Ne istediğinizi anlattıktan sonra size özel bir teklif hazırlarız.
   - soru: Site telefonda düzgün görünür mü?

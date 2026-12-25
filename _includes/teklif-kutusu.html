@@ -1,0 +1,9 @@
+{%- comment %} Yazı ve hizmet sayfalarının sonundaki teklif kutusu {% endcomment -%}
+{%- assign tk = site.data.arayuz.tr -%}
+<aside class="yazi__cta">
+      <div>
+        <h2>{{ tk.blog_cta_baslik }}</h2>
+        <p>{{ tk.blog_cta_alt }}</p>
+      </div>
+      <a class="lg-btn lg-btn--xl lg-btn--primary" href="{{ '/' | relative_url }}#{{ tk.id.iletisim }}"><span>{{ tk.teklif_al }}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </aside>

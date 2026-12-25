@@ -34,6 +34,12 @@ permalink: /sitemap.xml
     <priority>0.8</priority>
   </url>
 {%- endfor %}
+{%- assign proje_sayfasi = site.pages | where: "layout", "projeler" | first %}
+  <url>
+    <loc>{{ proje_sayfasi.url | absolute_url }}</loc>
+    <lastmod>{{ proje_sayfasi.guncelleme | date: "%Y-%m-%d" }}</lastmod>
+    <priority>0.7</priority>
+  </url>
 {%- if site.posts.size > 0 %}
   <url>
     <loc>{{ '/blog/' | absolute_url }}</loc>

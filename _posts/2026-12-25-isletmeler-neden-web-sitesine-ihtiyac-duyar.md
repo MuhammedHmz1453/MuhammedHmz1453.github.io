@@ -26,7 +26,7 @@ Yani sitenin ilk görevi yeni müşteri bulmak değil, **sizi zaten duymuş kiş
 | Mağaza | Bu üründen var mı? | Ürünleri göstermek |
 | Üretici, tedarikçi | Bu işi yapabilir mi? | Kapasite ve belgeyi anlatmak |
 
-Kendi satırınızı bulduğunuzda sitede neyin en üstte duracağını da bulmuş olursunuz. Gerisi ikinci plandadır.
+Son satırdaysanız [kurumsal web sitesi](/kurumsal-web-sitesi/) sayfasındaki sayfa planı işinize yarar. Kendi satırınızı bulduğunuzda sitede neyin en üstte duracağını da bulmuş olursunuz. Gerisi ikinci plandadır.
 
 ## Aynı soruları cevaplamaktan kurtulursunuz
 

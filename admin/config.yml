@@ -110,9 +110,10 @@ collections:
                   - { label: "Şimşek (hız)", value: hiz }
               - { name: aciklama, label: Açıklama, widget: text, hint: "1–2 cümle." }
               - { name: maddeler, label: Neler var, label_singular: Madde, widget: list, required: false, hint: "Kartta tik işaretiyle görünür." }
+              - { name: link, label: Ayrıntı sayfası, widget: string, required: false, hint: "Örnek: /kurumsal-web-sitesi/" }
           - name: sektorler
-            label: Kimler için hazırlıyoruz?
-            label_singular: Sektör
+            label: Diğer hizmetler
+            label_singular: Hizmet
             widget: list
             required: false
             collapsed: true
@@ -120,6 +121,7 @@ collections:
             hint: "Hizmet kartlarının altındaki satırlar (yalnızca Türkçe sayfada)."
             fields:
               - { name: ad, label: Ad, widget: string }
+              - { name: ikon, label: Simge, widget: string, required: false, hint: "Teklif formundaki listede görünür: isletme, tasarim, bakim, mobil" }
               - { name: aciklama, label: Açıklama, widget: string }
               - { name: link, label: Sayfa adresi, widget: string, hint: "Örnek: /restoran-kafe-web-sitesi/" }
 
@@ -140,6 +142,11 @@ collections:
             hint: "Bir projeye tıklayınca açılır. Sırasını değiştirmek için tutup sürükle."
             fields:
               - { name: ad, label: Proje adı, widget: string }
+              - { name: iliski, label: Kimin projesi, widget: string, required: false, hint: "Örnek: Kendi mağazamız. Müşteri işiyse yalnızca izin aldıysan yaz." }
+              - { name: amac, label: Amaç, widget: text, required: false, hint: "Projeler sayfasında (/projeler/) görünür." }
+              - { name: cozum, label: "Ne yaptık?", widget: text, required: false }
+              - { name: hizmet_ad, label: İlgili hizmetin adı, widget: string, required: false }
+              - { name: hizmet, label: İlgili hizmet sayfası, widget: string, required: false }
               - { name: aciklama, label: Açıklama, widget: text, hint: "Proje ne yapıyor? 1–2 cümle yeter." }
               - { name: ozellikler, label: Öne çıkan özellikler, label_singular: Özellik, widget: list, required: false, hint: "Kartta tik işaretiyle görünür. Örnek: Google ile giriş ve puan sistemi" }
               - { name: etiketler, label: Proje etiketleri, label_singular: Etiket, widget: list, required: false, hint: "Müşterinin anlayacağı kısa etiketler, ilk 3 tanesi görünür. Örnek: Online mağaza, Üyelik" }
@@ -425,7 +432,7 @@ collections:
     label: Hizmet sayfaları
     label_singular: Hizmet sayfası
     icon: location_on
-    description: "Yalova, Bursa, restoran/kafe ve küçük işletme sayfaları. Paket fiyatları kendiliğinden Paketler'den gelir. Yalnızca şehir adı değişen kopya sayfa açma; Google bunu spam sayar."
+    description: "Hizmet ve şehir sayfaları. Paket fiyatları kendiliğinden Paketler'den gelir. Yalnızca şehir adı değişen kopya sayfa açma; Google bunu spam sayar."
     folder: sayfalar
     create: false
     delete: false
@@ -438,6 +445,10 @@ collections:
       - { name: giris, label: Giriş cümlesi, widget: text }
       - { name: whatsapp, label: Hazır WhatsApp mesajı, widget: string }
       - { name: ornekler, label: Gösterilecek örnekler, label_singular: Örnek, widget: list, required: false, hint: "Örnek tasarımın adı: Kıvrım, Tutam, Sini, Perdah" }
+      - { name: projeler, label: Gösterilecek projeler, label_singular: Proje, widget: list, required: false, hint: "Projenin adı: Lazer Bahçesi, Oyunhane, Karaca Design" }
+      - { name: paketler, label: Gösterilecek paketler, label_singular: Paket, widget: list, required: false, hint: "Paketin adı. Boşsa hiçbiri görünmez." }
+      - { name: eklentiler, label: Gösterilecek ek hizmetler, label_singular: Ek hizmet, widget: list, required: false }
+      - { name: ilgili, label: Bunlara da bakın, label_singular: Sayfa, widget: list, required: false, hint: "Sayfa adresi: /e-ticaret-sitesi/" }
       - { name: guncelleme, label: Son güncelleme (yıl-ay-gün), widget: string, hint: "Sayfayı değiştirince bugünün tarihini yaz. Örnek: 2026-12-25" }
       - { name: body, label: Yazı, widget: markdown, hint: "Ara başlıklar için Heading 2 kullan." }
       - name: sss

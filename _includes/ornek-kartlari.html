@@ -1,0 +1,9 @@
+{%- comment %} Örnek tasarım kartları: include.liste (ornekler.yml öğeleri) {% endcomment -%}
+<ul class="hizmet__ornekler">
+        {%- for o in include.liste %}
+        <li><a href="{{ o.link | relative_url }}">
+          <img src="{{ o.gorsel | relative_url }}" srcset="{{ o.gorsel | replace: '.webp', '-960.webp' | relative_url }} 960w, {{ o.gorsel | relative_url }} 1600w" sizes="(min-width: 860px) 400px, (min-width: 640px) 46vw, 92vw" alt="{{ o.ad | escape }}: {{ o.tur | escape }} {{ site.data.arayuz.tr.ornek_gorsel }}" width="1600" height="1000" loading="lazy" decoding="async">
+          <span><b>{{ o.ad | escape }}</b><small>{{ o.tur | escape }} · {{ site.data.arayuz.tr.ornek_etiket }}</small></span>
+        </a></li>
+        {%- endfor %}
+      </ul>

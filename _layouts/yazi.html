@@ -16,13 +16,7 @@
     <article class="legal__body yazi__govde">
       {{ content }}
     </article>
-    <aside class="yazi__cta">
-      <div>
-        <h2>{{ t.blog_cta_baslik }}</h2>
-        <p>{{ t.blog_cta_alt }}</p>
-      </div>
-      <a class="lg-btn lg-btn--xl lg-btn--primary" href="{{ '/' | relative_url }}#{{ t.id.iletisim }}"><span>{{ t.teklif_al }}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-    </aside>
+    {% include teklif-kutusu.html %}
     {%- assign digerleri = site.posts | where_exp: "y", "y.url != page.url" %}
     {%- if digerleri.size > 0 %}
     <nav class="yazi__diger" aria-labelledby="diger-baslik">

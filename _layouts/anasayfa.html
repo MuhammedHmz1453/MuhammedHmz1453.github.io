@@ -289,6 +289,9 @@
             {%- endfor %}
           </ul>
           {%- endif %}
+          {%- if sv.link and sv.link != "" %}
+          <a class="service__link" href="{{ sv.link | relative_url }}" aria-label="{{ sv.ad | escape }}: {{ t.hizmet_incele }}">{{ t.hizmet_incele }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          {%- endif %}
         </article>
         {%- endfor %}
       </div>
@@ -413,6 +416,9 @@
       </div>
       {%- endif %}
       </div>
+      {%- if lang == "tr" %}
+      <p class="bolum-link"><a href="{{ '/projeler/' | relative_url }}">{{ t.projeler_tumu }}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      {%- endif %}
 
       <!-- Telefonda önizleme: projelerin telefondaki gerçek ekran görüntüsü, çerçeve içinde kaydırılır.
            Görseller panelden (Projeler → Telefon görseli) gelir; görseli olmayan proje listede çıkmaz. -->
@@ -1133,6 +1139,9 @@
                 <option value="">{{ t.sec }}</option>
                 {%- for sv in hz.liste %}
                 <option data-ikon="{{ sv.ikon | default: TR.hizmetler.liste[forloop.index0].ikon | escape }}">{{ sv.ad | escape }}</option>
+                {%- endfor %}
+                {%- for s in hz.sektorler %}
+                <option data-ikon="{{ s.ikon | default: 'tasarim' | escape }}">{{ s.ad | escape }}</option>
                 {%- endfor %}
               </select>
             </div>

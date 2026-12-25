@@ -1,7 +1,8 @@
 ---
 layout: hizmet
 lang: tr
-sira: 1
+sira: 7
+ilgili: [/restoran-kafe-web-sitesi/, /kucuk-isletme-web-sitesi/, /bursa-web-tasarim/]
 permalink: /yalova-web-tasarim/
 sehir: Yalova
 guncelleme: 2026-12-25
@@ -11,6 +12,7 @@ kisa_ad: Yalova web tasarım
 aciklama: Yalova'daki kafe, berber, konaklama tesisi, fidancı ve firmalar için telefona uyumlu web siteleri. Sezona göre güncellenebilir, uygun fiyatlı, ücretsiz teklif.
 giris: Yalova'da müşterinizin bir kısmı komşunuz, bir kısmı da vapurdan yeni inmiş biri. Siteniz ikisine de hemen cevap vermeli. Yalova'daki işletmeler için hızlı ve telefona uyumlu siteler hazırlıyoruz.
 whatsapp: Merhaba, Yalova'daki işletmem için web sitesi düşünüyorum.
+paketler: [Başlangıç, Profesyonel, Premium]
 ornekler: [Kıvrım, Perdah]
 sss:
   - soru: Yalova'da ofisiniz var mı, yüz yüze görüşmek gerekiyor mu?

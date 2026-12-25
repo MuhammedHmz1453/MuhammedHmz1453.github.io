@@ -1,7 +1,8 @@
 ---
 layout: hizmet
 lang: tr
-sira: 4
+sira: 2
+ilgili: [/restoran-kafe-web-sitesi/, /kisisel-portfoy-sitesi/, /e-ticaret-sitesi/]
 permalink: /kucuk-isletme-web-sitesi/
 guncelleme: 2026-12-25
 title: Küçük işletmeler için uygun fiyatlı web sitesi
@@ -10,6 +11,7 @@ kisa_ad: Küçük işletme web sitesi
 aciklama: Berber, kuaför, atölye, mağaza ve ustalar için uygun fiyatlı web sitesi. Tek sayfayla başlayın, işiniz büyüdükçe siteyi büyütün. Fiyatlar açık, teklif ücretsiz.
 giris: Küçük bir işletmenin yirmi sayfalık siteye ihtiyacı yoktur. İşinizi, fiyatınızı ve size nasıl ulaşılacağını anlatan sade bir siteyle başlayın, gerisi işiniz büyüdükçe eklensin.
 whatsapp: Merhaba, küçük işletmem için web sitesi düşünüyorum.
+paketler: [Başlangıç, Profesyonel, Premium]
 ornekler: [Perdah, Tutam]
 sss:
   - soru: Paket fiyatının dışında ne öderim?
@@ -41,7 +43,7 @@ Müşteri önce yaptığınız işi, sonra fiyatı görmek ister. Sitede şunlar
 
 ### Mağaza ve atölye
 
-Ürünlerinizi kategorilere ayırıp gösteririz. Müşteri beğendiği ürünü WhatsApp'tan sorar, siz de stok ve fiyatı söylersiniz. Tam bir mağaza istiyorsanız Premium pakette ürün ve kategori sayfaları var.
+Ürünlerinizi kategorilere ayırıp gösteririz. Müşteri beğendiği ürünü WhatsApp'tan sorar, siz de stok ve fiyatı söylersiniz. Tam bir mağaza istiyorsanız [e-ticaret sitesi](/e-ticaret-sitesi/) sayfasına bakın.
 
 ### Usta ve teknik servis
 
@@ -49,7 +51,7 @@ Tesisatçı, elektrikçi ya da klimacı arayan kişinin acelesi vardır. Telefon
 
 ### Danışman, kurs ve ofisler
 
-Burada güven belirleyicidir. Kim olduğunuz, neyi nasıl yaptığınız ve ilk görüşmenin nasıl işlediği açıkça anlatılır.
+Burada güven belirleyicidir. Kim olduğunuz, neyi nasıl yaptığınız ve ilk görüşmenin nasıl işlediği açıkça anlatılır. Tek başınıza çalışıyorsanız [kişisel site](/kisisel-portfoy-sitesi/) de yeterli olabilir.
 
 ## Site yaptırmanız gerekmeyebilir
 

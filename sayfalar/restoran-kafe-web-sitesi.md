@@ -2,6 +2,7 @@
 layout: hizmet
 lang: tr
 sira: 3
+ilgili: [/kucuk-isletme-web-sitesi/, /web-sitesi-bakim/, /yalova-web-tasarim/]
 permalink: /restoran-kafe-web-sitesi/
 guncelleme: 2026-12-25
 title: Restoran ve kafe web sitesi tasarımı
@@ -10,6 +11,7 @@ kisa_ad: Restoran ve kafe web sitesi
 aciklama: Restoran, kafe ve pastaneler için web sitesi tasarımı. Kendiniz güncellediğiniz menü, çalışma saatleri, yol tarifi ve WhatsApp'a gelen masa istekleri.
 giris: Karnı acıkan biri sitenizde üç şey arar. Ne var, ne kadar, nerede? Bu üç cevabı ilk saniyelerde veren, mekânınızın havasını taşıyan siteler hazırlıyoruz.
 whatsapp: Merhaba, restoranım/kafem için web sitesi düşünüyorum.
+paketler: [Başlangıç, Profesyonel]
 ornekler: [Sini, Kıvrım]
 sss:
   - soru: Menüdeki fiyatları kendim değiştirebilir miyim?

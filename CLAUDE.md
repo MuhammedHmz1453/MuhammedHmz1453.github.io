@@ -26,6 +26,7 @@ Web tasarım işinin tanıtım sitesi: Jekyll, Vercel'de yayında (`main` dalı)
 - Başlık, açıklama, canonical, Open Graph ve Twitter etiketleri tek yerden gelir: `_includes/seo-meta.html`. Yeni sayfa düzeni açılırsa bunu kullan; başlık en çok ~60, açıklama en çok 160 karakter ve her sayfada özgün olsun.
 - Şehir ve sektör sayfaları `sayfalar/*.md` (düzen: `_layouts/hizmet.html`). Yalnızca şehir adı değişen kopya sayfa açılmaz. Olmayan adres, yorum, puan ya da müşteri yazılmaz; hizmet Türkiye geneline uzaktan verilir. İçerik değişince `guncelleme` tarihini yenile (site haritasına yazılır).
 - Yapılandırılmış veri: `_includes/yapisal-veri.html` (WebSite, Organization). Gerçek iş yeri adresi olmadan LocalBusiness/ProfessionalService ekleme.
+- SEO danışmanlığı ya da SEO hizmeti satılmıyor; sitede böyle bir hizmet varmış gibi yazma. Hizmetler: kurumsal, küçük işletme, restoran/kafe, e-ticaret, kişisel/portföy, bakım ve güncelleme.
 - Google'da sıralama garantisi veren cümle yazma.
 
 ## Yazı dili

@@ -1,7 +1,8 @@
 ---
 layout: hizmet
 lang: tr
-sira: 2
+sira: 8
+ilgili: [/kurumsal-web-sitesi/, /e-ticaret-sitesi/, /yalova-web-tasarim/]
 permalink: /bursa-web-tasarim/
 sehir: Bursa
 guncelleme: 2026-12-25
@@ -11,6 +12,7 @@ kisa_ad: Bursa web tasarım
 aciklama: Bursa'daki üretici, mobilyacı, mağaza ve restoranlar için kurumsal web tasarım. Ürün kataloğu, İngilizce sürüm ve site yenileme. Fiyatlar açık, teklif ücretsiz.
 giris: Bursa'da aynı işi yapan onlarca firma var ve alıcı çoğu zaman ilk elemeyi web sitesine bakarak yapıyor. Üreticiden semt restoranına, ne yaptığınızı ilk ekranda anlatan siteler hazırlıyoruz.
 whatsapp: Merhaba, Bursa'daki firmam için web sitesi düşünüyorum.
+paketler: [Profesyonel, Premium]
 ornekler: [Sini, Tutam]
 sss:
   - soru: Ürün kataloğumuz PDF olarak var, siteye koymak yeterli mi?
@@ -32,7 +34,7 @@ Bursa'nın ekonomisinde otomotiv, makine ve tekstil ağırlıkta. Bu alanlarda s
 - Hangi belgeleriniz var?
 - Teklif istemek için kime yazılır?
 
-Kurumsal siteyi bu soruların etrafında kuruyoruz. "Kaliteden ödün vermeyen öncü firma" gibi her sitede geçen cümleler yerine, alıcının not alacağı bilgiler öne çıkar. İhracat yapıyorsanız siteye İngilizce sürüm eklenebilir.
+[Kurumsal siteyi](/kurumsal-web-sitesi/) bu soruların etrafında kuruyoruz. "Kaliteden ödün vermeyen öncü firma" gibi her sitede geçen cümleler yerine, alıcının not alacağı bilgiler öne çıkar. İhracat yapıyorsanız siteye İngilizce sürüm eklenebilir.
 
 ## İnegöl'deki mobilyacılar için
 
@@ -57,4 +59,4 @@ Siteniz yıllar önce yapıldıysa yenilemeye gerek olup olmadığını şöyle 
 3. Adres çubuğunda "Güvenli değil" yazıyor mu?
 4. Son iki yılda aldığınız belge ve yaptığınız işler sitede var mı?
 
-Hızlı bir ön bakış için ana sayfadaki [ücretsiz site kontrolünü](/#kontrol) kullanabilirsiniz. Sorun küçükse sitenin tamamını yenilemenizi önermeyiz.
+Hızlı bir ön bakış için ana sayfadaki [ücretsiz site kontrolünü](/#kontrol) kullanabilirsiniz. Sorun küçükse sitenin tamamını yenilemenizi önermeyiz, [bakım ve güncelleme](/web-sitesi-bakim/) yeter.

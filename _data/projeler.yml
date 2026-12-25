@@ -1,6 +1,11 @@
 aciklama: Hepsi canlı ve çalışıyor. Tıklayın, deneyin.
 liste:
   - ad: Lazer Bahçesi
+    iliski: Kendi mağazamız
+    amac: Ahşap kutu, saat ve kişiye özel hediyeleri kendi adresimizde satmak. İsme özel ürünlerde müşterinin ne yazdıracağı sipariş sırasında belli olmalı.
+    cozum: Ürünleri üç kategoriye ayırdık, en çok satanları ve indirimdekileri ayrı sayfalara taşıdık. İsme özel ürünlere isim, tarih ve not alanı koyduk. Site Türkçe ve İngilizce açılıyor.
+    hizmet_ad: E-ticaret sitesi
+    hizmet: /e-ticaret-sitesi/
     aciklama: Ahşap dekoratif kutu, saat ve isme özel hediye ürünleri sattığımız şirketin online mağazası.
     ozellikler:
       - Kategoriler, en çok satanlar ve indirimdeki ürünler
@@ -18,6 +23,9 @@ liste:
     cizim: bahce
     kod: https://github.com/MuhammedHmz1453/lazer-bahcesi
   - ad: Oyunhane
+    iliski: Kendi projemiz
+    amac: Telefona uygulama indirmeden, bağlantıya dokunup hemen oynanabilen oyunları tek yerde toplamak.
+    cozum: Bütün oyunları telefonda ve bilgisayarda çalışacak şekilde hazırladık. Google ile giriş yapanların puanı saklanıyor, biriken puanla yeni oyunlar açılıyor. Her gün başka bir oyun öne çıkıyor.
     aciklama: "İndirmeden tarayıcıda oynanan bir oyun salonu: Okey, Satranç ve Mangala'dan Boğaz'da vapur sürmeye kadar."
     ozellikler:
       - 12 oyun, indirme gerektirmeden tarayıcıda
@@ -35,6 +43,11 @@ liste:
     cizim: duz
     kod: ''
   - ad: Karaca Design
+    iliski: Kendi sitemiz
+    amac: Hizmetleri ve fiyatları açıkça göstermek, teklif istemeyi tek forma indirmek.
+    cozum: Paketleri, karşılaştırmayı ve fiyat hesaplayıcıyı tek sayfada topladık. Ziyaretçi girişteki vitrinde işletme adını yazıp örnek siteyi kendi adıyla görebiliyor. Metinleri kod yazmadan panelden değiştiriyoruz.
+    hizmet_ad: Kurumsal web sitesi
+    hizmet: /kurumsal-web-sitesi/
     aciklama: Şu an baktığınız site. Web sitesi hizmetlerimizi, paketlerimizi ve projelerimizi tanıttığımız sitemiz.
     ozellikler:
       - Hizmetler, paketler ve ücretsiz teklif formu
