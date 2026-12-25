@@ -456,11 +456,14 @@ function setupScrollSpy() {
   let locked = false;
   let unlockTimer = 0;
 
+  // Sayfa boyu yalnızca değişince ölçülür; her kaydırmada sormak tarayıcıya yerleşimi baştan hesaplatıyordu
+  let docH = Infinity;
+  if ('ResizeObserver' in window) new ResizeObserver(() => { docH = document.documentElement.scrollHeight; }).observe(document.body);
+
   const pick = () => {
     if (locked) return;
     let index = -1;
     targets.forEach((el, i) => { if (el && above.has(el)) index = i; });
-    const docH = document.documentElement.scrollHeight;
     if (window.scrollY > 0 && window.innerHeight + window.scrollY >= docH - 2) index = targets.length - 1;
     setActive(index);
   };
@@ -474,12 +477,7 @@ function setupScrollSpy() {
   }, { rootMargin: '100000px 0px -60% 0px' });
   targets.forEach((el) => el && io.observe(el));
 
-  let pending = false;
-  window.addEventListener('scroll', () => {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(() => { pending = false; pick(); });
-  }, { passive: true });
+  window.addEventListener('scroll', pick, { passive: true });
 
   // Tıklayınca hemen o bağlantı yanar; kaydırma bitene kadar aradaki bölümler onu çekmez
   const unlock = () => { clearTimeout(unlockTimer); locked = false; pick(); };
@@ -548,6 +546,14 @@ function kurDeste(kutu) {
     kartlar.slice().forEach((k) => { const kopya = k.cloneNode(true); liste.append(kopya); kartlar.push(kopya); });
   }
   const n = kartlar.length;
+  // Her kart bir yuvaya girer: yuva kayar ve döner, bulanıklık kartta kalır (css: .deste__yuva)
+  const yuvalar = kartlar.map((k) => {
+    const y = document.createElement('div');
+    y.className = 'deste__yuva';
+    k.replaceWith(y);
+    y.append(k);
+    return y;
+  });
   const noktalar = [...kutu.querySelectorAll('[data-deste-nokta]')];
   const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)');
   let aktif = 0;
@@ -578,12 +584,13 @@ function kurDeste(kutu) {
       konumlar[i] = yer;
       // Bir uçtan öbür uca geçen kart ortadan geçmesin: görünmeden dış kenara alınır, oradan kayarak gelir
       if (atla && Math.abs(yer - eski) > 1.5 && !azHareket.matches) {
-        k.classList.add('is-atla');
-        yerlestir(k, yer + Math.sign(yer || 1));
-        void k.offsetWidth;
-        k.classList.remove('is-atla');
+        const y = yuvalar[i];
+        y.classList.add('is-atla');
+        yerlestir(y, yer + Math.sign(yer || 1));
+        void y.offsetWidth;
+        y.classList.remove('is-atla');
       }
-      yerlestir(k, yer);
+      yerlestir(yuvalar[i], yer);
       const onde = yer === 0;
       k.classList.toggle('is-onde', onde);
       k.inert = !onde;
@@ -637,7 +644,7 @@ function kurDeste(kutu) {
     }
     let f = dx / adim();
     f = Math.max(-1.15, Math.min(1.15, f));
-    kartlar.forEach((k, i) => yerlestir(k, konumlar[i] + f));
+    yuvalar.forEach((y, i) => yerlestir(y, konumlar[i] + f));
   });
   const birak = (e) => {
     if (!izleniyor) return;
@@ -668,6 +675,16 @@ function kurDeste(kutu) {
   }, true);
 
   ciz(false);
+
+  // Görseller bölüme gelmeden bir ekran önce iner: kart geçilince boş görünmez, kaydırırken yük binmez
+  if ('IntersectionObserver' in window) {
+    const yakin = new IntersectionObserver(([g]) => {
+      if (!g.isIntersecting) return;
+      yakin.disconnect();
+      kutu.querySelectorAll('img[loading="lazy"]').forEach((r) => { r.loading = 'eager'; });
+    }, { rootMargin: '120% 0px' });
+    yakin.observe(kutu);
+  }
 }
 
 // ---------- Telefonda sabit ekran ----------

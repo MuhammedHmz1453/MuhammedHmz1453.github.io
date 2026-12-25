@@ -2455,23 +2455,23 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 
 /* ---------- 2. Projeler: büyük görselli, yatay kartlar ----------
    Geniş ekranda her proje tek satır: görsel bir yanda, yazı öbür yanda (sırayla yer değiştirir). */
-.projects > .project .project__shot { max-width: 86%; max-height: 84%; border-radius: 12px; }
-.projects > .project h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; }
+.projects .project .project__shot { max-width: 86%; max-height: 84%; border-radius: 12px; }
+.projects .project h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; }
 @media (min-width: 860px) {
   .projects, .projects:has(> .project:nth-child(4):last-child) { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .projects > .project:nth-child(n) {
+  .projects .project:nth-child(n) {
     grid-column: auto;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     grid-template-rows: none;
     align-items: center;
   }
-  .projects > .project:nth-child(n) .project__media { margin: 12px; aspect-ratio: 16 / 10; }
-  .projects > .project:nth-child(even) .project__media { order: 2; }
-  .projects > .project:nth-child(n) .project__body {
+  .projects .project:nth-child(n) .project__media { margin: 12px; aspect-ratio: 16 / 10; }
+  .projects .project:nth-child(even) .project__media { order: 2; }
+  .projects .project:nth-child(n) .project__body {
     justify-content: center;
     padding: clamp(28px, 4vw, 56px);
   }
-  .projects > .project:nth-child(n) .project__links { margin-top: 0; }
+  .projects .project:nth-child(n) .project__links { margin-top: 0; }
 }
 .project:hover .project__shot { transform: scale(1.025); }
 
@@ -2589,9 +2589,9 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 
 /* ---------- Projeler: görsel daha büyük ---------- */
 @media (min-width: 860px) {
-  .projects > .project:nth-child(n) { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+  .projects .project:nth-child(n) { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
 }
-.projects > .project .project__shot { max-width: 92%; max-height: 90%; }
+.projects .project .project__shot { max-width: 92%; max-height: 90%; }
 
 /* ---------- Paketler: kapsam daha net ---------- */
 .plan__label {
@@ -3247,7 +3247,9 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 }
 .projects.is-deste.is-surukle { cursor: grabbing; }
 .projects.is-deste img { -webkit-user-drag: none; }
-.projects.is-deste > .project:nth-child(n) {
+/* Hareket dıştaki yuvada, bulanıklık içteki kartta: böylece tarayıcı bulanık kartı bir kez çizip saklar,
+   sayfa kayarken her karede yeniden hesaplamaz (yuvayı js/main.js ekler) */
+.projects.is-deste > .deste__yuva {
   grid-area: 1 / 1;
   width: var(--kart-g);
   max-width: none;
@@ -3256,34 +3258,41 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
     rotateY(calc(var(--k, 0) * -24deg))
     scale(calc(1 - var(--m, 0) * .14));
   opacity: calc(1 - var(--m, 0) * .45);
+  transition: transform .6s cubic-bezier(.22, .8, .24, 1), opacity .5s ease;
+}
+.projects.is-deste .project:nth-child(n) {
+  max-width: none;
   filter: blur(calc(var(--m, 0) * 2.5px));
   box-shadow: 0 1px 2px rgba(19, 19, 42, .05), 0 30px 60px -32px rgba(19, 19, 42, .32);
-  transition: transform .6s cubic-bezier(.22, .8, .24, 1), opacity .5s ease, filter .5s ease, box-shadow .3s ease;
+  transition: filter .5s ease, box-shadow .3s ease;
 }
-.projects.is-deste:not(.is-surukle) > .project.is-onde { filter: none; }
-.projects.is-deste.is-surukle > .project:nth-child(n),
-.projects.is-deste > .project.is-atla:nth-child(n) { transition: none; }
+.projects.is-deste:not(.is-surukle) .project.is-onde { filter: none; }
+.projects.is-deste.is-surukle > .deste__yuva,
+.projects.is-deste.is-surukle .project:nth-child(n),
+.projects.is-deste > .deste__yuva.is-atla,
+.projects.is-deste > .is-atla .project:nth-child(n) { transition: none; }
+.projects.is-deste.is-surukle .project:nth-child(n) { will-change: filter; }
 /* yandaki kartlar tıklanınca ortaya gelir; içlerindeki görsel kıpırdamaz */
-.projects.is-deste > .project:not(.is-onde) { cursor: pointer; }
-.projects.is-deste > .project:not(.is-onde) .project__shot,
-.projects.is-deste > .project:not(.is-onde) .project__preview { transform: none; }
+.projects.is-deste .project:not(.is-onde) { cursor: pointer; }
+.projects.is-deste .project:not(.is-onde) .project__shot,
+.projects.is-deste .project:not(.is-onde) .project__preview { transform: none; }
 
 /* geniş ekranda kart yatay: görsel solda, yazı sağda */
 @media (min-width: 1100px) {
-  .projects.is-deste > .project:nth-child(n) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
-  .projects.is-deste > .project:nth-child(n) .project__body { padding: clamp(24px, 3vw, 40px); }
-  .projects.is-deste > .project:nth-child(even) .project__media { order: 0; }
+  .projects.is-deste .project:nth-child(n) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .projects.is-deste .project:nth-child(n) .project__body { padding: clamp(24px, 3vw, 40px); }
+  .projects.is-deste .project:nth-child(even) .project__media { order: 0; }
 }
 /* tablette kart dikey: görsel üstte, yazı altta */
 @media (min-width: 860px) and (max-width: 1099px) {
-  .projects.is-deste > .project:nth-child(n) {
+  .projects.is-deste .project:nth-child(n) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     align-items: stretch;
   }
-  .projects.is-deste > .project:nth-child(n) .project__media { order: 0; margin: 8px 8px 0; }
-  .projects.is-deste > .project:nth-child(n) .project__body { padding: clamp(20px, 2.6vw, 30px); }
-  .projects.is-deste > .project:nth-child(n) .project__links { margin-top: auto; }
+  .projects.is-deste .project:nth-child(n) .project__media { order: 0; margin: 8px 8px 0; }
+  .projects.is-deste .project:nth-child(n) .project__body { padding: clamp(20px, 2.6vw, 30px); }
+  .projects.is-deste .project:nth-child(n) .project__links { margin-top: auto; }
 }
 @media (max-width: 859px) {
   .projects.is-deste { --adim-oran: .92; }
@@ -3327,10 +3336,11 @@ body { font-size: 1.0625rem; letter-spacing: -0.01em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .projects.is-deste > .project:nth-child(n) {
+  .projects.is-deste > .deste__yuva {
     transform: translateX(calc(var(--k, 0) * var(--kart-g) * var(--adim-oran))) scale(calc(1 - var(--m, 0) * .14));
     transition: opacity .2s ease;
   }
+  .projects.is-deste .project:nth-child(n) { transition: none; }
 }
 
 /* ==========================================================

@@ -13,7 +13,9 @@ g, u, ad = sys.argv[1:]
 m = Image.open(g + '/masa.png').convert('RGB').resize((1600, 1000), Image.LANCZOS)
 m.save(u + f'ornek-{ad}.webp', quality=84, method=6)
 m.resize((960, 600), Image.LANCZOS).save(u + f'ornek-{ad}-960.webp', quality=82, method=6)
-Image.open(g + '/tel.png').convert('RGB').resize((585, 1266), Image.LANCZOS).save(u + f'ornek-{ad}-mobil.webp', quality=82, method=6)
+t = Image.open(g + '/tel.png').convert('RGB')
+t.resize((585, 1266), Image.LANCZOS).save(u + f'ornek-{ad}-mobil.webp', quality=82, method=6)
+t.resize((260, 563), Image.LANCZOS).save(u + f'ornek-{ad}-mobil-260.webp', quality=86, method=6)  # kartın köşesindeki küçük telefon
 `;
 (async () => {
   const sunucu = http.createServer((q, r) => {
