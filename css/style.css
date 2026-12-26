@@ -5010,10 +5010,10 @@ html:not(.js) .vt__form { grid-template-columns: 1fr; width: auto; }
 .vt__hareket svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .vt__oyna { fill: currentColor; } .vt__oyna, .is-elle-durdu .vt__dur { display: none; } .is-elle-durdu .vt__oyna { display: inline; }
 @media (hover: hover) { .vt__hareket:hover { background: rgba(255, 255, 255, .09); color: #fff; } }
-/* teknolojiler: yazı solda, logolar aynı satırda */
-.hero--full .spot__band { display: flex; align-items: center; gap: 22px; width: 100%; max-width: 1240px; margin: clamp(8px, 1.6vh, 18px) auto 0; }
-.spot__band .spot__caption { flex: none; margin: 0; } .spot__band .spot__caption::before, .spot__band .spot__caption::after { display: none; }
-.spot__band .marquee { flex: 1; min-width: 0; margin: 0; } .spot__band .marquee__track li { font-size: 1rem; } .spot__band .marquee__track svg { width: 21px; height: 21px; }
+/* teknolojiler: yazı üstte ortada, iki yanında ince çizgi; logolar altında */
+.hero--full .spot__band { width: 100%; max-width: 1240px; margin: clamp(8px, 1.6vh, 18px) auto 0; }
+.spot__band .spot__caption { margin: 0 auto clamp(8px, 1.3vh, 14px); line-height: 1.3; }
+.spot__band .marquee { margin: 0; } .spot__band .marquee__track li { font-size: 1rem; } .spot__band .marquee__track svg { width: 21px; height: 21px; }
 
 /* ----- küçük siteler ----- */
 .vs { position: absolute; inset: 0; isolation: isolate; visibility: hidden; overflow: hidden; font-size: 1.5cqw; line-height: 1.35; font-weight: 600; text-align: left; }
@@ -5129,9 +5129,9 @@ html:not(.js) .vt__form { grid-template-columns: 1fr; width: auto; }
 @media (min-width: 1024px), (min-width: 760px) and (max-height: 719px) {
   /* --pay: tarayıcı dışında kalan her şeyin yüksekliği (menü, başlık, form, alt yazı, teknolojiler) */
   /* --vt-en: örnek sitenin genişliği; altındaki form da aynı genişliktedir ki kenarları hizalı dursun */
-  .vt { --pay: 492px; --vt-en: min(93cqw, max(300px, (100vh - var(--pay)) * 1.86)); --tas: clamp(0px, (100vw - 1240px) / 2 - 58px, 300px); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 3.6vw, 52px); max-width: 1240px; }
+  .vt { --pay: 512px; --vt-en: min(93cqw, max(300px, (100vh - var(--pay)) * 1.86)); --tas: clamp(0px, (100vw - 1240px) / 2 - 58px, 300px); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 3.6vw, 52px); max-width: 1240px; }
   /* yazılar sola yaslı: soldaki boşluk (--kenar) dar pencerede 20px, 1440'ta 32px, 1920'de ~120px. --sol: menü hizasından kayma.
-     Geniş ekranda sütun da biraz genişler ki vitrinle arası açılmasın; teknolojiler yazısı aynı hizada başlar. */
+     Geniş ekranda sütun da biraz genişler ki vitrinle arası açılmasın; teknolojiler şeridi aynı hizada başlar. */
   .hero--full .spot { --kenar: max(20px, 32px + (100vw - 1440px) * .18); --sol: max(0px, max(var(--gutter), (100vw - 1240px) / 2) - var(--kenar)); }
   .vt__sol { display: flex; flex-direction: column; align-items: flex-start; margin: 0 calc(var(--sol) * .35) 0 calc(-1 * var(--sol)); }
   .hero--full .spot__band { --en: calc(min(1240px, 100vw - 2 * var(--gutter)) + 2 * var(--sol)); flex: none; width: var(--en); max-width: none; margin-inline: calc((100% - var(--en)) / 2); }
@@ -5149,8 +5149,8 @@ html:not(.js) .vt__form { grid-template-columns: 1fr; width: auto; }
 @supports (height: 100svh) { @media (min-width: 1024px), (min-width: 760px) and (max-height: 719px) { .vt { --vt-en: min(93cqw, max(300px, (100svh - var(--pay)) * 1.86)); } } }
 /* alçak ekran: form tek satır olur, tarayıcıya yer kalır */
 @media (min-width: 1240px) and (max-height: 819px) {
-  .vt { --pay: 396px; }
-  .vt__form { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; width: max(var(--vt-en), min(100%, 590px)); } .vt__form .vt__teklif { grid-column: auto; height: 54px; min-height: 54px; padding-inline: 14px; } .vt__turler { gap: 2px; } .vt__tur { padding: 0 9px; }
+  .vt { --pay: 405px; }
+  .vt__form { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; width: max(var(--vt-en), min(100%, 578px)); } .vt__form .vt__teklif { grid-column: auto; height: 54px; min-height: 54px; padding-inline: 12px; } .vt__turler { gap: 2px; } .vt__tur { padding: 0 8px; }
 }
 /* yan çevrilen telefon: ad ve düğme yan yana, işletme türleri kendi satırında */
 @media (min-width: 760px) and (max-width: 1023px) and (max-height: 719px) {
